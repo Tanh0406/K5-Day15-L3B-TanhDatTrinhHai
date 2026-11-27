@@ -42,6 +42,7 @@ Lượt mô phỏng: `cost/simulate-1.csv` · run ID `simulate-1@20261128-024113
 
 - "Task thành công" = một phiên ôn tập mà các câu trả lời đạt chuẩn; "câu hỏi đạt" = một lượt hỏi đạt (chi phí / phiên ÷ 2,6 lượt / phiên ÷ 96%).
 - **Phiên lỗi 1/50** (`on_tap_vai_ngay`, lượt 1): `TimeoutError: The read operation timed out` — Gemini không trả lời trong 60 giây. `codebase/ai.py` chỉ tự gửi lại khi HTTP 429 / 500 / 503 (gặp 3 lần 503 trong lượt này, đều qua), **chưa** gửi lại khi hết thời gian chờ. Không chạy lại để che; ở bản dùng thật cần thêm gửi lại khi timeout và báo học viên "thử lại sau" thay vì im lặng.
+- **Chạy trùng lần 2** (do tải lại cửa sổ, không cố ý): `simulate-1@20261128-024816` cho $0,0012 / task thành công, $0,66 / tháng cơ sở, 2/50 phiên lỗi timeout — lệch dưới 2% so với bản nộp. Để nguyên ở `cost/chay-trung-0248/` (có README), không dùng làm số nộp.
 - Hai model Claude: token đo trên Gemini, chỉ đổi giá — số thật có thể lệch (bộ tách token khác).
 
 Chi phí / task thành công = chi phí trung bình mỗi phiên ÷ tỉ lệ đạt — **không coi như đạt 100%**.
