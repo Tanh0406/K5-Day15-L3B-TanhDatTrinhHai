@@ -199,6 +199,7 @@ flowchart TD
 | 28/11 ~01:15 | Viết `spec.md` §2: bảng impact 3 hướng, công thức impact, hướng loại, persona | Bổ sung cho CP3 (§0–§7); số lấy từ Đ3, Đ5, Đ6b, Đ8–Đ11; phút / lần ghi *(tự ước tính)* |
 | 28/11 ~01:20 | `spec.md` §0 bước 6 và §3: Snoop đưa mốc khi hỏi **trong video**, nhưng **ở màn ôn tập** không đưa được mốc kể cả khi hỏi thẳng | Tuấn Anh thử hỏi thẳng xin mốc ở màn ôn tập (Đạt thử lại cùng kết quả, `evidence/snoop-baseline.md`) → làm rõ lại điểm khác biệt đã thu hẹp lúc 00:25; không đổi lát cắt, câu thử, chuẩn "đạt" |
 | 28/11 ~01:22 | `spec.md` §2 hướng C: đổi số mini lab sang nguồn Đ12 (102/453, 74/102) | Đạt thêm Đ12 vào `count.py`; số cũ 99/442 là bản quét thăm dò tính theo cặp (học viên, lab) — nay dùng số theo dòng của Đ12 cho khớp script |
+| 28/11 ~02:00 | **Cải tiến cho lượt 2** (`codebase/agent.py`, chưa chạy `run-2`): prompt đưa nguyên văn lựa chọn học viên đã chọn, buộc giải thích bám đúng lựa chọn đó (lý do của lựa chọn → câu trích bác ở đâu), xưng "bạn", không nêu chữ cái đáp án đúng; dòng đầu câu trả lời hiện nội dung lựa chọn của học viên | Nhóm lỗi lượt 1 "giải thích không bám lựa chọn sai" (B02: chọn "Chatbot thêm công cụ" nhưng giải thích như thể chọn Agent) + văn phong "Học viên" (B04, B16). Thử `eval --try 4`: B02 đã bám đúng lựa chọn, 4/4 xưng "bạn"; token vào ~1.000 → ~1.400/câu. Không đổi luồng, công cụ, chỗ chặn, câu thử, chuẩn "đạt"; `run-1` giữ nguyên |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
