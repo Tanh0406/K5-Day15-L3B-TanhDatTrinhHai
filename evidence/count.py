@@ -120,6 +120,8 @@ def main(d):
     since = [x for day, x in replied if day >= "2026-11-13" and "moc_trich_dan" in x]
     print("Đ9  agent_replied từ 13/11 có ≥1 mốc trích dẫn / agent_replied từ 13/11 có khoá moc_trich_dan:",
           pct(sum(bool(x["moc_trich_dan"]) for x in since), len(since)))
+    print("Đ9b agent_replied từ 13/11 KHÔNG có mốc trích dẫn nào (vế 'không có mốc' của giả thuyết 1):",
+          pct(sum(not x["moc_trich_dan"] for x in since), len(since)))
 
     print("\n== 5 ví dụ: lượt sai lần đầu ở câu khó, không quay lại video của bài trong 15 phút (mã dòng answers.csv)")
     hard_q = {q for _, q, _ in hard}

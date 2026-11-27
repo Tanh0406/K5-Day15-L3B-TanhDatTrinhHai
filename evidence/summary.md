@@ -46,7 +46,7 @@ Data nói: học viên sai 1/5 câu ôn tập, đã thấy đáp án, và sau đ
 
 ## 5. Kết luận
 
-- **Giả thuyết 1** (trợ giảng dưới video trả lời thiếu căn cứ): **sai / phải đổi** — chỉ 101/1245 (8,1%) câu trả lời thiếu ngữ cảnh, dưới ngưỡng 10% đã đặt; trợ giảng đã trích mốc trong 373/604 (61,8%) câu trả lời từ 13/11.
+- **Giả thuyết 1** (trợ giảng dưới video trả lời thiếu căn cứ): **đạt một vế, nhóm đổi hướng** — vế "không có mốc trích dẫn" đạt ngưỡng ≥10% (231/604 = 38,2% câu trả lời từ 13/11), vế thiếu ngữ cảnh không đạt (101/1245 = 8,1%). Đổi hướng vì trợ giảng đã có tính năng trích mốc (373/604 = 61,8%), "không có mốc" không đồng nghĩa thiếu căn cứ, và phần ôn tập cuối ngày có chỗ đau lớn hơn.
 - **Giả thuyết 2** (sai câu ôn tập cuối ngày, không được chỉ về đúng đoạn giảng): data **ủng hộ phần hành vi** (20,3% sai lần đầu, 12,3% quay lại video bài sau khi sai); **chưa kiểm** phần "vì sao" và hậu quả trên lớp → chờ phỏng vấn.
 - Điều vẫn chưa biết: học viên có thấy cần quay lại đoạn giảng không, hay đọc lời giải là đủ.
 

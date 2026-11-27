@@ -55,13 +55,14 @@ Vì quét thăm dò làm trước khi viết cách đếm của hướng mới, 
 | Đ7 | Câu khó (≥10 lượt, ≥40% sai) | 10/83 | 12,0% — 4 câu Day05, 2 câu Day03 |
 | Đ8 | Trợ giảng trả lời bị ghi thiếu ngữ cảnh | 101/1245 | 8,1% |
 | Đ9 | Trợ giảng trả lời có ≥1 mốc trích dẫn (từ 13/11) | 373/604 | 61,8% |
+| Đ9b | Trợ giảng trả lời **không** có mốc trích dẫn nào (từ 13/11) | 231/604 | 38,2% |
 | Đ10 | Lượt sai / học viên có sai / tháng | 399/69 × 30/20 | **8,7 lần** |
 | Đ11 | Làm ôn tập 1 ngày · 2–3 ngày · ≥4 ngày | 42/77 · 28/77 · 7/77 | 54,5% · 36,4% · 9,1% — 1,5 · 3,2 · 9,6 phiên / người / tháng; 2,88 · 2,42 · 2,96 lượt sai / phiên |
 
 **Đọc kết quả:**
 - 1/5 lượt ôn tập sai ngay lần đầu, và gần 9/10 học viên làm ôn tập gặp ít nhất một lần.
 - Hệ thống luôn hiện đáp án, nhưng sau câu sai chỉ 12,3% quay lại video của bài đó — **không khác** sau câu đúng (13,7%). Data **không** cho thấy học viên tự tìm lại đoạn giảng sau khi sai.
-- Giả thuyết 1 (trợ giảng thiếu căn cứ) **không đạt ngưỡng** đã đặt (≥10%): Đ8 = 8,1%, và trợ giảng hiện tại đã trích mốc trong 61,8% câu trả lời → đổi hướng (xem `canvas.md` dòng "đã đổi gì").
+- Giả thuyết 1 (trợ giảng thiếu căn cứ) **đạt một vế** ngưỡng ≥10%: Đ9b = 231/604 (38,2%) câu trả lời từ 13/11 không có mốc trích dẫn; vế thiếu ngữ cảnh chỉ Đ8 = 8,1%. Nhóm vẫn đổi hướng vì trợ giảng đã có tính năng trích mốc (Đ9 = 61,8%), "không có mốc" không đồng nghĩa thiếu căn cứ, và phần ôn tập cuối ngày có chỗ đau lớn hơn (Đ2, Đ6b) — xem `canvas.md` dòng "đã đổi gì", `evidence/hypothesis.md`.
 
 ## 4. Ví dụ cụ thể (mã dòng `answers.csv`, đã ẩn danh)
 
