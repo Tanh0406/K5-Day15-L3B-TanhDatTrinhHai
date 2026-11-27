@@ -23,7 +23,7 @@
 
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
-| P1 | | | | | |
+| P1 | học viên L3, làm ôn tập đều 2 tuần qua | Có (đọc lời giải "vẫn hơi lơ mơ", không quay lại video) | 3–4 | không quay lại video (ngại tua tìm đoạn) | ChatGPT (chụp màn hình câu hỏi) |
 | P2 | | | | | |
 | P3 | | | | | |
 
@@ -37,8 +37,9 @@ Ví dụ từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lầ
 5. Trợ lý Snoop sau câu sai (thử 27/11, ảnh `evidence/screenshots/snoop.png`): giải thích lại lời giải chung, không có mốc giây hay câu trích từ bài
 
 Trích lời người được phỏng vấn *(điền nguyên văn từ `P1.md`…, bỏ tên)*:
-6. "…" — P1
-7. "…" — P2
+6. "nghĩ đến cảnh phải mở lại video dài mấy chục phút rồi tua đi tua lại tìm đúng cái đoạn 30 giây giảng ý đó thấy ngại quá, nên tôi tặc lưỡi bỏ qua luôn." — P1
+7. "biết là mình đọc thiếu chữ nên sai, nhưng cái gốc vì sao bản chất nó lại thế thì vẫn hơi lơ mơ." — P1
+8. "…" — P2
 
 ## 4. Các nguồn có khớp nhau không
 
