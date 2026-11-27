@@ -34,7 +34,7 @@ Ví dụ từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lầ
 2. `A00653` · câu `d03-on-tong-5-diem` (sai 12/20 lượt) · 10/11 — data dòng `A00653`
 3. `A03563` · câu `d03-on-tong-5-diem` · 10/11 — data dòng `A03563`
 4. Câu `d05-on-cot-canvas`: 12/15 lượt lần đầu sai, **cả 12 lượt sai đều chọn A** — `events.csv` `answer_submitted`, trường `chosen`
-5. Trợ lý Snoop sau câu sai (thử 27/11, ảnh `evidence/screenshots/snoop.png`): giải thích lại lời giải chung, không có mốc giây hay câu trích từ bài
+5. Trợ giảng Snoop **ở màn ôn tập sau câu sai** (nút "Hỏi Snoop", thử 27/11, ảnh `evidence/screenshots/snoop.png`): chạm đúng lựa chọn sai, nhắc lại ý lời giải, **không có mốc giây hay câu trích từ bài**. Đối chiếu: khi đang **trong video** và hỏi thẳng nội dung, Snoop **có** đưa nút mốc bấm được (`evidence/screenshots/snoop-moc-giay.png`); data: cả 373 câu trả lời có mốc đều ở kênh hỏi dưới video, kênh hỏi lúc ôn tập 0 dòng — `evidence/snoop-baseline.md`
 
 Trích lời người được phỏng vấn *(điền nguyên văn từ `P1.md`…, bỏ tên)*:
 6. "…" — P1

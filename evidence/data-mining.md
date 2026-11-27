@@ -29,6 +29,7 @@ Vì quét thăm dò làm trước khi viết cách đếm của hướng mới, 
 | Đ8, Đ9 | Bối cảnh giả thuyết 1 (trợ giảng dưới video) | Dòng `agent_replied` có khoá tương ứng; Đ9 chỉ từ 13/11 vì khoá `moc_trich_dan` chỉ có từ ngày đó |
 | Đ10 | Lượt sai lần đầu / học viên có sai, quy ra tháng (× 30 / số ngày từ lượt ôn tập đầu tới cuối) | Học viên có ≥1 lượt sai |
 | Đ11 | Nhóm học viên theo số ngày có làm ôn tập (1 · 2–3 · ≥4 ngày, ngày UTC); mỗi nhóm: phiên / người / tháng, lượt sai / phiên | Học viên có làm ôn tập; một phiên = một ngày làm ôn tập |
+| Đ12 | Mini lab: dòng `lab_completed` có `skipped = true`; trong đó `steps_done = 0`; thêm bản tính theo cặp (học viên, lab) giữ lượt cuối; số học viên có `lab_opened` | Mọi dòng `lab_completed` (bối cảnh hướng C ở `spec.md` §2) — thêm 28/11 sau khi Tanh quét thăm dò, **không** dùng để chọn lát cắt |
 
 - **Script:** `evidence/count.py` (thư viện chuẩn Python).
 
@@ -58,6 +59,7 @@ Vì quét thăm dò làm trước khi viết cách đếm của hướng mới, 
 | Đ9b | Trợ giảng trả lời **không** có mốc trích dẫn nào (từ 13/11) | 231/604 | 38,2% |
 | Đ10 | Lượt sai / học viên có sai / tháng | 399/69 × 30/20 | **8,7 lần** |
 | Đ11 | Làm ôn tập 1 ngày · 2–3 ngày · ≥4 ngày | 42/77 · 28/77 · 7/77 | 54,5% · 36,4% · 9,1% — 1,5 · 3,2 · 9,6 phiên / người / tháng; 2,88 · 2,42 · 2,96 lượt sai / phiên |
+| Đ12 | Mini lab bị bấm bỏ qua · trong đó bỏ khi chưa làm bước nào · theo cặp (học viên, lab) | 102/453 · 74/102 · 99/442 | 22,5% · 72,5% · 22,4% — 147 học viên có mở ≥1 mini lab |
 
 **Đọc kết quả:**
 - 1/5 lượt ôn tập sai ngay lần đầu, và gần 9/10 học viên làm ôn tập gặp ít nhất một lần.

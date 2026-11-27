@@ -36,13 +36,19 @@ def pct(x, n):
 def main(d):
     t = datetime.fromisoformat
     active, video = set(), collections.defaultdict(list)
-    replied = []
+    replied, lab_open, lab_done, lab_done_keyed = [], set(), [], []
     for r in rows(d, "events.csv"):
         active.add(r["hv"])
         if r["type"] in ("video_opened", "video_seeked"):
             video[r["hv"]].append((t(r["occurred_at"]), r["lesson_id"]))
         elif r["type"] == "agent_replied":
             replied.append((r["occurred_at"][:10], json.loads(r["data"] or "{}")))
+        elif r["type"] == "lab_opened":
+            lab_open.add(r["hv"])
+        elif r["type"] == "lab_completed":
+            x = json.loads(r["data"] or "{}")
+            lab_done.append(x)
+            lab_done_keyed.append((r["occurred_at"], (r["hv"], x.get("lab_key")), x))
     for v in video.values():
         v.sort()
 
@@ -122,6 +128,18 @@ def main(d):
           pct(sum(bool(x["moc_trich_dan"]) for x in since), len(since)))
     print("Đ9b agent_replied từ 13/11 KHÔNG có mốc trích dẫn nào (vế 'không có mốc' của giả thuyết 1):",
           pct(sum(not x["moc_trich_dan"] for x in since), len(since)))
+
+    print("\n== Bối cảnh: mini lab (hướng C ở spec §2)")
+    skipped = [x for x in lab_done if x.get("skipped") is True]
+    print("Đ12 dòng lab_completed có skipped=true / mọi dòng lab_completed:", pct(len(skipped), len(lab_done)))
+    print("     trong đó bỏ qua khi chưa làm bước nào (steps_done=0) / dòng bỏ qua:",
+          pct(sum(x.get("steps_done") == 0 for x in skipped), len(skipped)))
+    pairs = {}   # (học viên, lab) → dòng lab_completed cuối cùng (một người có thể làm lại cùng lab)
+    for at, k, x in sorted(lab_done_keyed):
+        pairs[k] = x
+    print("     tính theo cặp (học viên, lab), giữ lượt cuối: skipped=true", pct(
+        sum(x.get("skipped") is True for x in pairs.values()), len(pairs)))
+    print("     học viên có mở ≥1 mini lab (lab_opened):", len(lab_open))
 
     print("\n== 5 ví dụ: lượt sai lần đầu ở câu khó, không quay lại video của bài trong 15 phút (mã dòng answers.csv)")
     hard_q = {q for _, q, _ in hard}

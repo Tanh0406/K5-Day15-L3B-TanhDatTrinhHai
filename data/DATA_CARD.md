@@ -14,9 +14,9 @@
 | Nhãn | **thật** (đã ẩn danh bởi BTC) |
 | Giới hạn | Không có câu chữ học viên viết, không có nội dung câu hỏi / lựa chọn / lời giảng; chỉ 77/436 học viên làm ôn tập; không biết "vì sao" |
 
-## Dataset 2 · Bài và câu ôn tập Day03, Day05 có mã đoạn *(đang dựng)*
+## Dataset 2 · Bài và câu ôn tập Day03, Day05 có mã đoạn
 
-> **Trạng thái (cập nhật 27/11 tối):** Day03 **xong** — 2/2 câu thật (`d03-on-tong-5-diem`, `d03-on-buoc-quan-sat`), 3 đoạn thật từ bài giảng 2 "Agentic Fit" (`d03-r2-v02`) và bài giảng 4 "ReAct" (`d03-r2-v04`), lấy từ chữ trên slide + phụ đề CC; nhãn gán bởi Vũ Tuấn Đạt, chờ người kiểm chéo. Day05: 1/4 câu thật (`d05-on-nguoi-duyet-cho-co`), đoạn giảng còn giả. **Lưu ý:** trang pre-class đánh số ngày khác data — trang "D04 Từ chatbot đến agentic agent" = data `program-day03`.
+> **Trạng thái (cập nhật 28/11 ~01:40): xong** — 6/6 câu thật, 7/7 đoạn thật, 6 nhãn; `python eval/check_data.py` báo "Sẵn sàng chạy lượt 1". Day03 (Vũ Tuấn Đạt dựng, 27/11): 2 câu, 3 đoạn từ bài giảng 2 "Agentic Fit" (`d03-r2-v02`) và bài giảng 4 "ReAct" (`d03-r2-v04`). Day05 (Trần Tuấn Anh dựng, 28/11): 4 câu, 4 đoạn từ `d05-r2-v01`, `d05-r2-v02`, `d05-r2-v06`; vị trí đoạn gợi ý từ Snoop rồi người dựng mở video xác nhận. Đoạn lấy từ chữ trên slide + phụ đề CC thấy trong ảnh; dòng bị che **không** chép. Kiểm chéo nhãn: Day03 do Trần Tuấn Anh kiểm (khớp); Day05 chờ Vũ Tuấn Đạt kiểm. **Lưu ý:** trang pre-class đánh số ngày khác data — trang "D04 Từ chatbot đến agentic agent" = data `program-day03`.
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@
 | Từ đâu | Nhóm tự dựng từ trang pre-class bằng tài khoản học viên của mình: đề câu ôn tập, các lựa chọn, đáp án, lời giải đang hiện; **đoạn trích ngắn** lời giảng quanh ý liên quan kèm mã video + khoảng giây |
 | Câu đưa vào | Day05: `d05-on-cot-canvas`, `d05-on-nguoi-duyet-cho-co`, `d05-on-khong-doi-code`, `d05-on-tin-hieu-ngam` · Day03: `d03-on-tong-5-diem`, `d03-on-buoc-quan-sat` (6/10 câu khó ở `data-mining.md` Đ7). Câu Day08 (`d08-on-chi-phi-token`) cố ý **không** đưa vào để thử nhánh "không có trong bài" |
 | Xử lý những bước gì | Mỗi đoạn trích ≤ ~5 câu; cắt theo mốc giây trong video → `data/lessons/segments.json`; câu ôn tập → `data/lessons/questions.json`. **Nhãn `doan_dung`** (mã video + khoảng giây giảng đúng ý của câu) do người dựng gán, người thứ hai kiểm lại, để ở `eval/labels.csv` — **công cụ của bản chạy thử không đọc file nhãn**; gán **trước lượt 1, không sửa sau khi đã chạy** |
-| Số dòng / số đoạn | 6 câu ôn tập (3 thật, 3 còn giả) · 5 đoạn (3 thật Day03, 2 còn giả Day05) · 2 nhãn — số mới nhất: `python eval/check_data.py` |
-| Phiên bản / ngày lấy | Lấy 27/11/2026 trên preclass-online.com bằng tài khoản học viên; mã video theo data (`d03-r2-v0N` = bài giảng thứ N của ngày, không tính mini lab) |
+| Số dòng / số đoạn | 6 câu ôn tập (6 thật) · 7 đoạn (3 Day03, 4 Day05, 0 giả) · 6 nhãn — số mới nhất: `python eval/check_data.py` |
+| Phiên bản / ngày lấy | Day03 lấy 27/11/2026, Day05 lấy 28/11/2026 trên preclass-online.com bằng tài khoản học viên; mã video theo data (`dNN-r2-v0N` = bài giảng thứ N của ngày, không tính mini lab); ảnh từng câu / slide ở `evidence/screenshots/` |
 | Nhãn | thật (trích từ tài liệu khoá, chỉ đoạn ngắn) |
-| Giới hạn | Chỉ 2 ngày học, 6 câu; người dựng tự chọn đoạn → có thể thiên về đoạn dễ tìm; nhãn `doan_dung` do người gán, chưa đo độ khớp giữa hai người |
+| Giới hạn | Chỉ 2 ngày học, 6 câu; người dựng tự chọn đoạn → có thể thiên về đoạn dễ tìm; kho chỉ 7 đoạn nên việc tra đoạn dễ hơn thực tế (cả ngày có 6 video × 3–5 phút); vị trí đoạn Day05 gợi ý từ Snoop → có thể kéo nhãn về phía đoạn Snoop hay chỉ; nhãn do một người gán, người thứ hai kiểm (khớp / không khớp), chưa đo độ khớp khi hai người gán độc lập |

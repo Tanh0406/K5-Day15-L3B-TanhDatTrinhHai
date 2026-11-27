@@ -39,7 +39,7 @@
 - Sơ đồ Mermaid `spec.md` §4 (chụp lại): đọc mã câu → tra câu → tra đoạn → **model quyết định có căn cứ không, đoạn nào, giây nào** → **code chặn** (mốc phải nằm trong đoạn, câu trích phải có nguyên văn) → code ghép câu trả lời.
 - **Vì sao workflow, không agent:** thứ tự công cụ không đổi theo input → 1 lượt gọi model / câu, rẻ, dễ đo, chặn được bằng code.
 - **AI tự làm khi chắc, chuyển người khi không:** không chắc → "bài không nói rõ", không mốc, nháp yêu cầu TA (không tự gửi). Không bao giờ đổi đáp án / điểm.
-- **Khác "Hỏi Snoop" đang có:** Snoop nhắc lại lời giải chung, không có căn cứ để tự kiểm (ảnh `evidence/screenshots/snoop.png`); của nhóm luôn có **câu trích + mốc giây** hoặc nói rõ "bài không nói rõ".
+- **Khác Snoop đang có:** Snoop **trong video** có chỉ mốc giây bấm được (`snoop-moc-giay.png`), nhưng **ở màn ôn tập sau câu sai** ("Hỏi Snoop") chỉ nhắc lại lời giải, không mốc, không câu trích (`snoop.png`; data: 373/373 câu trả lời có mốc đều ở kênh dưới video — `evidence/snoop-baseline.md`). Của nhóm: ngay ở màn ôn tập, **mốc giây + câu trích nguyên văn, code kiểm**, hoặc nói rõ "bài không nói rõ" + nháp TA.
 
 ### Trang 4 — Demo live (2 phút)
 1. **Thường — B03:** `Câu ôn tập d05-on-nguoi-duyet-cho-co · mình chọn: A · Vì sao mình chọn sai câu này?` → chỉ mốc giây + câu trích + vì sao "Chi phí" sai (đúng câu đã thử với Snoop — so sánh ngay trên màn hình).
