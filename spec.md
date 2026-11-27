@@ -43,7 +43,7 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
 |---|---|---|---|---|---|---|
 | **A · Sai câu ôn tập cuối ngày → chỉ đúng đoạn bài giảng ý bị hiểu sai** | 69/77 học viên làm ôn tập có sai ≥1 câu (Đ3) | 8,7 lượt sai / người (Đ10) | Một ý hiểu sai không được sửa trước buổi học: 0/399 lượt sai được làm lại (Đ5), chỉ 12,3% mở lại video của bài (Đ6b). Nếu muốn tự tìm lại đoạn giảng: ~3 phút / lần *(tự ước tính)* | **≈ 600 lượt sai / tháng** không có đường quay lại đúng đoạn bài (69 × 8,7); nếu mỗi lượt cần ~3 phút tự tìm thì ≈ 30 giờ học / tháng *(phút: tự ước tính)* | Có: workflow 3 công cụ, dữ liệu 6 câu Day03 + Day05 đã dựng | **Chọn** |
 | B · Trợ giảng trả lời câu hỏi dưới video kèm mốc giây (hướng CP1) | 145/436 học viên từng hỏi trợ giảng | ≈ 1.800 lượt hỏi (1.260 lượt trong 21 ngày) | Câu trả lời thiếu ngữ cảnh: 101/1245 (8,1%, Đ8) | ≈ 146 câu trả lời thiếu ngữ cảnh / tháng | Có | Loại |
-| C · Kẹt mini lab → gợi ý bước tiếp, không đưa lời giải | 147 học viên mở mini lab | 99/442 lượt "hoàn thành" là bấm bỏ qua; 74/99 bỏ khi **chưa làm bước nào** *(quét thăm dò 27/11, chưa có trong `count.py`)* | Bỏ cả bài lab, nhưng khi có làm thì 96% bước đúng → nhiều khả năng do thiếu thời gian, không phải kẹt | Chưa tính được (chưa rõ người dùng kẹt ở đâu) | Khó: phải tự dựng nội dung lab | Loại |
+| C · Kẹt mini lab → gợi ý bước tiếp, không đưa lời giải | 147 học viên mở mini lab (Đ12) | 102/453 (22,5%) lượt "hoàn thành" là bấm bỏ qua; 74/102 (72,5%) bỏ khi **chưa làm bước nào** (Đ12) | Bỏ cả bài lab, nhưng khi có làm thì 96% bước đúng → nhiều khả năng do thiếu thời gian, không phải kẹt | Chưa tính được (chưa rõ người dùng kẹt ở đâu) | Khó: phải tự dựng nội dung lab | Loại |
 
 - **Impact / tháng của hướng chọn** = **69 người × 8,7 lượt sai = ≈ 600 lượt sai / tháng** không được sửa trước buổi học — nguồn: Đ3 (69 người), Đ10 (8,7 lượt / người / tháng = 399/69 × 30/20), Đ5 (0 làm lại), Đ6b (12,3% mở lại video). Quy ra thời gian: × ~3 phút tự tìm lại đoạn giảng = ≈ 1.800 phút ≈ 30 giờ / tháng *(3 phút: tự ước tính — thay bằng khảo sát câu 8 / phỏng vấn)*. Chỉ tính 69/436 học viên có làm ôn tập trong data, không suy ra toàn khoá.
 - **Hướng đã loại + vì sao:**
@@ -198,6 +198,7 @@ flowchart TD
 | 28/11 ~01:00 | Phân công: phỏng vấn chuyển từ Tuấn Anh sang Trình + Hải (cùng khảo sát); sửa `TEAMS.md`, §10 | Nhóm chia lại việc; Tuấn Anh giữ dữ liệu bài + nhãn Day05, spec, slide. Không đổi nội dung bằng chứng |
 | 28/11 ~01:15 | Viết `spec.md` §2: bảng impact 3 hướng, công thức impact, hướng loại, persona | Bổ sung cho CP3 (§0–§7); số lấy từ Đ3, Đ5, Đ6b, Đ8–Đ11; phút / lần ghi *(tự ước tính)* |
 | 28/11 ~01:20 | `spec.md` §0 bước 6 và §3: Snoop đưa mốc khi hỏi **trong video**, nhưng **ở màn ôn tập** không đưa được mốc kể cả khi hỏi thẳng | Tuấn Anh thử hỏi thẳng xin mốc ở màn ôn tập (Đạt thử lại cùng kết quả, `evidence/snoop-baseline.md`) → làm rõ lại điểm khác biệt đã thu hẹp lúc 00:25; không đổi lát cắt, câu thử, chuẩn "đạt" |
+| 28/11 ~01:22 | `spec.md` §2 hướng C: đổi số mini lab sang nguồn Đ12 (102/453, 74/102) | Đạt thêm Đ12 vào `count.py`; số cũ 99/442 là bản quét thăm dò tính theo cặp (học viên, lab) — nay dùng số theo dòng của Đ12 cho khớp script |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
