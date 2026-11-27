@@ -5,7 +5,7 @@
 ## 1. Dataset → xử lý
 
 - **Data thật `data/preclass`** (BTC, không nằm trong repo): dùng để đào bằng chứng và chọn câu thử — 10 câu ôn tập sai ≥40%, lựa chọn sai học viên hay chọn (`evidence/count.py`).
-- **Dữ liệu bài Day03, Day05** (`data/lessons/`, nhóm tự dựng từ pre-class): đề, lựa chọn, đáp án, đoạn trích lời giảng có mã video + khoảng giây. Nhãn đoạn đúng (`doan_dung`) để chấm ở `eval/labels.csv` — công cụ của bản chạy thử không đọc file nhãn.
+- **Dữ liệu bài Day03, Day05** (`data/lessons/`, nhóm tự dựng từ pre-class): đề, lựa chọn, đáp án, đoạn trích lời giảng có mã video + khoảng giây. *Hiện phần lớn còn là dữ liệu giả để chạy khung (xem trạng thái ở `data/DATA_CARD.md`), thay xong trước lượt 1.* Nhãn đoạn đúng (`doan_dung`) để chấm ở `eval/labels.csv` — công cụ của bản chạy thử không đọc file nhãn.
 - Chi tiết: `data/DATA_CARD.md`.
 
 ## 2. Bộ câu thử dựng ra sao

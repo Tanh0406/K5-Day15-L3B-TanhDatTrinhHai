@@ -9,11 +9,11 @@
   },
   {
     "id": "d05-on-nguoi-duyet-cho-co",
-    "_ghi_chu": "GIẢ (CP2)",
-    "de": "(giả) Khi nào cần chỗ người duyệt trong luồng AI?",
-    "lua_chon": {"A": "(giả) Khi chi phí cao", "B": "(giả) Khi model chậm", "C": "(giả) Khi sai thì đắt", "D": "(giả) Khi có nhiều dữ liệu"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (Day05 'AI Requirements & UX', ôn tập câu 4/12, ảnh evidence/screenshots/on-tap-sai.png). Mã câu suy ra: đáp án C và lượt chọn A khớp data; Day05 có đúng 12 câu ôn tập",
+    "de": "Một sàn thương mại điện tử cho nhân viên duyệt mọi mô tả sản phẩm AI viết, mỗi người 400 mô tả một giờ, chỉ thấy bản AI viết. Vấn đề lớn nhất là gì?",
+    "lua_chon": {"A": "Chi phí: thuê người duyệt làm mất lợi thế giá rẻ của AI", "B": "Tốc độ: 400 mô tả một giờ vẫn còn quá chậm so với AI", "C": "Vai trò: quá nhiều ca, thiếu thông tin để duyệt thật", "D": "Phạm vi: nên bỏ khâu duyệt, vì AI viết mô tả đã ổn"},
     "dap_an": "C",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Người duyệt chỉ có vai trò thật khi rõ duyệt ca nào, thấy thông tin gì, có bao lâu và sửa được gì. Duyệt 400 ca một giờ chỉ với bản AI viết thì họ sẽ bấm duyệt theo quán tính: có người trong vòng lặp nhưng không kiểm soát thật."
   },
   {
     "id": "d05-on-khong-doi-code",

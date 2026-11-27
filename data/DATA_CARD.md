@@ -16,6 +16,8 @@
 
 ## Dataset 2 · Bài và câu ôn tập Day03, Day05 có mã đoạn *(đang dựng)*
 
+> **Trạng thái hiện tại (27/11 19:00):** `data/lessons/` vẫn là **dữ liệu GIẢ** để khung chạy được — mọi dòng giả có chữ `(giả)` và trường `_ghi_chu: "GIẢ"`. Đã thay bằng nội dung thật: 1/6 câu (`d05-on-nguoi-duyet-cho-co`, chép từ ảnh pre-class). Đoạn lời giảng: 0 đoạn thật. Toàn bộ phải thay xong **trước lượt 1**; lượt nào chạy trên dữ liệu giả thì không báo cáo.
+
 | | |
 |---|---|
 | Dùng để làm gì | Nguồn cho công cụ của bản chạy thử (tra câu ôn tập, tra đoạn bài giảng có mốc giây) · nhãn đúng `doan_dung` để chấm `chi_dung_doan`, `trich_dung_bai` |
