@@ -34,15 +34,19 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
+> Số lấy từ `evidence/data-mining.md` (chạy lại: `python evidence/count.py <data/preclass>`). Data 05–25/11/2026, chỉ nhóm L3-4 trên pre-class (436 học viên có hoạt động). Số "/ tháng" = số đếm × 30 / số ngày có dữ liệu. Ô ghi *(tự ước tính)* là chưa có nguồn — sẽ thay bằng số khảo sát / phỏng vấn ở CP4.
+
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
+| **A · Sai câu ôn tập cuối ngày → chỉ đúng đoạn bài giảng ý bị hiểu sai** | 69/77 học viên làm ôn tập có sai ≥1 câu (Đ3) | 8,7 lượt sai / người (Đ10) | Một ý hiểu sai không được sửa trước buổi học: 0/399 lượt sai được làm lại (Đ5), chỉ 12,3% mở lại video của bài (Đ6b). Nếu muốn tự tìm lại đoạn giảng: ~3 phút / lần *(tự ước tính)* | **≈ 600 lượt sai / tháng** không có đường quay lại đúng đoạn bài (69 × 8,7); nếu mỗi lượt cần ~3 phút tự tìm thì ≈ 30 giờ học / tháng *(phút: tự ước tính)* | Có: workflow 3 công cụ, dữ liệu 6 câu Day03 + Day05 đã dựng | **Chọn** |
+| B · Trợ giảng trả lời câu hỏi dưới video kèm mốc giây (hướng CP1) | 145/436 học viên từng hỏi trợ giảng | ≈ 1.800 lượt hỏi (1.260 lượt trong 21 ngày) | Câu trả lời thiếu ngữ cảnh: 101/1245 (8,1%, Đ8) | ≈ 146 câu trả lời thiếu ngữ cảnh / tháng | Có | Loại |
+| C · Kẹt mini lab → gợi ý bước tiếp, không đưa lời giải | 147 học viên mở mini lab | 99/442 lượt "hoàn thành" là bấm bỏ qua; 74/99 bỏ khi **chưa làm bước nào** *(quét thăm dò 27/11, chưa có trong `count.py`)* | Bỏ cả bài lab, nhưng khi có làm thì 96% bước đúng → nhiều khả năng do thiếu thời gian, không phải kẹt | Chưa tính được (chưa rõ người dùng kẹt ở đâu) | Khó: phải tự dựng nội dung lab | Loại |
 
-- **Impact / tháng** của hướng chọn = __ người × __ lần × __ phút = __ — nguồn từng thừa số: __ (không có nguồn thì ghi rõ *(tự ước tính)*)
-- Hướng ĐÃ LOẠI + vì sao (giữ lại, đừng xoá):
-- Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
+- **Impact / tháng của hướng chọn** = **69 người × 8,7 lượt sai = ≈ 600 lượt sai / tháng** không được sửa trước buổi học — nguồn: Đ3 (69 người), Đ10 (8,7 lượt / người / tháng = 399/69 × 30/20), Đ5 (0 làm lại), Đ6b (12,3% mở lại video). Quy ra thời gian: × ~3 phút tự tìm lại đoạn giảng = ≈ 1.800 phút ≈ 30 giờ / tháng *(3 phút: tự ước tính — thay bằng khảo sát câu 8 / phỏng vấn)*. Chỉ tính 69/436 học viên có làm ôn tập trong data, không suy ra toàn khoá.
+- **Hướng đã loại + vì sao:**
+  - **B:** trợ giảng hiện tại **đã** trích mốc giây trong 373/604 (61,8%) câu trả lời từ 13/11 (Đ9) và chỉ 8,1% thiếu ngữ cảnh → khoảng trống nhỏ, trùng tính năng đã có. Giả thuyết 1 đạt một vế nhưng nhóm đổi hướng (`evidence/hypothesis.md`).
+  - **C:** data cho thấy học viên bỏ lab **trước khi bắt đầu**, không phải kẹt giữa chừng → gợi ý bước không chạm đúng chỗ đau; thêm nữa nội dung lab phải tự dựng, nặng trong ~10 giờ.
+- **Số lần / tháng của từng kiểu người dùng** (persona ở §8, `cost/personas.yaml`, nguồn Đ11): làm ôn tập 1 ngày — 42/77 (54,5%), 1,5 phiên / người / tháng · 2–3 ngày — 28/77 (36,4%), 3,2 phiên · ≥4 ngày — 7/77 (9,1%), 9,6 phiên; mỗi phiên 2,4–3,0 lượt sai.
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - **Trợ giảng Snoop — nút "Hỏi Snoop" sau câu ôn tập sai** (trên chính trang pre-class; thử 27/11/2026, Day05 câu 4/12, chọn A, đáp án C — cùng câu với câu thử `B03`; ảnh `evidence/screenshots/snoop.png`):
@@ -187,6 +191,7 @@ flowchart TD
 | 28/11 00:25 | `spec.md` §0 thêm bước 6 và §3 sửa "đáng học / đáng né / mình khác" cho Snoop; thêm ảnh `evidence/screenshots/snoop-moc-giay.png` | Thử lại Snoop khi tìm đoạn giảng Day05: Snoop **có** đưa mốc giây bấm được khi hỏi thẳng nội dung → bản CP2 viết "Snoop không có mốc" là quá rộng; thu hẹp khác biệt về "mốc + câu trích kiểm bằng code trong luồng sau câu sai" và nhánh "bài không nói rõ → TA". Không đổi lát cắt, câu thử, chuẩn "đạt" |
 | 28/11 ~01:00 | Chốt model đo: **Gemini `gemini-3.1-flash-lite`** (thay OpenAI dự kiến); `cost/personas.yaml` thêm giá `gemini-3.1-flash-lite` 0,25/1,50 và `gemini-4-hydrogen` 1,50/7,50 (bảng giá BTC 25/11/2026); `codebase/ai.py` tự gửi lại khi API trả 429/500/503 (chờ 10→60s, tối đa 4 lần) | Nhóm hết key OpenAI, dùng gói Gemini; gói miễn phí giới hạn số lần gọi mỗi phút → không thử lại thì lượt chạy hỏng giữa chừng. Chỉ gửi lại đúng yêu cầu cũ, không đổi prompt / luồng; chưa chạy lượt nào bằng model thật |
 | 28/11 ~01:00 | Phân công: phỏng vấn chuyển từ Tuấn Anh sang Trình + Hải (cùng khảo sát); sửa `TEAMS.md`, §10 | Nhóm chia lại việc; Tuấn Anh giữ dữ liệu bài + nhãn Day05, spec, slide. Không đổi nội dung bằng chứng |
+| 28/11 ~01:15 | Viết `spec.md` §2: bảng impact 3 hướng, công thức impact, hướng loại, persona | Bổ sung cho CP3 (§0–§7); số lấy từ Đ3, Đ5, Đ6b, Đ8–Đ11; phút / lần ghi *(tự ước tính)* |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
