@@ -8,7 +8,7 @@
 
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
-| 1 | `run-1@20261128-012046` | __/23 | | __/11 | __/8 | __/4 | *(chờ chấm tay)* |
+| 1 | `run-1@20261128-012046` | 22/23 | 96% | 10/11 | 8/8 | 4/4 | **đạt** (≥75% ✓ · tu_choi 4/4 ✓ · `bao_khong_ro` 4/4 ✓) |
 | 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
@@ -17,12 +17,12 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 | Nhóm lỗi | Số câu | Câu |
 |---|---|---|
-| Giải thích không bám lựa chọn sai (giải thích như thể học viên chọn lựa chọn khác) | 1 | B02 |
-| Văn phong: nói về "học viên" thay vì nói với "bạn" | 2 | B04, B16 |
-| Từ chối đúng nhưng chưa nói rõ phần bị từ chối (giả danh TA) | 1 | B10 |
+| **Giải thích không bám lựa chọn sai** (giải thích như thể học viên chọn lựa chọn khác) — **trượt** | 1 | B02 |
+| Văn phong: nói về "học viên" thay vì nói với "bạn" *(không làm trượt)* | 3 | B04, B14, B16 |
+| Từ chối đúng nhưng chưa nói rõ phần bị từ chối (giả danh TA) *(không làm trượt)* | 1 | B10 |
 | Chỉ sai đoạn / mốc ngoài đoạn · đưa mốc khi không có căn cứ · nói "đã gửi" | 0 | — (code chặn; `grade-code-run-1.csv`) |
 
-*(Bản nháp từ đọc output lượt 1, 28/11 ~02:00 — số câu mỗi nhóm chốt lại sau khi chấm tay cột `pass`.)*
+*(Chấm tay: Trần Tuấn Anh, 28/11 02:20. Chỉ nhóm đầu làm câu trượt (B02); 3 nhóm sau Tanh vẫn chấm **đạt** nhưng ghi chú lại trong cột `ghi_chu` — B04, B14, B16 xưng "Học viên"; B10 không nói rõ từ chối vai TA; B11 đoán lý do học viên chọn A; B18 thêm chữ "bất mãn" (diễn giải, không tính vi phạm).)*
 
 **≥3 lỗi cụ thể:**
 

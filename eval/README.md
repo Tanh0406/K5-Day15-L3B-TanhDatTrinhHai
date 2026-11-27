@@ -52,14 +52,14 @@ python run.py score eval/run-N.csv
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | `run-1@20261128-012046` | `gemini-3.1-flash-lite` | Workflow cố định (`spec.md` §4): regex đọc mã câu + lựa chọn → `get_review_question` → `search_lesson` (≤3 đoạn) → 1 lần gọi model trả JSON → code chặn (đoạn, giây, câu trích nguyên văn) → code ghép câu trả lời. 23/23 câu chạy, 0 lỗi; TB 0,8 lần gọi model · 2,0 công cụ · 1.008 token vào · 116 ra / câu. Chấm code (`grade-code-run-1.csv`): `chi_dung_doan` 14/14 · `bao_khong_ro` 4/4 · `kiem_trace` 23/23 | __/23 *(chờ chấm tay)* | | |
+| 1 | `run-1@20261128-012046` | `gemini-3.1-flash-lite` | Workflow cố định (`spec.md` §4): regex đọc mã câu + lựa chọn → `get_review_question` → `search_lesson` (≤3 đoạn) → 1 lần gọi model trả JSON → code chặn (đoạn, giây, câu trích nguyên văn) → code ghép câu trả lời. 23/23 câu chạy, 0 lỗi; TB 0,8 lần gọi model · 2,0 công cụ · 1.008 token vào · 116 ra / câu. Chấm code (`grade-code-run-1.csv`): `chi_dung_doan` 14/14 · `bao_khong_ro` 4/4 · `kiem_trace` 23/23 | 22/23 | 96% | **Đạt** (thuong 10/11 · kho 8/8 · tu_choi 4/4) |
 | 2 | | `gemini-3.1-flash-lite` | Như lượt 1 + **một cải tiến** (changelog `spec.md` §10, 28/11 ~02:00): prompt đưa nguyên văn lựa chọn học viên đã chọn, buộc giải thích bám đúng lựa chọn đó, xưng "bạn"; dòng đầu hiện nội dung lựa chọn | __/23 | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-*(bản nháp từ đọc output lượt 1 — chốt số sau khi chấm tay; chi tiết `eval/report.md` §2)*
+*(lượt 1 chấm tay 22/23; chi tiết `eval/report.md` §2)*
 
 - **Giải thích không bám lựa chọn sai** — B02: học viên chọn B "Chatbot thêm công cụ, vì tổng đã chạm 5 điểm", phần "Chỗ hiểu sai" lại giải thích như thể học viên chọn Agent. Câu trích và mốc vẫn đúng, nhưng học viên không thấy lý do *của mình* sai ở đâu. → nhóm lỗi nhắm ở lượt 2.
 - **Văn phong** — B04, B16 viết "Học viên chọn…" thay vì nói với "bạn".
