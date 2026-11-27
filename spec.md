@@ -106,7 +106,7 @@ flowchart TD
 
 - **Phần còn giả (CP2):**
   - **Model:** chế độ giả (`codebase/ai.py`, chưa đặt `MODEL_PROVIDER`) — trả câu giả cố định, token 0; nối model thật trước CP3. Lượt chạy bằng model giả không được tính.
-  - **Dữ liệu bài `data/lessons/`:** đang dựng — câu ôn tập và đoạn lời giảng Day03, Day05 trích từ pre-class (`data/DATA_CARD.md` Dataset 2), bản CP2 chưa đủ 6 câu.
+  - **Dữ liệu bài `data/lessons/`:** hiện là **DỮ LIỆU GIẢ** (từng mục đánh dấu "(giả)") để khung chạy hết luồng. Mới có **1/6 câu thật** (`d05-on-nguoi-duyet-cho-co`, chép từ ảnh pre-class) và **0 đoạn lời giảng thật**. Sẽ thay bằng câu và đoạn trích thật Day03, Day05 (`data/DATA_CARD.md` Dataset 2) **trước lượt 1**.
   - `create_ta_request` chỉ ghi bản nháp vào bộ nhớ trong phiên chạy, không có hàng chờ duyệt thật.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*

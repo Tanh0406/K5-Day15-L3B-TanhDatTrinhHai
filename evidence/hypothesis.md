@@ -43,4 +43,14 @@
   - trong số đó, **≥2 người** hoặc đã không quay lại bài, hoặc quay lại nhưng **phải tự tìm đoạn giảng** (kể được mất bao lâu).
   - **Sai nếu:** ≥2/3 người nói đọc lời giải là đủ hiểu, hoặc không nhớ được lần nào → ghi giả thuyết 2 sai, giữ số thật, cân nhắc thu hẹp sang nhánh "câu nhiều người sai giống nhau → báo TA".
 - **Câu hỏi phỏng vấn đã chốt:** *"Lần gần nhất sai câu ôn tập cuối ngày, đọc lời giải xong bạn đã hiểu chưa? Có quay lại xem video không, tìm đoạn đó mất bao lâu?"* · *"Bạn có bấm Hỏi Snoop không? Vì sao có / không?"*
-- **Nguồn:** [x] đào data (đã chạy, mô tả hành vi) · [x] phỏng vấn ≥3 (kiểm "vì sao" — nguồn kiểm chính của giả thuyết 2) · [ ] khảo sát ≥20.
+- **Nguồn:** [x] đào data (đã chạy, mô tả hành vi) · [x] phỏng vấn ≥3 (kiểm "vì sao") · [x] khảo sát ≥20 (đếm "bao nhiêu người như vậy"; form ở `evidence/survey/questions.md`).
+
+### Ngưỡng khảo sát cho giả thuyết 2 *(viết 27/11/2026 19:03 — TRƯỚC khi form mở, chưa có phiếu trả lời nào)*
+
+- **Tập đếm (ghi trước):** chỉ phiếu có câu 1 = "Học viên L3A" hoặc "Học viên L3B", **và** câu 2 ≠ "0 ngày" (có làm ôn tập), **và** câu 5 ∈ {1, 2, 3, 4 trở lên} (lần gần nhất có sai ≥1 câu). Gọi số phiếu này là **n**. Người trong nhóm không điền form.
+- **Mình đúng nếu thấy (cả hai):**
+  - **Câu 7:** trong n phiếu, bỏ phiếu chọn "Không đọc lời giải" / "Không nhớ" → còn n7; **≥50% của n7** chọn "Hiểu một phần" hoặc "Chưa hiểu".
+  - **Câu 6:** **≥60% của n** **không** tick "Quay lại xem video bài đó".
+- **Sai nếu:** câu 7 có >50% của n7 chọn "Hiểu rõ" → đọc lời giải là đủ, pain nhỏ hơn nhóm nghĩ; ghi thật, giữ số.
+- **Chỉ để mô tả, không dùng làm ngưỡng:** câu 8 (thời gian tìm lại đoạn giảng), câu 9 (đến lớp còn nhớ không), tỉ lệ tick "Bấm Hỏi Snoop" ở câu 6.
+- **Điều kiện ghi %:** tổng phiếu hợp lệ (câu 1 = L3A / L3B) ≥20 mới tính là đạt ngưỡng nguồn khảo sát; n < 10 thì chỉ ghi x/n, không ghi %.
