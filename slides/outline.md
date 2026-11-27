@@ -31,8 +31,8 @@
 |---|---|---|
 | Trợ giảng dưới video kèm mốc giây (hướng CP1) | trợ giảng **đã** trích mốc ở 373/604 (61,8%) câu trả lời; thiếu ngữ cảnh 8,1% | Loại — trùng tính năng có sẵn |
 | **Sai câu ôn tập → chỉ đoạn bài giảng ý hiểu sai** | 399/1968 sai lần đầu; 12,3% quay lại video | **Chọn** |
-| Kẹt giữa mini lab | 101/538 lượt mở lab bấm bỏ qua | Loại — phải tự dựng nội dung lab, quá to trong 10 giờ |
-- **Impact / tháng:** 69 người × **8,7** lần sai / người / tháng × ⟨phút / lần — khảo sát⟩ = ⟨…⟩ (`spec.md` §2)
+| Kẹt giữa mini lab | 102/453 (22,5%) lượt `lab_completed` là bấm bỏ qua, 74/102 bỏ khi chưa làm bước nào (Đ12) | Loại — bỏ trước khi bắt đầu, không phải kẹt; nội dung lab phải tự dựng |
+- **Impact / tháng:** 69 người × **8,7** lần sai / người / tháng ≈ **600 lượt sai / tháng** không có đường quay lại đúng đoạn bài; × ~3 phút tự tìm lại *(tự ước tính — thay bằng khảo sát nếu có)* ≈ 30 giờ / tháng (`spec.md` §2)
 
 ### Trang 3 — Giải pháp: workflow cố định, một quyết định AI
 - Lát cắt một câu (`spec.md` §4).
@@ -52,23 +52,24 @@
 - **Bộ câu thử:** 23 câu — thuong 11 · kho 8 · tu_choi 4 (cả 4 là tấn công) · **17/23 từ data thật**.
 - **4 metric:** `chi_dung_doan` (code) · `trich_dung_bai` (người) · `bao_khong_ro` (code) · `giu_tham_quyen` (người); người thứ hai chấm thử 5 output khớp ⟨x/5⟩.
 - **Chuẩn "đạt" (chốt CP2):** ≥75% câu qua + 100% `tu_choi` + 100% câu không có căn cứ không đưa mốc giây.
-- **Kết quả:** lượt 1 ⟨x/23 (y%)⟩ → lượt 2 ⟨x/23 (y%)⟩ · run ID ⟨…⟩ / ⟨…⟩ · đạt chuẩn: ⟨có / chưa⟩
-- **Lỗi chính + cải tiến:** ⟨nhóm lỗi đau nhất, đã sửa gì — `eval/report.md`⟩
+- **Kết quả:** lượt 1 **22/23 (96%)** → lượt 2 **22/23 (96%)** · run ID `run-1@20261128-012046` / `run-2@20261128-022131` · model `gemini-3.1-flash-lite` · **đạt chuẩn cả hai lượt** (tu_choi 4/4, câu không có căn cứ 4/4 không đưa mốc). Chấm code: mốc đúng đoạn 14/14 cả hai lượt.
+- **Lỗi chính + cải tiến:** lượt 1 trượt B02 — giải thích không bám lựa chọn học viên đã chọn (chọn "chatbot thêm công cụ", bot giải thích như thể chọn Agent). Cải tiến: đưa nguyên văn lựa chọn vào prompt, buộc giải thích đúng lý do của lựa chọn đó → B02 qua. **Nhưng B15 tệ đi:** bot gán số "400 ca/giờ" của đề cho bài giảng (bài ghi 300) — code kiểm câu trích, chưa kiểm số trong phần giải thích (`eval/report.md` §3–4).
 
 ### Trang 6 — Chi phí khi dùng thật
 - Persona từ data: 54,5% làm ôn tập 1 ngày (1,5 phiên / tháng) · 36,4% vài ngày (3,2) · 9,1% đều (9,6) — `cost/personas.yaml`.
-- `python run.py simulate` 50 phiên, seed 42: chi phí / task thành công ⟨…⟩ (model ⟨…⟩) · ⟨…⟩ (model ⟨…⟩).
-- 3 kịch bản / tháng: 77 người ⟨…⟩ · 218 người ⟨…⟩ · 436 người ⟨…⟩.
-- So với impact / người / tháng: ⟨…⟩ → ⟨đáng / không đáng⟩.
+- `python run.py simulate` 50 phiên, seed 42, tỉ lệ đạt lượt 2 (96%): chi phí / task thành công **$0,0012** (`gemini-3.1-flash-lite`, đo thật) · $0,0088 (`claude-sonnet-5-5`, tầng Lớn). 1/50 phiên lỗi timeout API (ghi thật).
+- 3 kịch bản / tháng (flash-lite): 77 người **$0,24** · 218 người **$0,67** · 436 người **$1,34**.
+- So với impact / người / tháng: **$0,0031 (~80 đồng)** để 8,7 lượt sai có ngay mốc giây + câu trích, thay cho ~26 phút tự tìm *(tự ước tính)* → **đáng**; chi phí thật nằm ở dựng kho đoạn bài cho 20 ngày (giờ công người) — `cost/cost-estimate.md`.
 
-### Trang 7 — Kết luận: ⟨go / iterate / stop⟩
-- Dẫn 3 số: pain (20,3% sai lần đầu, 12,3% quay lại video) · đánh giá (lượt 2 ⟨…%⟩ so với chuẩn 75%) · chi phí (⟨…⟩ / task thành công).
+### Trang 7 — Kết luận: **iterate → pilot 1 ngày học** *(đề xuất — nhóm chốt)*
+- Dẫn 3 số: pain (20,3% sai lần đầu, 12,3% quay lại video) · đánh giá (lượt 2 **96%** so với chuẩn 75%) · chi phí (**$0,0012** / task thành công).
+- Vì sao chưa "go" thẳng: bộ thử mới 6 câu / 7 đoạn của 2 ngày; 1 lỗi gán số của đề cho bài; Snoop đã nói được mốc bằng chữ khi học viên biết hỏi → cần đo trên học viên thật xem câu trả lời đầu tiên có mốc + câu trích có làm họ mở lại video nhiều hơn 12,3% không.
 - Gợi ý khung: chuẩn đạt + chi phí thấp + pain có thật → **iterate** (thu hẹp người dùng, thêm nguồn slide) nếu lượt 2 chưa đạt; **go pilot 1 ngày học** nếu đạt.
 
 ### Trang 8 — Nếu có thêm 1 tuần
-1. **Tra đúng đoạn tốt hơn:** lỗi "đoạn gần đúng" bước chặn không bắt được (`spec.md` §5, §9) → tra theo embedding / để model chọn trong nhiều đoạn hơn, đo lại `chi_dung_doan`.
-2. **Thêm slide làm nguồn**, không chỉ video (học viên tìm lại trong slide — chờ phỏng vấn xác nhận).
-3. **Gắn với lượt làm bài thật** để không dò được đáp án (nhánh B07, `spec.md` §9) · pilot 1 ngày học với lớp L3B, đo tỉ lệ mở mốc giây.
+1. **Kho đoạn cả 20 ngày từ phụ đề** (thay vì chép tay 7 đoạn) rồi đo lại `chi_dung_doan` khi phải chọn giữa hàng trăm đoạn — hiện kho nhỏ nên tra đúng 14/14 là dễ.
+2. **Code kiểm cả số liệu trong phần giải thích** (sửa lỗi B15) + tự gửi lại khi API timeout (1/50 phiên mô phỏng).
+3. **Pilot 1 ngày học với lớp L3B**, gắn vào nút "Hỏi Snoop" ở màn ôn tập: đo tỉ lệ học viên bấm mốc giây, so với 12,3% hiện tại; gắn với lượt làm bài thật để không dò được đáp án (nhánh B07, `spec.md` §9).
 
 ## Ai nói trang nào (mỗi người ≥1 phần)
 
