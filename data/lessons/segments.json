@@ -9,11 +9,11 @@
   },
   {
     "code": "D05-S02",
-    "_ghi_chu": "GIẢ (CP2)",
-    "video": "d05-r1-v04",
-    "tu": 60,
-    "den": 120,
-    "text": "(giả) Cần chỗ người duyệt khi AI sai thì đắt, chi phí gọi model không quyết định việc có người duyệt hay không."
+    "_ghi_chu": "THẬT — trích từ pre-class 28/11/2026 (Day05 'AI Requirements & UX', Phần 2 'Tự động hay hỗ trợ' = d05-r2-v02, slide 9/30 'Người duyệt phải có vai trò thật', 2:25–2:54): chữ trên slide + 1 dòng phụ đề CC thấy trong ảnh (lúc 2:54). Vị trí gợi ý từ Snoop (Phần 2 · 02:25/02:37), người xem video xác nhận: Trần Tuấn Anh. Ảnh evidence/screenshots/d05-r2-v02-nguoi-duyet.png",
+    "video": "d05-r2-v02",
+    "tu": 145,
+    "den": 174,
+    "text": "Người duyệt phải có vai trò thật. Người duyệt cho có: Duyệt 300 ca trong một giờ. Chỉ thấy câu trả lời cuối của AI. Thói quen: bấm duyệt hết. Có người trong vòng lặp, nhưng không ai kiểm soát. Người duyệt có vai trò thật: Duyệt ca nào: chỉ ca hoàn phí trên 50 nghìn. Thấy gì: lịch sử đơn, lý do AI đề xuất. Trong bao lâu: trả lời khách trong 30 phút. Sửa được gì: đổi số tiền, từ chối, ghi lý do. Rồi ghi lại lý do để hệ thống học."
   },
   {
     "code": "D03-S01",
