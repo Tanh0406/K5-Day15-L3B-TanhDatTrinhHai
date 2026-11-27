@@ -29,16 +29,19 @@
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
-Ví dụ từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lần đầu ở câu khó, đã thấy đáp án, không mở lại video của bài trong 15 phút):
-1. `A00515` · câu `d04-on-cot-hai` (sai 11/27 lượt) · 09/11 — data dòng `A00515`
-2. `A00653` · câu `d03-on-tong-5-diem` (sai 12/20 lượt) · 10/11 — data dòng `A00653`
-3. `A03563` · câu `d03-on-tong-5-diem` · 10/11 — data dòng `A03563`
-4. Câu `d05-on-cot-canvas`: 12/15 lượt lần đầu sai, **cả 12 lượt sai đều chọn A** — `events.csv` `answer_submitted`, trường `chosen`
-5. Trợ giảng Snoop **ở màn ôn tập sau câu sai** (nút "Hỏi Snoop", thử 27/11, ảnh `evidence/screenshots/snoop.png`): chạm đúng lựa chọn sai, nhắc lại ý lời giải, **không có mốc giây hay câu trích từ bài** (4/4 lần thử); học viên phải tự hỏi thêm "đoạn nào, mốc giây mấy?" thì Snoop mới nói mốc **bằng chữ**, không bấm được, 2/3 lần không nói video nào (ảnh `snoop-on-tap-*.png`). Đối chiếu: khi đang **trong video** và hỏi thẳng nội dung, Snoop **có** đưa nút mốc bấm được (`evidence/screenshots/snoop-moc-giay.png`); data: cả 373 câu trả lời có mốc đều ở kênh hỏi dưới video, kênh hỏi lúc ôn tập 0 dòng — `evidence/snoop-baseline.md`
+Ví dụ pain từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lần đầu ở câu khó, đã thấy đáp án, **không mở lại video của bài trong 15 phút**; chép từ `evidence/data-mining.md` mục 4, tái lập bằng `python evidence/count.py <data/preclass>`):
+1. `A00515` · câu `d04-on-cot-hai` (sai 11/27 lượt lần đầu) · 09/11 16:50 UTC — data dòng `A00515`
+2. `A00295` · câu `d04-on-cot-hai` · 10/11 02:02 UTC — data dòng `A00295`
+3. `A00833` · câu `d04-on-cot-hai` · 10/11 07:52 UTC — data dòng `A00833`
+4. `A00653` · câu `d03-on-tong-5-diem` (sai 12/20 lượt lần đầu) · 10/11 10:36 UTC — data dòng `A00653`
+5. `A03563` · câu `d03-on-tong-5-diem` · 10/11 10:49 UTC — data dòng `A03563`
+6. Câu `d05-on-cot-canvas`: 12/15 lượt lần đầu sai, **cả 12 lượt sai đều chọn A** — `events.csv` `answer_submitted`, trường `chosen`: nhiều học viên hiểu sai **giống nhau**
+
+**Bối cảnh hệ thống hiện tại** (không phải ví dụ pain của học viên — quan sát công cụ đang có): Trợ giảng Snoop **ở màn ôn tập sau câu sai** (nút "Hỏi Snoop", thử 27/11, ảnh `evidence/screenshots/snoop.png`): chạm đúng lựa chọn sai, nhắc lại ý lời giải, **không có mốc giây hay câu trích từ bài** (4/4 lần thử); học viên phải tự hỏi thêm "đoạn nào, mốc giây mấy?" thì Snoop mới nói mốc **bằng chữ**, không bấm được, 2/3 lần không nói video nào (ảnh `snoop-on-tap-*.png`). Đối chiếu: khi đang **trong video** và hỏi thẳng nội dung, Snoop **có** đưa nút mốc bấm được (`evidence/screenshots/snoop-moc-giay.png`); data: cả 373 câu trả lời có mốc đều ở kênh hỏi dưới video, kênh hỏi lúc ôn tập 0 dòng — `evidence/snoop-baseline.md`
 
 Trích lời người được phỏng vấn *(điền nguyên văn từ `P1.md`…, bỏ tên)*:
-6. "…" — P1
-7. "…" — P2
+7. "…" — P1
+8. "…" — P2
 
 ## 4. Các nguồn có khớp nhau không
 

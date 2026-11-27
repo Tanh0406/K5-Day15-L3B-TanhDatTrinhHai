@@ -13,6 +13,8 @@
 
 ## Đã xong
 
+- [28/11 03:40] Bên Đạt: `evidence/summary.md` mục 3 — đủ **6 ví dụ pain từ data** (thêm `A00295`, `A00833` từ `data-mining.md` mục 4, không đếm mới; giữ ví dụ 6 `d05-on-cot-canvas` 12/12 chọn A); dòng Snoop tách thành "Bối cảnh hệ thống hiện tại"; trích phỏng vấn đánh số lại 7, 8. Đã kiểm 2 mã dòng trùng output `count.py`. Đang chạy `simulate` 50 phiên (`--rate-from eval/run-2.csv`).
+
 - [28/11 03:20] Bên Tanh: đính chính Snoop ở `spec.md` §0 bước 6 + §3 theo ảnh của Hải (mốc bằng chữ khi hỏi thẳng; "mình khác" = câu trả lời đầu tiên tự có video + giây + câu trích đã kiểm), changelog §10. Video bản chạy thử CP3 (AI thật, B03 + B09): https://youtu.be/3lQiD12fyUQ — đã ghi README hạng mục 7 (chỉ sửa 1 dòng đó).
 - [28/11 02:55] Bên Tanh: chấm tay lượt 2 — 22/23 (96%), B15=0; `spec.md` §7 lượt 2, changelog §10.
 - [28/11 02:40] Bên Tanh: sửa `spec.md` §4 "Phần còn giả" — dữ liệu bài thật 6/6 câu, 7/7 đoạn, model thật; changelog §10.
