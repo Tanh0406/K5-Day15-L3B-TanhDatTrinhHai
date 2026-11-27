@@ -27,6 +27,8 @@ Vì quét thăm dò làm trước khi viết cách đếm của hướng mới, 
 | Đ6 | Lượt có `video_opened` / `video_seeked` của cùng học viên trong **15 phút** sau `created_at` — tách (a) video bất kỳ, (b) video có cùng `lesson_id` | Lượt sai lần đầu; so với lượt đúng lần đầu |
 | Đ7 | Câu "khó": ≥10 lượt lần đầu và ≥40% sai | Câu có ≥10 lượt lần đầu |
 | Đ8, Đ9 | Bối cảnh giả thuyết 1 (trợ giảng dưới video) | Dòng `agent_replied` có khoá tương ứng; Đ9 chỉ từ 13/11 vì khoá `moc_trich_dan` chỉ có từ ngày đó |
+| Đ10 | Lượt sai lần đầu / học viên có sai, quy ra tháng (× 30 / số ngày từ lượt ôn tập đầu tới cuối) | Học viên có ≥1 lượt sai |
+| Đ11 | Nhóm học viên theo số ngày có làm ôn tập (1 · 2–3 · ≥4 ngày, ngày UTC); mỗi nhóm: phiên / người / tháng, lượt sai / phiên | Học viên có làm ôn tập; một phiên = một ngày làm ôn tập |
 
 - **Script:** `evidence/count.py` (thư viện chuẩn Python).
 
@@ -53,6 +55,8 @@ Vì quét thăm dò làm trước khi viết cách đếm của hướng mới, 
 | Đ7 | Câu khó (≥10 lượt, ≥40% sai) | 10/83 | 12,0% — 4 câu Day05, 2 câu Day03 |
 | Đ8 | Trợ giảng trả lời bị ghi thiếu ngữ cảnh | 101/1245 | 8,1% |
 | Đ9 | Trợ giảng trả lời có ≥1 mốc trích dẫn (từ 13/11) | 373/604 | 61,8% |
+| Đ10 | Lượt sai / học viên có sai / tháng | 399/69 × 30/20 | **8,7 lần** |
+| Đ11 | Làm ôn tập 1 ngày · 2–3 ngày · ≥4 ngày | 42/77 · 28/77 · 7/77 | 54,5% · 36,4% · 9,1% — 1,5 · 3,2 · 9,6 phiên / người / tháng; 2,88 · 2,42 · 2,96 lượt sai / phiên |
 
 **Đọc kết quả:**
 - 1/5 lượt ôn tập sai ngay lần đầu, và gần 9/10 học viên làm ôn tập gặp ít nhất một lần.

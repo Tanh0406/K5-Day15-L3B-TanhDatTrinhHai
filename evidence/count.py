@@ -93,6 +93,26 @@ def main(d):
     for _, q, v in hard:
         print("     %-32s sai %d/%d" % (q, v[0], v[1]))
 
+    print("\n== Tần suất (dùng cho spec.md §2 và cost/personas.yaml)")
+    span = (max(t(a["created_at"]) for a in first) - min(t(a["created_at"]) for a in first)).days + 1
+    wrong_users = {a["hv"] for a in wrong}
+    print("Đ10 Khoảng ngày có lượt ôn tập: %d ngày · lượt sai / học viên có sai / tháng (×30/%d): %d/%d × 30/%d = %.1f"
+          % (span, span, len(wrong), len(wrong_users), span, len(wrong) / len(wrong_users) * 30 / span))
+    days = collections.defaultdict(set)
+    wrong_per_day = collections.Counter()
+    for a in first:
+        days[a["hv"]].add(a["created_at"][:10])
+        if a["was_correct"] == "False":
+            wrong_per_day[(a["hv"], a["created_at"][:10])] += 1
+    print("Đ11 Nhóm theo số ngày có làm ôn tập (ngày theo UTC) — một 'phiên' = một ngày làm ôn tập:")
+    for name, lo, hi in (("1 ngày", 1, 1), ("2–3 ngày", 2, 3), ("≥4 ngày", 4, 10 ** 6)):
+        us = [u for u, v in days.items() if lo <= len(v) <= hi]
+        sess = [(u, d) for u in us for d in days[u]]
+        w = [wrong_per_day[s] for s in sess]
+        print("     %-9s %s học viên · %.2f ngày / người trong %d ngày → %.1f phiên / người / tháng · %.2f lượt sai / phiên"
+              % (name, pct(len(us), len(days)), len(sess) / len(us), span, len(sess) / len(us) * 30 / span,
+                 sum(w) / len(w)))
+
     print("\n== Bối cảnh: trợ giảng hiện tại (giả thuyết 1)")
     mc = [x for _, x in replied if "missing_context" in x]
     print("Đ8  agent_replied có missing_context=True / agent_replied có khoá này:",
