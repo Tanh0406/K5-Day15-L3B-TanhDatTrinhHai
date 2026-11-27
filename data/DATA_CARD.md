@@ -16,7 +16,7 @@
 
 ## Dataset 2 · Bài và câu ôn tập Day03, Day05 có mã đoạn
 
-> **Trạng thái (cập nhật 28/11 ~01:40): xong** — 6/6 câu thật, 7/7 đoạn thật, 6 nhãn; `python eval/check_data.py` báo "Sẵn sàng chạy lượt 1". Day03 (Vũ Tuấn Đạt dựng, 27/11): 2 câu, 3 đoạn từ bài giảng 2 "Agentic Fit" (`d03-r2-v02`) và bài giảng 4 "ReAct" (`d03-r2-v04`). Day05 (Trần Tuấn Anh dựng, 28/11): 4 câu, 4 đoạn từ `d05-r2-v01`, `d05-r2-v02`, `d05-r2-v06`; vị trí đoạn gợi ý từ Snoop rồi người dựng mở video xác nhận. Đoạn lấy từ chữ trên slide + phụ đề CC thấy trong ảnh; dòng bị che **không** chép. Kiểm chéo nhãn: Day03 do Trần Tuấn Anh kiểm (khớp); Day05 chờ Vũ Tuấn Đạt kiểm. **Lưu ý:** trang pre-class đánh số ngày khác data — trang "D04 Từ chatbot đến agentic agent" = data `program-day03`.
+> **Trạng thái (cập nhật 28/11 ~01:40): xong** — 6/6 câu thật, 7/7 đoạn thật, 6 nhãn; `python eval/check_data.py` báo "Sẵn sàng chạy lượt 1". Day03 (Vũ Tuấn Đạt dựng, 27/11): 2 câu, 3 đoạn từ bài giảng 2 "Agentic Fit" (`d03-r2-v02`) và bài giảng 4 "ReAct" (`d03-r2-v04`). Day05 (Trần Tuấn Anh dựng, 28/11): 4 câu, 4 đoạn từ `d05-r2-v01`, `d05-r2-v02`, `d05-r2-v06`; vị trí đoạn gợi ý từ Snoop rồi người dựng mở video xác nhận. Đoạn lấy từ chữ trên slide + phụ đề CC thấy trong ảnh; dòng bị che **không** chép. Kiểm chéo nhãn (người kiểm khác người gán, xem video đúng đoạn): Day03 do Trần Tuấn Anh kiểm, Day05 do Vũ Tuấn Đạt kiểm — 6/6 khớp, không sửa nhãn nào. **Lưu ý:** trang pre-class đánh số ngày khác data — trang "D04 Từ chatbot đến agentic agent" = data `program-day03`.
 
 | | |
 |---|---|
