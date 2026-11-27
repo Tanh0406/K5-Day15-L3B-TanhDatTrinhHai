@@ -33,18 +33,18 @@
   },
   {
     "id": "d03-on-tong-5-diem",
-    "_ghi_chu": "GIẢ (CP2)",
-    "de": "(giả) Câu hỏi về tổng 5 điểm.",
-    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (trang D04 'Từ chatbot đến agentic agent' = data program-day03, ôn tập câu 4/12). Mã câu khớp: đáp án C, chủ đề tổng 5 điểm",
+    "de": "Một bài toán được chấm Agentic Fit: suy luận 2, dùng công cụ 2, quyết định động 1. Nên chọn cách nào?",
+    "lua_chon": {"A": "Agent, vì bài toán đã cần gọi tới công cụ ngoài", "B": "Chatbot thêm công cụ, vì tổng đã chạm 5 điểm", "C": "Chatbot hoặc luật, vì tổng chưa tới 6 điểm", "D": "Agent, vì cả ba nhóm tiêu chí đều đã có điểm"},
     "dap_an": "C",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Cộng lại được 5 điểm. Tổng 0–5 điểm thì chatbot hoặc luật là đủ; chatbot thêm một hai công cụ cố định bắt đầu từ 6 điểm, còn agent từ 11 điểm. Có dùng chút công cụ chưa đủ để cần agent."
   },
   {
     "id": "d03-on-buoc-quan-sat",
-    "_ghi_chu": "GIẢ (CP2)",
-    "de": "(giả) Câu hỏi về bước quan sát.",
-    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (trang D04 'Từ chatbot đến agentic agent' = data program-day03, ôn tập câu 7/12). Mã câu khớp: đáp án B, chủ đề bước quan sát",
+    "de": "Một đoạn trace có bốn dòng: (1) search_flights(date=\"2026-03-18\"); (2) \"3 chuyến, rẻ nhất 1,6 triệu\"; (3) \"Còn thiếu thời tiết ở TP.HCM\"; (4) get_weather(city=\"TP.HCM\"). Dòng nào là bước quan sát của vòng lặp ReAct?",
+    "lua_chon": {"A": "Dòng 1", "B": "Dòng 2", "C": "Dòng 3", "D": "Dòng 4"},
     "dap_an": "B",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Quan sát là kết quả công cụ trả về, ở đây là dòng 2, để bước nghĩ tiếp theo dựa vào đó. Dòng 1 và dòng 4 là hành động: gọi công cụ với tham số cụ thể. Dòng 3 là bước nghĩ: agent tự hỏi mình còn thiếu thông tin gì."
   }
 ]
