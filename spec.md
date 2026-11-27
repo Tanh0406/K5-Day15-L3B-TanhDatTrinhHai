@@ -181,6 +181,7 @@ flowchart TD
 |---|---|---|
 | 27/11 ~19:45 | Bỏ 3 bản ghi phỏng vấn gửi câu hỏi qua tin nhắn (P1–P3) khỏi `evidence/interviews/`, `evidence/summary.md`, `canvas.md` dòng 4 | Không xác minh được là lời người dùng tự kể: câu trả lời mâu thuẫn với lịch học thật (nhắc buổi giảng trên lớp sáng / chiều thứ Sáu 27/11 — ngày hackathon, không có buổi giảng) và với phần ôn tập thật (11–13 câu / ngày). Phỏng vấn lại bằng gọi thoại / gặp trực tiếp, người hỏi tự ghi |
 | 27/11 ~20:00 | Viết `README.md` (bỏ mục 0, bảng thật / giả), `spec.md` §9, phần phân công §10, `cost/cost-estimate.md` mục 1 | Làm tiếp theo kế hoạch CP3–CP4; không đổi lát cắt, chuẩn "đạt", câu thử |
+| 27/11 ~23:50 | Thay dữ liệu giả Day03 bằng nội dung thật: 2 câu ôn tập, 3 đoạn bài giảng (`data/lessons/`), nhãn `doan_dung` 2 câu (`eval/labels.csv`) | Chuẩn bị lượt 1 — dữ liệu giả không được dùng để báo cáo; nhãn gán **trước** khi chạy, không đổi câu thử / `expected` |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

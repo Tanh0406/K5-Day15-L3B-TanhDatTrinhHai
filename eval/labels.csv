@@ -1,2 +1,3 @@
 question_id,co_doan,video,tu,den,nguoi_gan,nguoi_kiem,ghi_chu
 d03-on-tong-5-diem,co,d03-r2-v02,50,80,Vũ Tuấn Đạt,,slide 'Chấm điểm: có cần agent không?' nêu mốc 0-5 / 6-10 / 11+
+d03-on-buoc-quan-sat,co,d03-r2-v04,20,50,Vũ Tuấn Đạt,,slide 14/28 'ReAct: nghĩ, hành động, quan sát' — quan sát = đọc kết quả công cụ trả về

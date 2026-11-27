@@ -30,5 +30,13 @@
     "tu": 50,
     "den": 80,
     "text": "Chấm điểm: có cần agent không? Hỏi đáp chính sách nhân sự: suy luận 1, công cụ 1, động 1, tổng 3. Tóm tắt hợp đồng, đánh dấu rủi ro: suy luận 3, công cụ 2, động 2, tổng 7. Trợ lý đặt chuyến du lịch: suy luận 4, công cụ 5, động 4, tổng 13. Trợ lý lập trình tự chạy test và sửa: suy luận 5, công cụ 5, động 4, tổng 14. 0-5: Chatbot hoặc luật là đủ. 6-10: Chatbot thêm 1-2 công cụ cố định. 11+: Agent đáng thử. Từ không đến năm, chatbot hoặc luật là đủ."
+  },
+  {
+    "code": "D03-S03",
+    "_ghi_chu": "THẬT — trích từ pre-class 27/11/2026 (trang D04, bài giảng 4 'ReAct: vòng lặp biến LLM thành agent' = d03-r2-v04, slide 14/28 'ReAct: nghĩ, hành động, quan sát'): chữ trên slide + phụ đề CC, người lấy: Vũ Tuấn Đạt",
+    "video": "d03-r2-v04",
+    "tu": 20,
+    "den": 50,
+    "text": "ReAct: nghĩ, hành động, quan sát. ReAct ghép hai chữ, suy luận và hành động. Nghĩ: Mình còn thiếu gì? Nên làm gì tiếp? Hành động: Gọi công cụ nào, với tham số nào. Bước hai là hành động: gọi một công cụ cụ thể, với tham số cụ thể. Quan sát: Đọc kết quả công cụ trả về. Bước ba là quan sát: đọc kết quả công cụ trả về."
   }
 ]

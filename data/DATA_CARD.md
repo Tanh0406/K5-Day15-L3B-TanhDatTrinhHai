@@ -16,7 +16,7 @@
 
 ## Dataset 2 · Bài và câu ôn tập Day03, Day05 có mã đoạn *(đang dựng)*
 
-> **Trạng thái hiện tại (27/11 19:00):** `data/lessons/` vẫn là **dữ liệu GIẢ** để khung chạy được — mọi dòng giả có chữ `(giả)` và trường `_ghi_chu: "GIẢ"`. Đã thay bằng nội dung thật: 1/6 câu (`d05-on-nguoi-duyet-cho-co`, chép từ ảnh pre-class). Đoạn lời giảng: 0 đoạn thật. Toàn bộ phải thay xong **trước lượt 1**; lượt nào chạy trên dữ liệu giả thì không báo cáo.
+> **Trạng thái (cập nhật 27/11 tối):** Day03 **xong** — 2/2 câu thật (`d03-on-tong-5-diem`, `d03-on-buoc-quan-sat`), 3 đoạn thật từ bài giảng 2 "Agentic Fit" (`d03-r2-v02`) và bài giảng 4 "ReAct" (`d03-r2-v04`), lấy từ chữ trên slide + phụ đề CC; nhãn gán bởi Vũ Tuấn Đạt, chờ người kiểm chéo. Day05: 1/4 câu thật (`d05-on-nguoi-duyet-cho-co`), đoạn giảng còn giả. **Lưu ý:** trang pre-class đánh số ngày khác data — trang "D04 Từ chatbot đến agentic agent" = data `program-day03`.
 
 | | |
 |---|---|
