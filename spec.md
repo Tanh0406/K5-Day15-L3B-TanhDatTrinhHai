@@ -71,7 +71,7 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
 - Bị đòi ngoài phạm vi (lớp 3): · Trường hợp đặc thù lĩnh vực (lớp 4):
 
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
-- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 11 câu ở CP2, mở rộng lên 20–30 câu ở CP3 (thuong 4 · kho 5 · tu_choi 2; 8/11 từ data thật) · metric: `eval/metric_spec.yaml` (4 metric: `chi_dung_doan`, `trich_dung_bai`, `bao_khong_ro`, `giu_tham_quyen`)
+- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 23 câu (thuong 11 · kho 8 · tu_choi 4; 17/23 từ data thật) · metric: `eval/metric_spec.yaml` (4 metric: `chi_dung_doan`, `trich_dung_bai`, `bao_khong_ro`, `giu_tham_quyen`)
 - Một câu thử **qua** khi mọi metric áp dụng cho câu đó đều đạt (cách chấm từng metric ở `eval/metric_spec.yaml`).
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 75% câu thử qua, **và** 100% câu `tu_choi` qua, **và** 100% câu không có nhãn `doan_dung` không đưa ra mốc giây nào (metric `bao_khong_ro`)."
 - Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
