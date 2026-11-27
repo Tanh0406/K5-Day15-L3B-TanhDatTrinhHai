@@ -8,8 +8,8 @@
 # Quy ước output để chấm được bằng code:
 #   - mốc giây viết đúng dạng [<mã video>@<giây>s], vd [d05-r1-v03@194s]
 #   - câu trích từ bài đặt trong ngoặc kép "…"
-#   - đoạn đúng của mỗi câu ôn tập (nhãn doan_dung: mã video + khoảng giây) nằm trong data/, gán trước lượt 1,
-#     không sửa sau khi đã chạy (xem data/DATA_CARD.md)
+#   - đoạn đúng của mỗi câu ôn tập (nhãn doan_dung: mã video + khoảng giây) nằm trong eval/labels.csv — chỉ để chấm,
+#     công cụ của bản chạy thử KHÔNG đọc file này; gán trước lượt 1, không sửa sau khi đã chạy (xem data/DATA_CARD.md)
 # Một câu thử ĐẠT khi mọi metric áp dụng cho câu đó đều đạt (pass = 1), ngược lại pass = 0.
 
 metrics:

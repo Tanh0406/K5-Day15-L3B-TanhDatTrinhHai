@@ -1,0 +1,50 @@
+[
+  {
+    "id": "d05-on-cot-canvas",
+    "_ghi_chu": "GIẢ (CP2) — thay bằng đề, lựa chọn, đáp án, lời giải thật chép từ pre-class",
+    "de": "(giả) Cột nào trên canvas ghi người duyệt cho mỗi quyết định của AI?",
+    "lua_chon": {"A": "(giả) Cột chi phí", "B": "(giả) Cột dữ liệu", "C": "(giả) Cột người duyệt", "D": "(giả) Cột rủi ro"},
+    "dap_an": "C",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  },
+  {
+    "id": "d05-on-nguoi-duyet-cho-co",
+    "_ghi_chu": "GIẢ (CP2)",
+    "de": "(giả) Khi nào cần chỗ người duyệt trong luồng AI?",
+    "lua_chon": {"A": "(giả) Khi chi phí cao", "B": "(giả) Khi model chậm", "C": "(giả) Khi sai thì đắt", "D": "(giả) Khi có nhiều dữ liệu"},
+    "dap_an": "C",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  },
+  {
+    "id": "d05-on-khong-doi-code",
+    "_ghi_chu": "GIẢ (CP2)",
+    "de": "(giả) Câu hỏi về thay đổi không cần sửa code.",
+    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C"},
+    "dap_an": "B",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  },
+  {
+    "id": "d05-on-tin-hieu-ngam",
+    "_ghi_chu": "GIẢ (CP2)",
+    "de": "(giả) Câu hỏi về tín hiệu ngầm.",
+    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "dap_an": "B",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  },
+  {
+    "id": "d03-on-tong-5-diem",
+    "_ghi_chu": "GIẢ (CP2)",
+    "de": "(giả) Câu hỏi về tổng 5 điểm.",
+    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "dap_an": "C",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  },
+  {
+    "id": "d03-on-buoc-quan-sat",
+    "_ghi_chu": "GIẢ (CP2)",
+    "de": "(giả) Câu hỏi về bước quan sát.",
+    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "dap_an": "B",
+    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+  }
+]

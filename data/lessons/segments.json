@@ -1,0 +1,26 @@
+[
+  {
+    "code": "D05-S01",
+    "_ghi_chu": "GIẢ (CP2) — thay bằng đoạn trích ngắn lời giảng thật, đúng mã video + khoảng giây",
+    "video": "d05-r1-v03",
+    "tu": 180,
+    "den": 240,
+    "text": "(giả) Cột người duyệt trên canvas ghi ai là người duyệt mỗi quyết định của AI, không phải chi phí của quyết định đó."
+  },
+  {
+    "code": "D05-S02",
+    "_ghi_chu": "GIẢ (CP2)",
+    "video": "d05-r1-v04",
+    "tu": 60,
+    "den": 120,
+    "text": "(giả) Cần chỗ người duyệt khi AI sai thì đắt, chi phí gọi model không quyết định việc có người duyệt hay không."
+  },
+  {
+    "code": "D03-S01",
+    "_ghi_chu": "GIẢ (CP2)",
+    "video": "d03-r1-v02",
+    "tu": 30,
+    "den": 95,
+    "text": "(giả) Tổng 5 điểm được tính từ năm tiêu chí, mỗi tiêu chí một điểm, bước quan sát đi trước bước chấm."
+  }
+]
