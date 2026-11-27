@@ -1,35 +1,12 @@
-> Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
-> Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
+# TanhDatTrinhHai — Chỉ đúng đoạn bài giảng khi học viên sai câu ôn tập
 
-# [Tên nhóm] — [Tên lát cắt]
+**Lát cắt:** một học viên L3 · vừa sai một câu ôn tập cuối ngày trên pre-class (đã thấy đáp án) · AI quyết định ý bị hiểu sai có được giảng trong đoạn video nào không: có thì chỉ mốc giây, trích lời trong đoạn và giải thích vì sao lựa chọn sai; không có hoặc không chắc thì nói rõ và tạo yêu cầu chờ TA duyệt · học viên biết mình hiểu sai chỗ nào và mở đúng đoạn để xem lại.
+
+Track A · EdTech (A1 — tối ưu một điểm trên trợ giảng pre-class). Thiết kế: [spec.md](spec.md) · bằng chứng: [evidence/summary.md](evidence/summary.md) · đánh giá: [eval/README.md](eval/README.md)
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
 *Lát cắt = phần nhỏ nhất làm xong được trong hackathon: một người dùng · một việc · một quyết định AI · một kết quả.*
-
----
-
-## 0. Tạo repo nhóm từ khung này *(guide bước 1.0 — xoá mục này khi xong)*
-
-**Hai luật:** repo **mới, công khai (Public)** · tên `K5-Day15-<lớp>-<tên nhóm>`, vd `K5-Day15-L3A-StudyPulse` (tên nhóm viết liền, không dấu). Chép **nội dung bên trong** `starter-repo/` — `README.md`, `run.py` phải nằm ngay ở trang đầu repo.
-
-**(a) Không cần terminal — làm trên web GitHub**
-1. **New repository** → tên theo mẫu → **Public** → không tick thêm gì → tạo.
-2. Trên máy mở thư mục `starter-repo/`, **bật hiện file ẩn** (Mac Finder: `Cmd + Shift + .` · Windows: View → Show → Hidden items) để thấy `.gitignore`, `.env.example`.
-3. Trên repo vừa tạo: **Add file → Upload files** → **kéo thả** tất cả file và thư mục bên trong `starter-repo/` → **Commit changes**. Kéo thả mới giữ được thư mục con; lỗi vì nhiều file quá thì tải từng thư mục.
-4. Kiểm: có `.gitignore` chưa (hay thiếu nhất). Thiếu thì **Add file → Create new file**, tên `.gitignore`, dán nội dung từ máy.
-5. Từ giờ sửa file ngay trên web (biểu tượng bút chì → Commit). Phần code vẫn cần **một** người chạy được trên máy: trước mỗi lượt chạy tải **Code → Download ZIP** về thư mục mới (mang `.env` sang), chạy xong chỉ upload file kết quả và file vừa sửa; trong lúc đang chạy không ai sửa `eval/benchmark.csv` trên web.
-
-**(b) Dùng git**
-```bash
-git clone https://github.com/<tai-khoan>/K5-Day15-L3A-TenNhom.git
-cd K5-Day15-L3A-TenNhom
-cp -R ../duong-dan-toi/starter-repo/. .      # Windows PowerShell: Copy-Item -Recurse -Force ..\duong-dan-toi\starter-repo\* .
-git status                                   # không được có .env, data-btc/
-git add -A && git commit -m "Khung repo từ starter-repo" && git push
-```
-
-**Xong khi:** mở link repo bằng **cửa sổ ẩn danh** thấy được file (link nộp CP1) · đã mời thành viên (Settings → Collaborators) · đã điền `TEAMS.md` và `python run.py check` không báo gì ở phần "Kiểm TEAMS.md".
 
 ---
 
@@ -96,9 +73,10 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | File | Viết gì | Bước guide |
 |---|---|---|
-| `codebase/agent.py` | `answer(text)` — luồng chính, đúng hình dạng ở `spec.md` §4. Khung có sẵn một workflow 2 bước *ví dụ* | 3.2 |
-| `codebase/tools.py` | Công cụ của bài toán, mỗi công cụ một hàm có `@tool` | 2.2, 3.2 |
-| `codebase/ai.py` | `call_model(system, user)` — chỗ duy nhất gọi model. Chưa điền `.env` thì chạy **chế độ giả** | 3.3 |
+| `codebase/agent.py` | `answer(text)` — workflow cố định ở `spec.md` §4: đọc mã câu + lựa chọn → tra câu → tra đoạn bài → **một** lời gọi model quyết định căn cứ → code kiểm → code ghép câu trả lời | 3.2 |
+| `codebase/tools.py` | 3 công cụ: `get_review_question`, `search_lesson`, `create_ta_request` (chỉ tạo nháp, không gửi) | 2.2, 3.2 |
+| `codebase/ai.py` | `call_model(system, user)` — chỗ duy nhất gọi model; có nhánh `openai`, `anthropic`, `gemini`. Chưa điền `.env` thì chạy **chế độ giả** | 3.3 |
+| `eval/grade_code.py` | Chấm 2 metric code (`chi_dung_doan`, `bao_khong_ro`) cho một lượt: `python eval/grade_code.py eval/run-N.csv` | 4.1 |
 
 - **Trước CP2:** để chế độ giả, công cụ trả dữ liệu giả — `python run.py` đi hết luồng là đủ.
 - **Trước CP3:** nối model thật theo [docs/connect-model.md](docs/connect-model.md), `eval --try` thấy token > 0 rồi mới `eval`.
@@ -108,14 +86,17 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm (`call_model` trong `codebase/agent.py`: có căn cứ không, đoạn nào, giây nào, câu trích) | **Chưa nối — đang chế độ giả**; bắt buộc thật từ CP3 | Model: chưa chốt (ghi tại đây khi nối). Lượt chạy bằng model giả không được báo cáo |
+| Câu ôn tập (`data/lessons/questions.json`) | **1/6 thật**, 5/6 giả | Câu thật chép từ pre-class (`d05-on-nguoi-duyet-cho-co`); dòng giả có chữ `(giả)` — thay hết trước lượt 1 |
+| Đoạn lời giảng có mốc giây (`data/lessons/segments.json`) | **Giả** | Thay bằng đoạn trích ngắn lời giảng thật trước lượt 1 (`data/DATA_CARD.md`) |
+| Bước chặn bằng code (mốc giây, câu trích, câu trả lời do code ghép) | **Thật** | `check_decision` trong `codebase/agent.py`, đã thử bằng model giả trả JSON |
+| Yêu cầu cho TA (`create_ta_request`) | **Giả** | Chỉ tạo bản nháp trong bộ nhớ phiên chạy, không có hàng chờ duyệt thật, không gửi gì đi |
+| Nút "hỏi" sau câu sai | **Mô phỏng** | Bản chạy thử là dòng lệnh: gõ mã câu + lựa chọn (vd `Câu ôn tập d05-on-nguoi-duyet-cho-co · mình chọn: A · Vì sao mình chọn sai câu này?`); không nối vào trang pre-class thật |
+| Số liệu bằng chứng (`evidence/count.py`) | **Thật** | Đếm trên `data/preclass` BTC cấp (không nằm trong repo) |
 
 ## Dùng AI vào việc gì
 
-2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
-
-____
+Nhóm dùng **Claude Code** (mỗi người một phiên) để: viết script đếm data (`evidence/count.py`), viết bản chạy thử (`codebase/`), soạn metric, chuẩn "đạt" và bộ câu thử (mã câu, lựa chọn sai lấy từ data thật), viết script chấm metric code (`eval/grade_code.py`), soạn spec và sơ đồ. Người kiểm: Đạt chạy lại script và đọc code / câu thử, Tuấn Anh kiểm trang pre-class thật và duyệt spec; cột `pass` do người chấm, không dùng LLM chấm. Không dùng AI để tạo lời người được phỏng vấn hay câu trả lời khảo sát. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ## File mẫu — điền ở bước nào
 
@@ -147,5 +128,5 @@ ____
 | 4 | Bản chạy thử làm trọn lát cắt | `codebase/` · lệnh ở mục "Lệnh" |
 | 5 | Định nghĩa "tốt" + bộ câu thử | `data/DATA_CARD.md` · `eval/` |
 | 6 | Mô phỏng chi phí khi dùng thật | `cost/` |
-| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: ____ |
+| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: *(điền ở CP4)* |
 | + | *Bonus:* người dùng thử | `validation/log.md` |

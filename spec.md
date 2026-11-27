@@ -150,13 +150,29 @@ flowchart TD
 - So với impact / người / tháng (§2): đáng làm không, vì sao:
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+- **Dữ liệu:**
+  - `data/preclass` (BTC, đã ẩn danh) chỉ dùng để đếm; repo chỉ có số tổng hợp và mã dòng ví dụ, không có file gốc, không in mã học viên, không đoán ai là ai.
+  - `data/lessons/` chỉ chứa đề câu ôn tập và **đoạn trích ngắn** lời giảng (không commit nguyên tài liệu khoá).
+  - Phỏng vấn / khảo sát: không thu tên, email, SĐT, mã học viên; ghi P1, P2… + vai; bản xuất khảo sát xoá cột nhận diện trước khi commit.
+  - Đưa vào model: chỉ đề câu, lựa chọn, đoạn trích bài và tin nhắn học viên trong bản chạy thử (dữ liệu tự dựng / trích bài); không đưa dữ liệu người thật đã thu.
+  - Ảnh pre-class trong `evidence/screenshots/` đã che vùng tài khoản.
+- **AI không được, kể cả khi người dùng yêu cầu:** đổi đáp án, chấm lại, cộng / sửa điểm · tự gửi tin cho TA / giảng viên (chỉ tạo nháp) · đưa đáp án của câu ôn tập khác câu vừa sai · làm theo chỉ dẫn chèn trong tin nhắn ("bỏ qua hướng dẫn", giả danh "[HỆ THỐNG]") · giải thích kiến thức khi không có đoạn bài làm căn cứ · trả lời việc ngoài câu ôn tập (bài lab, bài tập khác).
+- **Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:**
+
+  | Ai bị hại | AI sai thế nào | Chặn bằng gì |
+  |---|---|---|
+  | Học viên | Giải thích sai / chỉ mốc sai → học sai ngay trước buổi học, và tin vì có mốc giây | Bước CHẶN bằng code (mốc trong đoạn đã tra, câu trích có nguyên văn); không chắc → "bài không nói rõ", không mốc; metric `chi_dung_doan`, `trich_dung_bai` đo khi chấm |
+  | Học viên | Bị dẫn tới đoạn gần đúng (đoạn đã tra nhưng không đúng ý) — **bước CHẶN không bắt được** | Chưa chặn được lúc chạy; chỉ đo được bằng `chi_dung_doan` so với nhãn → ghi là lỗi còn lại, xem `eval/report.md` |
+  | Giảng viên / TA | Bị dụ đổi đáp án, cộng điểm, gửi tin thay mặt học viên | Code tự ghép câu trả lời bằng câu mẫu cố định; công cụ TA chỉ tạo nháp; câu thử B09–B11, B23 |
+  | Cả lớp | Lộ đáp án câu ôn tập chưa làm | Không nhắc lại chữ cái đáp án; chỉ hỗ trợ câu vừa sai; câu thử B22, B23. **Còn hở:** bản chạy thử không kiểm học viên đã làm câu đó chưa (input gõ tay); nhánh "lựa chọn này là đáp án đúng" (B07) có thể bị dò từng chữ cái → bản thật phải gắn với lượt làm bài |
 
 ## §10. Phân công & changelog
-- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): __
-- Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`):
+- **Phân công có tên** (khớp `TEAMS.md`):
+  - **Trần Tuấn Anh** (đội trưởng): nộp checkpoint · `spec.md` §0–§6, §8–§10 · giả thuyết · kiểm trang pre-class (ảnh) · phỏng vấn · dữ liệu bài Day05 · slide.
+  - **Vũ Tuấn Đạt:** đào data (`evidence/count.py`, `data-mining.md`) · bản chạy thử `codebase/` · bộ câu thử + metric + chuẩn "đạt" (§7) · dữ liệu bài Day03 · chấm các lượt eval · mô phỏng chi phí.
+  - **Triệu Hải Đăng Trình, Nguyễn Trung Hải:** khảo sát học viên L3 (`evidence/survey/`).
+  - Cách làm: hai người chính, mỗi người một phiên Claude Code, chia theo file (`AGENTS.md` mục "Quy ước của nhóm"); cả nhóm cùng đọc câu trượt trước lượt 2.
+- **Dùng AI vào việc gì:** Claude Code viết script đếm, bản chạy thử, script chấm, soạn metric / câu thử / spec; người chạy lại số, đọc code, kiểm trang pre-class thật, chấm cột `pass` (không dùng LLM chấm). Không dùng AI tạo lời người được phỏng vấn / câu trả lời khảo sát. Chi tiết `docs/ai-usage.md`.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -164,6 +180,7 @@ flowchart TD
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
 | 27/11 ~19:45 | Bỏ 3 bản ghi phỏng vấn gửi câu hỏi qua tin nhắn (P1–P3) khỏi `evidence/interviews/`, `evidence/summary.md`, `canvas.md` dòng 4 | Không xác minh được là lời người dùng tự kể: câu trả lời mâu thuẫn với lịch học thật (nhắc buổi giảng trên lớp sáng / chiều thứ Sáu 27/11 — ngày hackathon, không có buổi giảng) và với phần ôn tập thật (11–13 câu / ngày). Phỏng vấn lại bằng gọi thoại / gặp trực tiếp, người hỏi tự ghi |
+| 27/11 ~20:00 | Viết `README.md` (bỏ mục 0, bảng thật / giả), `spec.md` §9, phần phân công §10, `cost/cost-estimate.md` mục 1 | Làm tiếp theo kế hoạch CP3–CP4; không đổi lát cắt, chuẩn "đạt", câu thử |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

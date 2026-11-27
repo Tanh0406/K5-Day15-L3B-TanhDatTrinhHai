@@ -6,9 +6,16 @@
 
 ## 1. Đầu vào
 
-- **Persona** (`cost/personas.yaml`): ≥3 kiểu — tỉ lệ, số phiên / người / tháng, số lượt hỏi / phiên. Nguồn: __
-- **Số người dùng thật** 3 kịch bản: thấp __ · cơ sở __ · cao __. Nguồn: __
-- **Giá** ≥2 mức model (từ `further-reading/model-prices.md` của repo đề, có link + ngày xem): __ · __
+- **Persona** (`cost/personas.yaml`) — một phiên = một ngày học viên làm ôn tập cuối ngày, một lượt hỏi = một câu sai rồi hỏi trợ lý (giả định *(tự ước tính)*: hỏi ở mọi câu sai → cận trên):
+
+  | Persona | Tỉ lệ | Phiên / người / tháng | Lượt hỏi / phiên | Nguồn |
+  |---|---|---|---|---|
+  | `on_tap_1_ngay` | 54,5% (42/77) | 1,5 | 3 | `evidence/count.py` Đ11 |
+  | `on_tap_vai_ngay` | 36,4% (28/77) | 3,2 | 2 | `evidence/count.py` Đ11 |
+  | `on_tap_deu` | 9,1% (7/77) | 9,6 | 3 | `evidence/count.py` Đ11 |
+
+- **Số người dùng thật** 3 kịch bản: thấp **77** · cơ sở **218** · cao **436**. Nguồn: thấp = học viên đã làm ôn tập 05–25/11 (Đ1); cơ sở = 50% của 436 học viên có hoạt động *(tự ước tính)*; cao = toàn bộ 436 học viên có hoạt động *(tự ước tính, trần trên)*.
+- **Giá** ≥2 mức model (bảng giá BTC `further-reading/model-prices.md`, BTC tra 25/11/2026): Claude Haiku 5.5 — vào $0,10 / ra $0,50 mỗi 1M token (tầng Nhỏ) · Claude Sonnet 5.5 — vào $2,00 / ra $10,00 (tầng Lớn) · link https://platform.claude.com/docs/en/about-claude/pricing. *(Thêm giá model dùng để đo nếu khác hai model này.)*
 - **Tỉ lệ đạt** dùng để tính: __/__ (__%) — lượt `run-__` (lượt 2)
 - Đo token trên model __, tính giá model __ và __
 
