@@ -13,8 +13,8 @@
 |---|---|---|---|---|
 | 1 | Trần Tuấn Anh | 2A202603909 | Đội trưởng | Đội trưởng, nộp checkpoint, spec.md (§0–§6, §8–§10), giả thuyết, phỏng vấn, kiểm pre-class |
 | 2 | Vũ Tuấn Đạt | 2A202603744 | Thành viên | Đào data, bản chạy thử codebase, bộ câu thử + metric + chuẩn đạt, chấm eval, mô phỏng chi phí |
-| 3 | Triệu Hải Đăng Trình | 2A202603874 | Thành viên | Khảo sát học viên L3 (evidence/survey/) |
-| 4 | Nguyễn Trung Hải | 2A202603728 | Thành viên | ____ |
+| 3 | Triệu Hải Đăng Trình | 2A202603874 | Thành viên | Khảo sát học viên L3 cùng Hải (evidence/survey/) |
+| 4 | Nguyễn Trung Hải | 2A202603728 | Thành viên | Khảo sát học viên L3 cùng Trình (evidence/survey/) |
 
 **Quy tắc điền**
 - **Lớp:** `L3A` hoặc `L3B`. **Track:** một chữ `A` (EdTech), `B` (Y tế), `C` (Du lịch), `D` (Thương mại điện tử), `E` (Tài chính) hoặc `F` (Làn khác). **Link repo:** link GitHub công khai của nhóm.
