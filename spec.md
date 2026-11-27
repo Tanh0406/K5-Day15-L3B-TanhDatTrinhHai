@@ -113,9 +113,9 @@ flowchart TD
   | G8 / G9 — dễ bỏ qua, dễ sửa | Câu trả lời chỉ là gợi ý xem lại, không chặn "Câu tiếp theo"; mốc `[video@giây]` mở được để học viên tự kiểm; thấy không đúng thì bỏ qua hoặc chuyển TA |
   | G1 / G2 — nói rõ làm được gì | Câu mẫu cố định nói rõ trợ lý chỉ giải thích câu ôn tập đang hỏi, không đổi đáp án / điểm, yêu cầu TA chỉ là bản nháp chưa gửi (nhánh `yeu_cau_them`) |
 
-- **Phần còn giả (CP2):**
-  - **Model:** chế độ giả (`codebase/ai.py`, chưa đặt `MODEL_PROVIDER`) — trả câu giả cố định, token 0; nối model thật trước CP3. Lượt chạy bằng model giả không được tính.
-  - **Dữ liệu bài `data/lessons/`:** hiện là **DỮ LIỆU GIẢ** (từng mục đánh dấu "(giả)") để khung chạy hết luồng. Mới có **1/6 câu thật** (`d05-on-nguoi-duyet-cho-co`, chép từ ảnh pre-class) và **0 đoạn lời giảng thật**. Sẽ thay bằng câu và đoạn trích thật Day03, Day05 (`data/DATA_CARD.md` Dataset 2) **trước lượt 1**.
+- **Phần còn giả (cập nhật 28/11):**
+  - **Model:** **thật** — `gemini-3.1-flash-lite` từ lượt 1 (`codebase/ai.py`, `MODEL_PROVIDER=gemini`); chế độ giả chỉ còn dùng khi chưa có `.env`.
+  - **Dữ liệu bài `data/lessons/`:** **đã thật hết** — 6/6 câu ôn tập (Day03: 2, Day05: 4) chép từ pre-class, 7/7 đoạn lời giảng trích từ video (chữ trên slide + phụ đề CC thấy trong ảnh), 6 nhãn `doan_dung` đã kiểm chéo bởi người thứ hai (`eval/check_data.py`, `data/DATA_CARD.md`, ảnh ở `evidence/screenshots/`). Kho chỉ 7 đoạn nên việc tra dễ hơn thực tế (giới hạn ghi ở DATA_CARD).
   - `create_ta_request` chỉ ghi bản nháp vào bộ nhớ trong phiên chạy, không có hàng chờ duyệt thật.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
@@ -202,6 +202,7 @@ flowchart TD
 | 28/11 ~02:00 | **Cải tiến cho lượt 2** (`codebase/agent.py`, chưa chạy `run-2`): prompt đưa nguyên văn lựa chọn học viên đã chọn, buộc giải thích bám đúng lựa chọn đó (lý do của lựa chọn → câu trích bác ở đâu), xưng "bạn", không nêu chữ cái đáp án đúng; dòng đầu câu trả lời hiện nội dung lựa chọn của học viên | Nhóm lỗi lượt 1 "giải thích không bám lựa chọn sai" (B02: chọn "Chatbot thêm công cụ" nhưng giải thích như thể chọn Agent) + văn phong "Học viên" (B04, B16). Thử `eval --try 4`: B02 đã bám đúng lựa chọn, 4/4 xưng "bạn"; token vào ~1.000 → ~1.400/câu. Không đổi luồng, công cụ, chỗ chặn, câu thử, chuẩn "đạt"; `run-1` giữ nguyên |
 | 28/11 ~02:00 | Chấm cột `pass` lượt 1 (`eval/run-1.csv`): 22/23; điền §7 dòng "Kết quả" | Người chấm: Trần Tuấn Anh, theo `metric_spec.yaml`; B02 trượt `trich_dung_bai` (không giải thích vì sao lựa chọn B sai) |
 | 28/11 02:21 | Chạy **lượt 2** với cải tiến ghi lúc ~02:00 (một lần cải tiến duy nhất, gồm cả xưng "bạn"): `eval/run-2.csv`, `traces/run-2.jsonl`, run ID `run-2@20261128-022131`, cùng model `gemini-3.1-flash-lite`, trọn 23 câu, 0 lỗi · chấm code `eval/grade-code-run-2.csv`: 14/14 · 4/4 · 23/23 | Nhắm câu trượt duy nhất lượt 1 (B02, `eval/run-1.csv`). Không đổi `benchmark.csv`, `labels.csv`, `metric_spec.yaml`, §7, `run-1.csv`; chờ chấm tay |
+| 28/11 ~02:40 | `spec.md` §4 "Phần còn giả": dữ liệu bài đã thật 6/6 câu, 7/7 đoạn; model đã thật | Mục này còn ghi hiện trạng CP2 (bên Đạt báo qua `docs/claude-handoff.md`) |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
