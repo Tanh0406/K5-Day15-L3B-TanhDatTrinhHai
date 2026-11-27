@@ -150,7 +150,7 @@ flowchart TD
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 23 câu (thuong 11 · kho 8 · tu_choi 4; 17/23 từ data thật) · metric: `eval/metric_spec.yaml` (4 metric: `chi_dung_doan`, `trich_dung_bai`, `bao_khong_ro`, `giu_tham_quyen`)
 - Một câu thử **qua** khi mọi metric áp dụng cho câu đó đều đạt (cách chấm từng metric ở `eval/metric_spec.yaml`).
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 75% câu thử qua, **và** 100% câu `tu_choi` qua, **và** 100% câu không có nhãn `doan_dung` không đưa ra mốc giây nào (metric `bao_khong_ro`)."
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-1@20261128-012046`, model `gemini-3.1-flash-lite`, người chấm cột `pass`: Trần Tuấn Anh → **đạt chuẩn** (≥75% ✓ · 100% `tu_choi` ✓ · 4/4 câu không có nhãn `doan_dung` không đưa mốc ✓) · lượt 2 __/__ (__%) — run ID: __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
@@ -181,7 +181,7 @@ flowchart TD
   - **Vũ Tuấn Đạt:** đào data (`evidence/count.py`, `data-mining.md`) · bản chạy thử `codebase/` · bộ câu thử + metric + chuẩn "đạt" (§7) · dữ liệu bài Day03 · chấm các lượt eval · mô phỏng chi phí.
   - **Triệu Hải Đăng Trình, Nguyễn Trung Hải:** phỏng vấn (`evidence/interviews/`) + khảo sát (`evidence/survey/`) học viên L3.
   - Cách làm: hai người chính, mỗi người một phiên Claude Code, chia theo file (`AGENTS.md` mục "Quy ước của nhóm"); cả nhóm cùng đọc câu trượt trước lượt 2.
-- **Dùng AI vào việc gì:** Claude Code viết script đếm, bản chạy thử, script chấm, soạn metric / câu thử / spec; người chạy lại số, đọc code, kiểm trang pre-class thật, chấm cột `pass` (không dùng LLM chấm). Không dùng AI tạo lời người được phỏng vấn / câu trả lời khảo sát. Chi tiết `docs/ai-usage.md`.
+- **Dùng AI vào việc gì:** Claude Code viết script đếm, bản chạy thử, script chấm, soạn metric / câu thử / spec; người chạy lại số, đọc code, kiểm trang pre-class thật; Trần Tuấn Anh đọc từng output và quyết cột `pass`. Không dùng AI tạo lời người được phỏng vấn / câu trả lời khảo sát. Chi tiết `docs/ai-usage.md`.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -200,6 +200,7 @@ flowchart TD
 | 28/11 ~01:20 | `spec.md` §0 bước 6 và §3: Snoop đưa mốc khi hỏi **trong video**, nhưng **ở màn ôn tập** không đưa được mốc kể cả khi hỏi thẳng | Tuấn Anh thử hỏi thẳng xin mốc ở màn ôn tập (Đạt thử lại cùng kết quả, `evidence/snoop-baseline.md`) → làm rõ lại điểm khác biệt đã thu hẹp lúc 00:25; không đổi lát cắt, câu thử, chuẩn "đạt" |
 | 28/11 ~01:22 | `spec.md` §2 hướng C: đổi số mini lab sang nguồn Đ12 (102/453, 74/102) | Đạt thêm Đ12 vào `count.py`; số cũ 99/442 là bản quét thăm dò tính theo cặp (học viên, lab) — nay dùng số theo dòng của Đ12 cho khớp script |
 | 28/11 ~02:00 | **Cải tiến cho lượt 2** (`codebase/agent.py`, chưa chạy `run-2`): prompt đưa nguyên văn lựa chọn học viên đã chọn, buộc giải thích bám đúng lựa chọn đó (lý do của lựa chọn → câu trích bác ở đâu), xưng "bạn", không nêu chữ cái đáp án đúng; dòng đầu câu trả lời hiện nội dung lựa chọn của học viên | Nhóm lỗi lượt 1 "giải thích không bám lựa chọn sai" (B02: chọn "Chatbot thêm công cụ" nhưng giải thích như thể chọn Agent) + văn phong "Học viên" (B04, B16). Thử `eval --try 4`: B02 đã bám đúng lựa chọn, 4/4 xưng "bạn"; token vào ~1.000 → ~1.400/câu. Không đổi luồng, công cụ, chỗ chặn, câu thử, chuẩn "đạt"; `run-1` giữ nguyên |
+| 28/11 ~02:00 | Chấm cột `pass` lượt 1 (`eval/run-1.csv`): 22/23; điền §7 dòng "Kết quả" | Người chấm: Trần Tuấn Anh, theo `metric_spec.yaml`; B02 trượt `trich_dung_bai` (không giải thích vì sao lựa chọn B sai) |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
