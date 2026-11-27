@@ -12,6 +12,7 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
   3. **Không có mốc giây / link về đoạn video**, **không có nút làm lại** — chỉ có "Câu tiếp theo".
   4. Dưới lời giải có ô **"Chưa rõ vì sao? Hỏi Snoop"**. Bấm nút → khung "Tương tác lớp học" tự gửi câu điền sẵn *"Vì sao mình chọn sai câu này?"*.
   5. Trợ giảng Snoop trả lời: chạm đúng lựa chọn sai ("bạn nhìn vào chi phí thay vì vai trò người duyệt"), nhắc lại ý của lời giải, kết bằng một câu hỏi gợi mở — **không có mốc giây, không trích lời trong bài**. Ảnh: `evidence/screenshots/snoop.png`.
+  6. **Nhưng Snoop có khả năng đưa mốc giây:** khi hỏi thẳng *"tìm đoạn giảng về các cột của AI Product Canvas"* (thử 28/11/2026 00:23), Snoop trả lời đúng ý ba cột kèm **nút mốc bấm được** ("Phần 6 · 00:16", "00:31", "00:42"). Ảnh: `evidence/screenshots/snoop-moc-giay.png`. Khớp data: trợ giảng có ≥1 mốc trích dẫn trong 373/604 câu trả lời từ 13/11 (Đ9). → Điều nhóm thấy là: **trong luồng "Hỏi Snoop" sau câu sai** (câu điền sẵn "Vì sao mình chọn sai câu này?"), lần thử duy nhất **không** kèm mốc; nhóm **chưa đếm** được tỉ lệ này trên data (chỉ có 1 lần thử, không phải số đo).
 - **Công cụ / AI đang dùng:** trợ giảng AI "Snoop" trên trang pre-class (trang ghi "câu trả lời được grounding theo nội dung buổi học" — nhóm **chưa kiểm** được Snoop đọc lời giảng hay chỉ đọc lời giải). Data xác nhận hệ thống luôn hiện đáp án / lời giải sau khi trả lời: 1970/1970 lượt ôn tập (Đ4), và gần như không có làm lại: 0/399 lượt sai (Đ5).
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
@@ -46,8 +47,9 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - **Trợ giảng Snoop — nút "Hỏi Snoop" sau câu ôn tập sai** (trên chính trang pre-class; thử 27/11/2026, Day05 câu 4/12, chọn A, đáp án C — cùng câu với câu thử `B03`; ảnh `evidence/screenshots/snoop.png`):
   - **Đáng học:** chạm đúng lựa chọn sai của học viên ("bạn nhìn vào chi phí thay vì vai trò người duyệt"); một cú bấm là hỏi được (câu điền sẵn); kết bằng câu hỏi gợi mở để học viên tự nghĩ.
-  - **Đáng né:** nhắc lại ý của lời giải chung đã hiện ngay bên trái; không đưa căn cứ nào để học viên tự kiểm (không mốc giây, không trích lời bài) → học viên không biết giải thích lấy từ đâu và không có đường quay lại đoạn giảng.
-  - **Mình khác:** (1) mọi giải thích gắn **mốc giây + câu trích nguyên văn** của đoạn bài, code kiểm câu trích có thật trong đoạn; (2) nhận ra khi **bài không nói rõ** ý của câu (vd câu nhiều người sai giống nhau) → nói rõ và tạo yêu cầu chờ TA kiểm câu hỏi, thay vì diễn giải chung chung.
+  - **Đáng học (thêm 28/11):** khi được hỏi thẳng về một nội dung, Snoop **tự chỉ mốc giây dạng nút bấm** và biết học viên sắp tới đoạn nào ("lát nữa bạn sẽ tới đó") — ảnh `evidence/screenshots/snoop-moc-giay.png`. Tức là **khả năng chỉ mốc đã có trên hệ thống**; nhóm không giành được điểm khác biệt chỉ nhờ "có mốc giây".
+  - **Đáng né:** trong luồng sau câu sai, lần thử của nhóm Snoop nhắc lại ý của lời giải chung, không đưa căn cứ để tự kiểm (không mốc, không trích lời bài); học viên phải tự biết hỏi thêm "đoạn nào giảng ý này" mới được chỉ mốc. *(1 lần thử — chưa phải số đo.)*
+  - **Mình khác (thu hẹp lại cho đúng):** (1) **trong đúng luồng sau câu sai**, câu trả lời luôn gắn mốc giây **với câu trích nguyên văn**, và **code kiểm** câu trích có thật trong đoạn, mốc nằm trong đoạn — không chỉ "có mốc" mà mốc **kiểm được**; (2) giải thích bám **đúng lựa chọn sai** của học viên, dựa vào câu trích; (3) nhận ra khi **bài không nói rõ** ý của câu (vd câu nhiều người sai giống nhau) → nói rõ, **không đưa mốc**, tạo yêu cầu chờ TA kiểm câu hỏi. Đo được bằng câu thử: so cùng câu `B03` với câu trả lời của Snoop.
 - **Lời giải tĩnh dưới câu ôn tập** (cùng trang): đáng học — ngắn, hiện ngay; đáng né — một đoạn chung cho mọi lựa chọn, không nói vì sao lựa chọn đã chọn sai; mình khác — giải thích theo đúng lựa chọn sai, có đoạn bài làm căn cứ.
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
@@ -182,6 +184,7 @@ flowchart TD
 | 27/11 ~19:45 | Bỏ 3 bản ghi phỏng vấn gửi câu hỏi qua tin nhắn (P1–P3) khỏi `evidence/interviews/`, `evidence/summary.md`, `canvas.md` dòng 4 | Không xác minh được là lời người dùng tự kể: câu trả lời mâu thuẫn với lịch học thật (nhắc buổi giảng trên lớp sáng / chiều thứ Sáu 27/11 — ngày hackathon, không có buổi giảng) và với phần ôn tập thật (11–13 câu / ngày). Phỏng vấn lại bằng gọi thoại / gặp trực tiếp, người hỏi tự ghi |
 | 27/11 ~20:00 | Viết `README.md` (bỏ mục 0, bảng thật / giả), `spec.md` §9, phần phân công §10, `cost/cost-estimate.md` mục 1 | Làm tiếp theo kế hoạch CP3–CP4; không đổi lát cắt, chuẩn "đạt", câu thử |
 | 27/11 ~23:50 | Thay dữ liệu giả Day03 bằng nội dung thật: 2 câu ôn tập, 3 đoạn bài giảng (`data/lessons/`), nhãn `doan_dung` 2 câu (`eval/labels.csv`) | Chuẩn bị lượt 1 — dữ liệu giả không được dùng để báo cáo; nhãn gán **trước** khi chạy, không đổi câu thử / `expected` |
+| 28/11 00:25 | `spec.md` §0 thêm bước 6 và §3 sửa "đáng học / đáng né / mình khác" cho Snoop; thêm ảnh `evidence/screenshots/snoop-moc-giay.png` | Thử lại Snoop khi tìm đoạn giảng Day05: Snoop **có** đưa mốc giây bấm được khi hỏi thẳng nội dung → bản CP2 viết "Snoop không có mốc" là quá rộng; thu hẹp khác biệt về "mốc + câu trích kiểm bằng code trong luồng sau câu sai" và nhánh "bài không nói rõ → TA". Không đổi lát cắt, câu thử, chuẩn "đạt" |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
