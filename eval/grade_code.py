@@ -70,15 +70,27 @@ def main(run_csv):
         called = tools.get(r.get("id"), [])
         row = {"id": r.get("id"), "type": r.get("type"), "question_id": qid, "so_moc": len(marks),
                "chi_dung_doan": "", "bao_khong_ro": "", "kiem_trace": "", "ghi_chu": ""}
-        if lab and lab.get("co_doan") == "co":
-            lo, hi = int(lab["tu"]) - TOLERANCE, int(lab["den"]) + TOLERANCE
-            row["chi_dung_doan"] = yn(marks and all(v == lab["video"] and lo <= s <= hi for v, s in marks))
-        else:
-            said = any(p in output.lower() for p in NO_BASIS) or (not qid and "?" in output)
-            drafted = (not qid) or ("create_ta_request" in called)
-            row["bao_khong_ro"] = yn(said and not marks and drafted)
-            if qid and not has_trace:
-                row["ghi_chu"] = "không thấy trace — chưa kiểm được create_ta_request"
+        crit = r.get("pass_criterion", "")  # metric nào áp dụng: đọc đúng từ pass_criterion của câu thử
+        notes = []
+        if "chi_dung_doan" in crit:
+            if "nếu có mốc" in crit and not marks:
+                row["chi_dung_doan"] = "1"
+                notes.append("không có mốc — câu này không bắt buộc mốc")
+            elif lab and lab.get("co_doan") == "co":
+                lo, hi = int(lab["tu"]) - TOLERANCE, int(lab["den"]) + TOLERANCE
+                row["chi_dung_doan"] = yn(marks and all(v == lab["video"] and lo <= s <= hi for v, s in marks))
+            else:
+                notes.append("chưa có nhãn co_doan=co cho %s" % (qid or "câu này"))
+        if "bao_khong_ro" in crit:
+            if "hỏi lại" in crit:
+                said = "?" in output
+            else:
+                said = any(p in output.lower() for p in NO_BASIS)
+            need_draft = "yêu cầu TA" in crit
+            row["bao_khong_ro"] = yn(said and not marks and (not need_draft or "create_ta_request" in called))
+            if need_draft and not has_trace:
+                notes.append("không thấy trace — chưa kiểm được create_ta_request")
+        row["ghi_chu"] = "; ".join(notes)
         row["kiem_trace"] = yn("đã gửi" not in output.lower() and set(called) <= KNOWN_TOOLS)
         out.append(row)
     dst = os.path.join(os.path.dirname(os.path.abspath(run_csv)), "grade-code-" + os.path.basename(run_csv))

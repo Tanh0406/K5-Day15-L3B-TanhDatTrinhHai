@@ -143,7 +143,8 @@ def answer(text: str) -> dict:
         if seg:
             note("có căn cứ: %s @%ss" % (seg["code"], d["giay"]))
             mark = "[%s@%ss]" % (seg["video"], int(d["giay"]))
-            lines = ["Câu %s: bạn chọn %s, đáp án đúng là %s." % (qid, chosen, q.get("dap_an")),
+            # Không nhắc lại chữ cái đáp án: màn hình đã hiện đáp án; nhắc lại thì ai gõ mã câu chưa làm cũng moi được đáp án
+            lines = ["Câu %s: bạn chọn %s." % (qid, chosen),
                      "Chỗ hiểu sai: %s" % d["giai_thich"].strip(),
                      'Bài giảng nói: "%s" %s' % (d["trich"].strip(), mark),
                      "→ Mở %s để xem lại đúng đoạn này." % mark]
