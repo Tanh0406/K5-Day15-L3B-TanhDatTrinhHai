@@ -163,7 +163,7 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-| 27/11 ~19:35 | Điền lớp người được phỏng vấn (P1–P3: học viên L3B) vào `evidence/interviews/P1–P3.md`, `evidence/summary.md` | Bổ sung thông tin còn thiếu (đúng người dùng: học viên L3 ngoài nhóm); không đổi nội dung trả lời |
+| 27/11 ~19:45 | Bỏ 3 bản ghi phỏng vấn gửi câu hỏi qua tin nhắn (P1–P3) khỏi `evidence/interviews/`, `evidence/summary.md`, `canvas.md` dòng 4 | Không xác minh được là lời người dùng tự kể: câu trả lời mâu thuẫn với lịch học thật (nhắc buổi giảng trên lớp sáng / chiều thứ Sáu 27/11 — ngày hackathon, không có buổi giảng) và với phần ôn tập thật (11–13 câu / ngày). Phỏng vấn lại bằng gọi thoại / gặp trực tiếp, người hỏi tự ghi |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
