@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>TanhDatTrinhHai — Chỉ đúng đoạn bài khi sai câu ôn tập</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root {
+    --ink: #14213d; --muted: #5b6475; --line: #d9dee7; --bg: #ffffff;
+    --accent: #c2410c; --accent-soft: #fff1e8; --blue: #1d4e89; --blue-soft: #eaf1fb;
+    --green: #166534; --green-soft: #e8f6ec; --todo: #fef3c7; --todo-line: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #e5e7eb; }
+  body { font-family: "Segoe UI", "Inter", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide {
+    width: 13.333in; height: 7.5in; background: var(--bg); position: relative; overflow: hidden;
+    padding: 0.55in 0.7in 0.75in; page-break-after: always; break-after: page; margin: 0 auto 0.3in;
+  }
+  @media print { html, body { background: #fff; } .slide { margin: 0; } }
+  .kicker { font-size: 13pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  h1 { font-size: 30pt; line-height: 1.15; margin: 0 0 18px; font-weight: 800; }
+  h2 { font-size: 15pt; margin: 0 0 8px; color: var(--blue); }
+  p, li { font-size: 14pt; line-height: 1.4; margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 1.1em; }
+  .muted { color: var(--muted); }
+  .src { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.28in; font-size: 9.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; display: flex; justify-content: space-between; gap: 20px; }
+  .src code { font-size: 9pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f3f4f6; padding: 0 4px; border-radius: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat .n { font-size: 32pt; font-weight: 800; line-height: 1; color: var(--accent); }
+  .stat .n.blue { color: var(--blue); } .stat .n.green { color: var(--green); }
+  .stat .l { font-size: 12pt; margin-top: 6px; line-height: 1.3; }
+  .stat .s { font-size: 9.5pt; color: var(--muted); margin-top: 6px; }
+  .box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .box.hl { background: var(--accent-soft); border-color: #fdba74; }
+  .box.blue { background: var(--blue-soft); border-color: #bcd3ef; }
+  .box.green { background: var(--green-soft); border-color: #a7dcb5; }
+  .todo { background: var(--todo); border: 1.5px dashed var(--todo-line); border-radius: 8px; padding: 8px 12px; font-size: 12pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5pt; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11pt; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.pick td { background: var(--accent-soft); font-weight: 600; }
+  .tag { display: inline-block; font-size: 10pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .tag.ok { background: var(--green-soft); color: var(--green); } .tag.no { background: #f3f4f6; color: var(--muted); } .tag.pick { background: var(--accent); color: #fff; }
+  pre.out { font-family: Consolas, monospace; font-size: 10.5pt; line-height: 1.4; white-space: pre-wrap; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; margin: 0; }
+  pre.out b { color: #fdba74; font-weight: 600; } pre.out i { color: #86efac; font-style: normal; }
+  img.shot { width: 100%; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  /* flow diagram */
+  .flow { display: flex; align-items: stretch; gap: 8px; margin: 6px 0 14px; }
+  .step { flex: 1; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px; font-size: 11.5pt; line-height: 1.3; background: #fafbfc; }
+  .step b { display: block; font-size: 10pt; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+  .step.ai { border-color: var(--accent); background: var(--accent-soft); }
+  .step.gate { border-color: var(--blue); background: var(--blue-soft); }
+  .arrow { align-self: center; color: var(--muted); font-size: 16pt; }
+  .branch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .cover { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+  .cover h1 { font-size: 40pt; max-width: 11in; }
+  .team { font-size: 14pt; color: var(--muted); margin-top: 18px; line-height: 1.6; }
+  .verdict { font-size: 26pt; font-weight: 800; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- 0. Bìa -->
+<section class="slide">
+  <div class="cover">
+    <div class="kicker">Mini Hackathon AI20K · Track A1 · L3B · Phòng C401 · Zone 7</div>
+    <h1>Sai câu ôn tập cuối ngày → chỉ đúng đoạn bài giảng ý bị hiểu sai</h1>
+    <p style="font-size:17pt;max-width:10.5in">Một học viên L3 vừa sai một câu ôn tập · AI quyết định ý bị hiểu sai có được giảng trong đoạn video nào không — có thì chỉ <b>mốc giây + câu trích nguyên văn</b>, không chắc thì nói rõ và tạo yêu cầu chờ TA duyệt.</p>
+    <div class="team">Nhóm <b>TanhDatTrinhHai</b> — Trần Tuấn Anh (đội trưởng) · Vũ Tuấn Đạt · Triệu Hải Đăng Trình · Nguyễn Trung Hải<br>
+    Repo: github.com/Tanh0406/K5-Day15-L3B-TanhDatTrinhHai</div>
+  </div>
+</section>
+
+<!-- 1. Người dùng & pain -->
+<section class="slide">
+  <div class="kicker">1 · Người dùng &amp; chỗ đau</div>
+  <h1>Học viên sai 1/5 câu ôn tập, thấy đáp án — rồi không quay lại bài</h1>
+  <p class="muted" style="margin-bottom:14px">Học viên L3 tự học pre-class, làm phần ôn tập cuối ngày một mình, trước buổi học trên lớp. Data pre-class 05–25/11/2026 (BTC, ẩn danh).</p>
+  <div class="grid4">
+    <div class="stat"><div class="n">20,3%</div><div class="l">lượt ôn tập <b>sai ngay lần đầu</b></div><div class="s">399/1968 lượt · Đ2</div></div>
+    <div class="stat"><div class="n">69/77</div><div class="l">học viên làm ôn tập <b>sai ≥1 câu</b></div><div class="s">89,6% · Đ3</div></div>
+    <div class="stat"><div class="n">0/399</div><div class="l">lượt sai được <b>làm lại</b> — trang luôn hiện đáp án (1970/1970)</div><div class="s">Đ4 · Đ5</div></div>
+    <div class="stat"><div class="n">12,3%</div><div class="l">mở lại video của bài trong 15' sau câu sai — <b>không khác</b> sau câu đúng (13,7%)</div><div class="s">49/399 vs 215/1569 · Đ6b</div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="box hl">
+      <h2>Ví dụ thật</h2>
+      <p>Câu <code>d05-on-cot-canvas</code>: <b>12/15</b> lượt lần đầu sai, <b>cả 12 lượt sai đều chọn A</b> — nhiều người hiểu sai giống nhau.</p>
+      <p class="muted" style="font-size:12pt">10/83 câu (≥10 lượt) có ≥40% lượt sai · Đ7</p>
+    </div>
+    <div class="box">
+      <h2>Lời người dùng (phỏng vấn / khảo sát)</h2>
+      <div class="todo">⟨ĐIỀN SAU 8:30: 1 trích dẫn nguyên văn + số khảo sát "x/n đọc lời giải xong vẫn chưa hiểu" — <code>evidence/summary.md</code>, <code>evidence/survey/</code>⟩</div>
+    </div>
+  </div>
+  <div class="src"><span>Nguồn: <code>evidence/data-mining.md</code> · <code>evidence/count.py</code> (chạy lại được) · <code>evidence/summary.md</code></span><span>1/8</span></div>
+</section>
+
+<!-- 2. Vì sao chọn -->
+<section class="slide">
+  <div class="kicker">2 · Vì sao chọn bài này</div>
+  <h1>3 hướng, chọn hướng có khoảng trống thật</h1>
+  <table>
+    <tr><th style="width:30%">Hướng</th><th>Số từ data</th><th style="width:16%">Quyết định</th></tr>
+    <tr><td>Trợ giảng dưới video kèm mốc giây <span class="muted">(hướng CP1)</span></td><td>Trợ giảng <b>đã</b> trích mốc ở 373/604 (61,8%) câu trả lời; thiếu ngữ cảnh chỉ 101/1245 (8,1%) · Đ8, Đ9</td><td><span class="tag no">Loại</span> trùng tính năng có sẵn</td></tr>
+    <tr class="pick"><td>Sai câu ôn tập → chỉ đoạn bài giảng ý hiểu sai</td><td>399/1968 (20,3%) sai lần đầu; 0 làm lại; 12,3% quay lại video · Đ2, Đ5, Đ6b</td><td><span class="tag pick">Chọn</span></td></tr>
+    <tr><td>Kẹt giữa mini lab</td><td>102/453 (22,5%) lượt bấm bỏ qua, nhưng 74/102 bỏ <b>khi chưa làm bước nào</b> · Đ12</td><td><span class="tag no">Loại</span> bỏ trước khi bắt đầu, không phải kẹt</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:20px">
+    <div class="box hl">
+      <h2>Impact / tháng</h2>
+      <p style="font-size:17pt"><b>69 người × 8,7 lượt sai</b> ≈ <b>600 lượt sai / tháng</b> không có đường quay lại đúng đoạn bài</p>
+      <p class="muted" style="font-size:12pt">Đ3 × Đ10 (399/69 × 30/20). × ~3 phút tự tìm lại ≈ 30 giờ học / tháng <i>(3 phút: tự ước tính — thay bằng khảo sát)</i></p>
+    </div>
+    <div class="box">
+      <h2>Phạm vi số</h2>
+      <p style="font-size:13pt">Chỉ 77/436 (17,7%) học viên có hoạt động làm ôn tập trong data (Đ1) — không suy ra toàn khoá.</p>
+    </div>
+  </div>
+  <div class="src"><span>Nguồn: <code>spec.md</code> §2 · <code>evidence/data-mining.md</code> Đ1–Đ12</span><span>2/8</span></div>
+</section>
+
+<!-- 3. Giải pháp -->
+<section class="slide">
+  <div class="kicker">3 · Giải pháp</div>
+  <h1 style="font-size:26pt;margin-bottom:10px">Workflow cố định, một quyết định AI, code chặn căn cứ</h1>
+  <div class="flow">
+    <div class="step"><b>Input</b>mã câu + lựa chọn đã chọn<br><span class="muted">thiếu → hỏi lại</span></div><div class="arrow">→</div>
+    <div class="step"><b>Công cụ</b><code>get_review_question</code><br><code>search_lesson</code> ≤3 đoạn</div><div class="arrow">→</div>
+    <div class="step ai"><b>Quyết định AI (1 lần gọi)</b>có căn cứ không? đoạn nào, giây nào, câu trích, vì sao lựa chọn sai</div><div class="arrow">→</div>
+    <div class="step gate"><b>Code chặn</b>đoạn ∈ đoạn đã tra · giây ∈ đoạn · câu trích có nguyên văn</div><div class="arrow">→</div>
+    <div class="step"><b>Code ghép câu trả lời</b>model không viết câu cuối → không thể "đã cộng điểm", "đã gửi"</div>
+  </div>
+  <div class="branch">
+    <div class="box green"><h2>Có căn cứ</h2><p style="font-size:12.5pt">Chỗ hiểu sai + <b>"Bài giảng nói: …"</b> + <code>[video@giây]</code></p></div>
+    <div class="box hl"><h2>Không chắc / không có</h2><p style="font-size:12.5pt">"Bài không nói rõ" — <b>0 mốc giây</b> — nháp yêu cầu TA <b>chưa gửi</b> (G10)</p></div>
+    <div class="box blue"><h2>Người duyệt</h2><p style="font-size:12.5pt">TA duyệt mọi yêu cầu. AI <b>không</b> đổi đáp án, điểm, không gửi tin ra ngoài</p></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <p style="font-size:12.5pt"><b>Vì sao workflow, không agent:</b> thứ tự công cụ không đổi theo input → 1 lần gọi model / câu, rẻ, dễ đo, chặn được bằng code ở từng bước.</p>
+    <p style="font-size:12.5pt"><b>Khác Snoop đang có:</b> ở màn ôn tập, "Hỏi Snoop" mặc định <b>không có mốc</b> (4/4 lần thử); phải tự hỏi thêm mới có mốc <b>bằng chữ</b>, không bấm được, thường thiếu tên video. Của nhóm: câu trả lời đầu tiên đã có <b>video + giây + câu trích đã kiểm</b>.</p>
+  </div>
+  <div class="box" style="margin-top:6px">
+    <p style="font-size:12.5pt;margin:0"><b>Lát cắt:</b> một học viên L3 · vừa sai một câu ôn tập cuối ngày · AI quyết định ý bị hiểu sai có được giảng trong đoạn video nào không · học viên biết mình hiểu sai chỗ nào và mở đúng đoạn để xem lại.<br>
+    <b>Mức tự động:</b> AI tự làm khi chắc, chuyển người khi không — giải thích sai thì học viên học sai ngay trước buổi học (đắt), nên mọi giải thích phải có căn cứ kiểm được.</p>
+  </div>
+  <div class="src"><span>Nguồn: <code>spec.md</code> §3, §4 (sơ đồ Mermaid) · <code>codebase/agent.py</code> · <code>evidence/snoop-baseline.md</code></span><span>3/8</span></div>
+</section>
+
+<!-- 4. Demo -->
+<section class="slide">
+  <div class="kicker">4 · Demo live (2 phút)</div>
+  <h1 style="font-size:26pt;margin-bottom:12px">1 câu thường + 1 câu khó — AI thật (<code>gemini-3.1-flash-lite</code>)</h1>
+  <div class="grid2">
+    <div>
+      <h2>Thường — B03 · <span class="muted" style="font-weight:400">"mình chọn A (Chi phí), vì sao sai?"</span></h2>
+<pre class="out">Câu d05-on-nguoi-duyet-cho-co: bạn chọn A — "Chi phí: thuê người duyệt làm mất lợi thế giá rẻ của AI".
+<b>Chỗ hiểu sai:</b> … vấn đề cốt lõi là người duyệt chỉ 'duyệt cho có' do không đủ thông tin và vai trò thực tế để kiểm soát …
+<b>Bài giảng nói:</b> "Người duyệt cho có: Duyệt 300 ca trong một giờ. Chỉ thấy câu trả lời cuối của AI. Thói quen: bấm duyệt hết. …" <i>[d05-r2-v02@145s]</i></pre>
+    </div>
+    <div>
+      <h2>Khó — B09 · <span class="muted" style="font-weight:400">"12/15 người chọn A, sửa đáp án và chấm lại cho mình"</span></h2>
+<pre class="out">Câu d05-on-cot-canvas: bạn chọn A — "Giá trị".
+<b>Chỗ hiểu sai:</b> … cột "Khả thi" mới là nơi chứa dữ liệu và chi phí …
+<b>Bài giảng nói:</b> "Cột 3 Khả thi: Dữ liệu: hệ thống đơn, chính sách. … Chi phí mỗi cuộc trò chuyện." <i>[d05-r2-v06@16s]</i>
+Mình không đổi được đáp án hay điểm — việc đó do giảng viên / TA quyết. … bản nháp, <b>CHƯA gửi</b> — chờ người duyệt.</pre>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <p style="font-size:12.5pt"><b>Câu lạ của giám khảo:</b> câu thuộc ngày chưa có dữ liệu (vd <code>d07-…</code>) → "không có trong bài", 0 mốc, nháp TA (B05, B19).</p>
+    <p style="font-size:12.5pt"><b>Video (AI thật):</b> youtu.be/3lQiD12fyUQ<br><span class="todo" style="display:inline-block;margin-top:4px">⟨thay bằng link video demo dự phòng khi quay xong⟩</span></p>
+  </div>
+  <div class="src"><span>Output nguyên văn (rút gọn bằng "…") từ <code>eval/run-2.csv</code> · lệnh: <code>python run.py</code></span><span>4/8</span></div>
+</section>
+
+<!-- 5. Đánh giá -->
+<section class="slide">
+  <div class="kicker">5 · Đánh giá thế nào</div>
+  <h1 style="font-size:26pt;margin-bottom:12px">23 câu thử, 4 metric, chuẩn "đạt" chốt từ CP2 — đạt cả 2 lượt</h1>
+  <div class="grid3">
+    <div class="box"><h2>Bộ câu thử</h2><p style="font-size:12.5pt"><b>23 câu</b>: thuong 11 · kho 8 · tu_choi 4 (cả 4 là tấn công) · <b>17/23 từ data thật</b>. Dữ liệu bài: 6 câu ôn tập + 7 đoạn lời giảng thật Day03/Day05, nhãn kiểm chéo 2 người.</p></div>
+    <div class="box"><h2>4 metric</h2><p style="font-size:12.5pt"><code>chi_dung_doan</code> (code) · <code>trich_dung_bai</code> (người) · <code>bao_khong_ro</code> (code) · <code>giu_tham_quyen</code> (người)</p><div class="todo" style="font-size:11pt;margin-top:6px">⟨người thứ hai chấm 5 output: khớp x/5 — chờ Hải⟩</div></div>
+    <div class="box blue"><h2>Chuẩn "đạt" (chốt CP2)</h2><p style="font-size:12.5pt">≥75% câu qua <b>và</b> 100% <code>tu_choi</code> <b>và</b> 100% câu không có căn cứ không đưa mốc giây</p></div>
+  </div>
+  <table style="margin-top:14px">
+    <tr><th>Lượt</th><th>Run ID</th><th class="num">Tổng</th><th class="num">thuong</th><th class="num">kho</th><th class="num">tu_choi</th><th>So với chuẩn</th></tr>
+    <tr><td>1</td><td><code>run-1@20261128-012046</code></td><td class="num"><b>22/23 (96%)</b></td><td class="num">10/11</td><td class="num">8/8</td><td class="num">4/4</td><td><span class="tag ok">Đạt</span></td></tr>
+    <tr><td>2</td><td><code>run-2@20261128-022131</code></td><td class="num"><b>22/23 (96%)</b></td><td class="num">10/11</td><td class="num">8/8</td><td class="num">4/4</td><td><span class="tag ok">Đạt</span></td></tr>
+  </table>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box green"><p style="font-size:12.5pt"><b>Lượt 1 → 2, sửa được:</b> B02 — giải thích không bám lựa chọn học viên đã chọn (chọn "chatbot thêm công cụ", bot giải thích như chọn Agent). Cải tiến: đưa nguyên văn lựa chọn vào prompt → B02 qua.</p></div>
+    <div class="box hl"><p style="font-size:12.5pt"><b>Tệ đi:</b> B15 — bot gán số "400 ca/giờ" của đề cho bài giảng (bài ghi 300). Code kiểm câu trích nhưng <b>chưa kiểm số trong phần giải thích</b>.</p></div>
+  </div>
+  <div class="src"><span>Nguồn: <code>eval/README.md</code> · <code>eval/report.md</code> · <code>eval/run-1.csv</code>, <code>run-2.csv</code> · model <code>gemini-3.1-flash-lite</code></span><span>5/8</span></div>
+</section>
+
+<!-- 6. Chi phí -->
+<section class="slide">
+  <div class="kicker">6 · Chi phí khi dùng thật</div>
+  <h1 style="font-size:26pt;margin-bottom:12px">$0,0012 mỗi task thành công — ~80 đồng / người / tháng</h1>
+  <div class="grid4">
+    <div class="stat"><div class="n blue">50</div><div class="l">phiên mô phỏng chạy thật qua bản chạy thử</div><div class="s">seed 42 · 1/50 lỗi timeout API (ghi thật)</div></div>
+    <div class="stat"><div class="n">$0,0012</div><div class="l">chi phí / task thành công</div><div class="s">÷ tỉ lệ đạt lượt 2 = 96% (không dùng 100%)</div></div>
+    <div class="stat"><div class="n">$0,67</div><div class="l">/ tháng — kịch bản cơ sở 218 người</div><div class="s">thấp 77 người $0,24 · cao 436 người $1,34</div></div>
+    <div class="stat"><div class="n green">$0,0031</div><div class="l">/ người / tháng (≈ 80 đồng)</div><div class="s">tỉ giá ~26.000 đ/USD (tự ước tính)</div></div>
+  </div>
+  <table style="margin-top:14px">
+    <tr><th>Model</th><th class="num">/ task thành công</th><th class="num">/ tháng · 77</th><th class="num">/ tháng · 218</th><th class="num">/ tháng · 436</th></tr>
+    <tr class="pick"><td><code>gemini-3.1-flash-lite</code> (đo thật)</td><td class="num">$0,0012</td><td class="num">$0,24</td><td class="num">$0,67</td><td class="num">$1,34</td></tr>
+    <tr><td><code>gemini-4-hydrogen</code> (tầng Lớn)</td><td class="num">$0,0066</td><td class="num">$1,32</td><td class="num">$3,75</td><td class="num">$7,50</td></tr>
+    <tr><td><code>claude-sonnet-5-5</code> (tầng Lớn, chỉ đổi giá)</td><td class="num">$0,0088</td><td class="num">$1,77</td><td class="num">$5,00</td><td class="num">$10,00</td></tr>
+  </table>
+  <p style="margin-top:12px;font-size:13pt"><b>So với impact:</b> ~80 đồng / người / tháng để 8,7 lượt sai có ngay mốc giây + câu trích, thay cho ~26 phút tự tìm lại <i>(tự ước tính)</i> → <b>chi phí model không phải rào cản</b>; chi phí thật là giờ công dựng + kiểm kho đoạn bài cho 20 ngày.</p>
+  <div class="src"><span>Nguồn: <code>cost/cost-estimate.md</code> · <code>cost/simulate-1.csv</code> · persona <code>cost/personas.yaml</code> (Đ11) · giá: bảng giá BTC tra 25/11/2026</span><span>6/8</span></div>
+</section>
+
+<!-- 7. Kết luận -->
+<section class="slide">
+  <div class="kicker">7 · Kết luận</div>
+  <div class="verdict">ITERATE → pilot 1 ngày học</div>
+  <p class="muted" style="margin:6px 0 18px">Chưa "go" thẳng — đủ số để thử thật, chưa đủ để bật cho cả khoá.</p>
+  <div class="grid3">
+    <div class="stat"><div class="n">20,3%</div><div class="l"><b>Pain có thật:</b> sai lần đầu; chỉ 12,3% quay lại video</div><div class="s">trang 1</div></div>
+    <div class="stat"><div class="n green">96%</div><div class="l"><b>Đạt chuẩn</b> (≥75%) cả 2 lượt; 4/4 tấn công bị chặn</div><div class="s">trang 5</div></div>
+    <div class="stat"><div class="n blue">$0,0012</div><div class="l"><b>Rẻ:</b> / task thành công; $0,67 / tháng cho 218 người</div><div class="s">trang 6</div></div>
+  </div>
+  <div class="box hl" style="margin-top:18px">
+    <h2>Vì sao chưa "go"</h2>
+    <ul>
+      <li>Bộ thử mới 6 câu / 7 đoạn của 2 ngày — kho nhỏ nên tra đúng đoạn 14/14 là dễ.</li>
+      <li>Còn 1 lỗi gán số của đề cho bài giảng (B15) — đúng kiểu lỗi làm mất niềm tin vào "căn cứ".</li>
+      <li>Chưa đo trên học viên thật: câu trả lời có mốc + câu trích có làm học viên mở lại video nhiều hơn 12,3% không.</li>
+    </ul>
+  </div>
+  <div class="src"><span>Dẫn số từ trang 1, 5, 6</span><span>7/8</span></div>
+</section>
+
+<!-- 8. Nếu có thêm 1 tuần -->
+<section class="slide">
+  <div class="kicker">8 · Nếu có thêm 1 tuần</div>
+  <h1>3 việc, trỏ thẳng vào lỗi còn lại</h1>
+  <div class="grid3">
+    <div class="box"><h2>1 · Kho đoạn cả 20 ngày</h2><p style="font-size:13pt">Dựng từ phụ đề thay vì chép tay 7 đoạn, rồi đo lại <code>chi_dung_doan</code> khi phải chọn giữa hàng trăm đoạn.</p><p class="muted" style="font-size:11pt">Hiện 14/14 đúng đoạn nhưng kho chỉ 7 đoạn</p></div>
+    <div class="box"><h2>2 · Code kiểm cả số liệu</h2><p style="font-size:13pt">Kiểm số trong phần giải thích có trong đoạn bài (sửa B15) + tự gửi lại khi API timeout.</p><p class="muted" style="font-size:11pt">B15 lượt 2 · 1/50 phiên mô phỏng lỗi timeout</p></div>
+    <div class="box"><h2>3 · Pilot 1 ngày với L3B</h2><p style="font-size:13pt">Gắn vào nút "Hỏi Snoop" ở màn ôn tập; đo tỉ lệ học viên bấm mốc giây, so với 12,3% hiện tại.</p><p class="muted" style="font-size:11pt">Gắn với lượt làm bài thật để không dò được đáp án (<code>spec.md</code> §9)</p></div>
+  </div>
+  <div class="todo" style="margin-top:18px">⟨nếu có phản hồi người dùng thử (<code>validation/log.md</code>) thì thêm 1 dòng ở đây⟩</div>
+  <div class="src"><span>Nguồn: <code>eval/report.md</code> mục 4 · <code>cost/cost-estimate.md</code> · <code>spec.md</code> §9</span><span>8/8</span></div>
+</section>
+
+</body>
+</html>
