@@ -11,6 +11,8 @@
 
 Hai lần thử ở màn ôn tập là **quan sát**, chưa phải số đo trên nhiều câu — xem mục 3.
 
+**Quan sát thêm (Đạt, 28/11 01:11, trong phần học video):** đang ở slide "Nhìn lại Ngày 4" đầu trang ngày kế tiếp, hỏi "react là sao" → Snoop giải thích đúng vòng nghĩ – hành động – quan sát và đưa nút **"Phần 1 · 00:03"** ("Mình nói lại chỗ này ở «Demo chạy được, sản phẩm vẫn gãy», phút 00:03"). Mốc này trỏ tới **slide tóm tắt** của ngày đang học (một dòng "ReAct: nghĩ, hành động, quan sát"), **không** trỏ tới đoạn giảng gốc về ReAct: trang D04 "Từ chatbot đến agentic agent", bài giảng 4 "ReAct: vòng lặp biến LLM thành agent", 0:20–0:50 (`d03-r2-v04`, nhãn `eval/labels.csv` của `d03-on-buoc-quan-sat`). Gợi ý: Snoop chỉ mốc trong ngày đang mở. *(1 lần thử — chưa phải số đo; ảnh: `screenshots/snoop-video-react.png`, cắt bỏ thanh trên có tên tài khoản trước khi commit.)*
+
 ## 2. Data BTC khớp với quan sát
 
 `data/preclass/` (05–25/11/2026), chỉ tính câu trả lời có khoá `moc_trich_dan` (từ 13/11, 604 dòng `agent_replied`):
