@@ -40,6 +40,6 @@ Khung chỉ dùng thư viện chuẩn của Python. Thêm thư viện thì ghi v
 
 ## Quy ước của nhóm
 
-- Ngôn ngữ trả lời người dùng: __
-- Phong cách code / đặt tên: __
-- Ai duyệt thay đổi do agent tạo trước khi commit: __
+- Ngôn ngữ trả lời người dùng: tiếng Việt, xưng "mình" — "bạn"; câu mẫu cố định nằm trong `codebase/agent.py` (MSG_…), model không tự viết câu cuối.
+- Phong cách code / đặt tên: Python thư viện chuẩn, không cài thêm gói; tên hàm / biến tiếng Việt không dấu hoặc tiếng Anh, `snake_case`; mỗi công cụ một hàm `@tool` có docstring 4 ý; dữ liệu bài ở `data/lessons/`, nhãn chấm ở `eval/labels.csv` (công cụ không được đọc file nhãn).
+- Ai duyệt thay đổi do agent tạo trước khi commit: Vũ Tuấn Đạt — `codebase/`, `eval/`, `data/`, `cost/`, `evidence/` (data-mining, summary, count.py), `canvas.md`; Trần Tuấn Anh — `spec.md`, `README.md`, `evidence/hypothesis.md`, `evidence/interviews/`, slide, `TEAMS.md`. Pull trước khi sửa, không sửa file phần người kia khi chưa báo.
