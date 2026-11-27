@@ -24,7 +24,7 @@
 | Từ đâu | Nhóm tự dựng từ trang pre-class bằng tài khoản học viên của mình: đề câu ôn tập, các lựa chọn, đáp án, lời giải đang hiện; **đoạn trích ngắn** lời giảng quanh ý liên quan kèm mã video + khoảng giây |
 | Câu đưa vào | Day05: `d05-on-cot-canvas`, `d05-on-nguoi-duyet-cho-co`, `d05-on-khong-doi-code`, `d05-on-tin-hieu-ngam` · Day03: `d03-on-tong-5-diem`, `d03-on-buoc-quan-sat` (6/10 câu khó ở `data-mining.md` Đ7). Câu Day08 (`d08-on-chi-phi-token`) cố ý **không** đưa vào để thử nhánh "không có trong bài" |
 | Xử lý những bước gì | Mỗi đoạn trích ≤ ~5 câu; cắt theo mốc giây trong video → `data/lessons/segments.json`; câu ôn tập → `data/lessons/questions.json`. **Nhãn `doan_dung`** (mã video + khoảng giây giảng đúng ý của câu) do người dựng gán, người thứ hai kiểm lại, để ở `eval/labels.csv` — **công cụ của bản chạy thử không đọc file nhãn**; gán **trước lượt 1, không sửa sau khi đã chạy** |
-| Số dòng / số đoạn | __ câu · __ đoạn *(điền khi dựng xong)* |
-| Phiên bản / ngày lấy | __ *(điền khi dựng xong)* |
+| Số dòng / số đoạn | 6 câu ôn tập (3 thật, 3 còn giả) · 5 đoạn (3 thật Day03, 2 còn giả Day05) · 2 nhãn — số mới nhất: `python eval/check_data.py` |
+| Phiên bản / ngày lấy | Lấy 27/11/2026 trên preclass-online.com bằng tài khoản học viên; mã video theo data (`d03-r2-v0N` = bài giảng thứ N của ngày, không tính mini lab) |
 | Nhãn | thật (trích từ tài liệu khoá, chỉ đoạn ngắn) |
 | Giới hạn | Chỉ 2 ngày học, 6 câu; người dựng tự chọn đoạn → có thể thiên về đoạn dễ tìm; nhãn `doan_dung` do người gán, chưa đo độ khớp giữa hai người |
