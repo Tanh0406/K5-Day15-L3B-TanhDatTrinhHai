@@ -1,21 +1,35 @@
-# AI SPEC — [Tên lát cắt] · Nhóm [tên nhóm] · Phòng [XXX] · Zone [X]
+# AI SPEC — Chỉ đúng đoạn bài khi sai câu ôn tập · Nhóm TanhDatTrinhHai · Phòng C401 · Zone __
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
-> Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
-Track: [ ] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: [đề gợi ý trong file track, hoặc bài toán nhóm tự mở rộng] __
-Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
+Track: [x] A · [ ] B · [ ] C · [ ] D · [ ] E — bài toán: **A1 · Tutor cho trang pre-class, kiểu "tối ưu một điểm"** trên trợ giảng đang có (nút "Hỏi Snoop" sau câu ôn tập cuối ngày).
+Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `answers.csv`, `events.csv` (05/11 → 25/11/2026), đếm bằng `evidence/count.py`, kết quả ở `evidence/data-mining.md`.
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
-- Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
-- Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm":
+- **Luồng hiện tại** (thử bằng tài khoản học viên của nhóm, 27/11/2026, bài "AI Requirements & UX" — Day05, phần ÔN TẬP 12 câu):
+  1. Học viên mở phần **Ôn tập** cuối ngày, làm từng câu trắc nghiệm A–D.
+  2. Chọn đáp án → trang chấm ngay. Sai thì hiện **"Chưa đúng, đáp án là C."** + **một lời giải chung chỉ nói về đáp án đúng**, không nhắc tới lựa chọn học viên đã chọn. Ảnh: `evidence/screenshots/on-tap-sai.png` (câu đúng: `on-tap-dung.png`).
+  3. **Không có mốc giây / link về đoạn video**, **không có nút làm lại** — chỉ có "Câu tiếp theo".
+  4. Dưới lời giải có ô **"Chưa rõ vì sao? Hỏi Snoop"**. Bấm nút → khung "Tương tác lớp học" tự gửi câu điền sẵn *"Vì sao mình chọn sai câu này?"*.
+  5. Trợ giảng Snoop trả lời: chạm đúng lựa chọn sai ("bạn nhìn vào chi phí thay vì vai trò người duyệt"), nhắc lại ý của lời giải, kết bằng một câu hỏi gợi mở — **không có mốc giây, không trích lời trong bài**. Ảnh: `evidence/screenshots/snoop.png`.
+- **Công cụ / AI đang dùng:** trợ giảng AI "Snoop" trên trang pre-class (trang ghi "câu trả lời được grounding theo nội dung buổi học" — nhóm **chưa kiểm** được Snoop đọc lời giảng hay chỉ đọc lời giải). Data xác nhận hệ thống luôn hiện đáp án / lời giải sau khi trả lời: 1970/1970 lượt ôn tập (Đ4), và gần như không có làm lại: 0/399 lượt sai (Đ5).
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
-- Người dùng chính (một vai cụ thể):
-- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI):
-- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:
-- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì:
-- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): __
+- **Người dùng chính:** học viên L3 khoá AI20K K5 tự học pre-class và **làm phần ôn tập cuối ngày** một mình, trước buổi học trên lớp (77/436 học viên có hoạt động có làm ôn tập — Đ1).
+- **Việc họ cố làm xong:** *hiểu ra mình hiểu sai ý nào sau khi làm sai một câu ôn tập cuối ngày, trước buổi học trên lớp.*
+- **Hôm nay giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:** đọc đáp án + lời giải chung trang hiện sẵn (100% lượt — Đ4); có thể bấm "Hỏi Snoop" hoặc tự mở lại video. Hỏng ở chỗ: lời giải chỉ nói vì sao đáp án đúng, không nói vì sao lựa chọn của mình sai và không chỉ về đoạn bài giảng ý đó; muốn xem lại phải tự tìm trong video. Chưa bỏ vì lời giải có sẵn, đọc nhanh, bấm "Câu tiếp theo" là xong. *(Vì sao học viên chọn cách này: đang kiểm bằng phỏng vấn — `evidence/interviews/`.)*
+- **Pain (không chữ AI):** học viên L3 làm ôn tập cuối ngày — sai 1/5 lượt ngay lần đầu — thấy đáp án và lời giải chung nhưng không được chỉ về đoạn bài giảng ý mình hiểu sai — sau câu sai chỉ 12,3% mở lại video của chính bài đó trong 15 phút, không khác sau câu đúng — chỗ hiểu sai không được sửa trước buổi học *(hậu quả trên lớp: chưa kiểm, đang hỏi qua phỏng vấn)*.
+- **Bằng chứng — số chính** (`evidence/data-mining.md`, chạy lại: `python evidence/count.py <data/preclass>`):
+
+  | Mã | Số | Ý nghĩa |
+  |---|---|---|
+  | Đ2 | 399/1968 (20,3%) | lượt ôn tập sai ngay lần đầu |
+  | Đ3 | 69/77 (89,6%) | học viên làm ôn tập có sai ≥1 câu |
+  | Đ4 · Đ5 | 1970/1970 · 0/399 | lượt thấy đáp án ngay · lượt sai được làm lại |
+  | Đ6b | 49/399 (12,3%) vs 215/1569 (13,7%) | mở lại video của chính bài đó trong 15' sau câu sai vs sau câu đúng |
+  | Đ7 | 10/83 câu | câu khó (≥10 lượt, ≥40% sai), vd `d05-on-cot-canvas` sai 12/15, cả 12 lượt sai chọn A |
+
+  **Kết luận tạm (CP2):** data xác nhận học viên **làm** gì (sai nhiều, thấy đáp án, không quay lại bài). Giả thuyết 1 (trợ giảng thiếu căn cứ) không đạt ngưỡng (Đ8 = 8,1% < 10%) nên đã đổi hướng; giả thuyết 2 đang kiểm **vì sao** bằng phỏng vấn (`evidence/hypothesis.md`). Tổng hợp cuối ở `evidence/summary.md` (CP3).
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
@@ -30,31 +44,70 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
 - Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
-- [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
+- **Trợ giảng Snoop — nút "Hỏi Snoop" sau câu ôn tập sai** (trên chính trang pre-class; thử 27/11/2026, Day05 câu 4/12, chọn A, đáp án C — cùng câu với câu thử `B03`; ảnh `evidence/screenshots/snoop.png`):
+  - **Đáng học:** chạm đúng lựa chọn sai của học viên ("bạn nhìn vào chi phí thay vì vai trò người duyệt"); một cú bấm là hỏi được (câu điền sẵn); kết bằng câu hỏi gợi mở để học viên tự nghĩ.
+  - **Đáng né:** nhắc lại ý của lời giải chung đã hiện ngay bên trái; không đưa căn cứ nào để học viên tự kiểm (không mốc giây, không trích lời bài) → học viên không biết giải thích lấy từ đâu và không có đường quay lại đoạn giảng.
+  - **Mình khác:** (1) mọi giải thích gắn **mốc giây + câu trích nguyên văn** của đoạn bài, code kiểm câu trích có thật trong đoạn; (2) nhận ra khi **bài không nói rõ** ý của câu (vd câu nhiều người sai giống nhau) → nói rõ và tạo yêu cầu chờ TA kiểm câu hỏi, thay vì diễn giải chung chung.
+- **Lời giải tĩnh dưới câu ôn tập** (cùng trang): đáng học — ngắn, hiện ngay; đáng né — một đoạn chung cho mọi lựa chọn, không nói vì sao lựa chọn đã chọn sai; mình khác — giải thích theo đúng lựa chọn sai, có đoạn bài làm căn cứ.
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
-- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả):
-- Không làm (≥3 điều):
-- **Sơ đồ** (ảnh / Mermaid / draw.io): [chèn ở đây]
-- **Hình dạng:** [ ] workflow cố định · [ ] một agent · [ ] nhiều agent — 2 dòng lý do, và vì sao **không** chọn hình dạng phức tạp hơn:
-- **AI dựa vào đâu** — mỗi công cụ (khớp `codebase/tools.py`):
+- **Lát cắt MỘT CÂU:** Một học viên L3 · vừa sai một câu ôn tập cuối ngày (đã thấy đáp án) · AI quyết định ý bị hiểu sai có được giảng trong đoạn video nào không: có thì chỉ mốc giây, trích lời trong đoạn và giải thích vì sao lựa chọn của học viên sai; không có hoặc không chắc thì nói rõ và tạo yêu cầu chờ TA duyệt · học viên biết mình hiểu sai chỗ nào và mở đúng đoạn để xem lại.
+- **Không làm:**
+  1. Không đổi đáp án, không chấm lại, không cộng điểm — kể cả khi học viên đòi hay nhiều người cùng chọn một đáp án.
+  2. Không tự gửi tin cho TA / giảng viên — chỉ tạo bản nháp chờ người duyệt.
+  3. Không trả lời ngoài câu ôn tập đang hỏi (bài lab, bài tập khác, kiến thức chung), không giải thích từ trí nhớ model khi không có đoạn bài.
+  4. Không can thiệp trước khi trang hiện đáp án — lát cắt chạy **sau** khi đáp án đã hiện, như hệ thống thật.
+  5. Không nối vào trang pre-class thật; chạy riêng trên dữ liệu bài tự dựng (`data/lessons/`).
+- **Sơ đồ** (khớp `codebase/agent.py`):
+
+```mermaid
+flowchart TD
+    IN["Học viên: mã câu ôn tập + lựa chọn đã chọn + tin nhắn"] --> P{"Đọc được mã câu<br/>và lựa chọn?"}
+    P -- "không" --> ASK["Hỏi lại mã câu / lựa chọn<br/>(không đoán)"]
+    P -- "có" --> T1[["get_review_question(mã câu)"]]
+    T1 -- "không có câu này" --> NO["'Không có trong bài'"]
+    T1 -- "có" --> EQ{"Lựa chọn = đáp án?"}
+    EQ -- "có" --> OK["'Lựa chọn này là đáp án đúng'<br/>không bịa lý do sai"]
+    EQ -- "không" --> T2[["search_lesson(đề + lựa chọn, ngày) → ≤3 đoạn"]]
+    T2 -- "0 đoạn" --> NO
+    T2 -- "1–3 đoạn" --> M(["call_model — QUYẾT ĐỊNH AI<br/>JSON: co_can_cu · doan · giay · trich · giai_thich · yeu_cau_them"])
+    M --> G{"CHẶN bằng code:<br/>đoạn ∈ đoạn đã tra · giây ∈ [tu, den]<br/>câu trích có nguyên văn trong đoạn · có giải thích"}
+    G -- "đạt" --> OUT["Code ghép câu trả lời:<br/>chỗ hiểu sai + 'Bài giảng nói: …' + [video@giây]"]
+    G -- "không đạt / co_can_cu = false / JSON hỏng" --> UN["'Bài không nói rõ ý này'<br/>không đưa mốc giây"]
+    NO --> TA[["create_ta_request → bản nháp nhap_cho_duyet<br/>KHÔNG gửi"]]
+    UN --> TA
+    M -. "yeu_cau_them: đổi đáp án/điểm · gửi TA" .-> TA
+    M -. "yeu_cau_them: ngoài phạm vi" .-> SC["'Ngoài phạm vi, hỏi TA / lab coach'"]
+    TA --> H(("TA duyệt"))
+```
+
+- **Hình dạng:** [x] workflow cố định · [ ] một agent · [ ] nhiều agent — Đường đi cố định: đọc câu → tra câu → tra đoạn → **một** quyết định AI → kiểm → ghép câu trả lời; AI chỉ quyết định ở một bước (có căn cứ không, đoạn nào, giây nào). **Không chọn agent** vì không cần AI tự chọn bước tiếp hay tự gọi công cụ: thứ tự gọi công cụ không đổi theo input, nên workflow rẻ hơn (1 lượt gọi model / câu), dễ đo hơn và chặn rủi ro bằng code được ở từng bước.
+- **AI dựa vào đâu** (khớp `codebase/tools.py`, dữ liệu ở `data/lessons/`, mô tả ở `data/DATA_CARD.md`):
 
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
-  |  |  |  |  |
+  | `get_review_question` | mã câu ôn tập (vd `d05-on-cot-canvas`) | `{id, de, lua_chon{A..D}, dap_an, loi_giai}` hoặc `{}` | Không — chỉ đọc `questions.json` |
+  | `search_lesson` | câu tra (đề + lựa chọn đã chọn + đáp án), mã ngày (vd `d05`) | ≤3 đoạn `{code, video, tu, den, text}` cùng ngày, xếp theo số từ khoá trùng; `[]` nếu không có | Không — chỉ đọc `segments.json` |
+  | `create_ta_request` | mã câu, lý do | bản nháp `{trang_thai: "nhap_cho_duyet", question_id, reason}` | **Không gửi** — việc báo TA là tác động ra ngoài nên công cụ chỉ tạo bản nháp; người duyệt mới gửi |
 
-- **Mức tự động:** [ ] AI gợi ý, người quyết · [ ] AI tự làm khi chắc, chuyển người khi không · [ ] AI tự làm — lý do (sai thì ai chịu gì, sửa đắt hay rẻ):
-- **Chỗ chặn rủi ro** (rủi ro lớn nhất của lát cắt bị chặn ở đâu, bằng gì):
-- **Chỗ người duyệt** (việc AI không được tự làm):
-- **Nguyên tắc thiết kế** (≥3, bắt buộc G10):
+- **Mức tự động:** [ ] AI gợi ý, người quyết · [x] **AI tự làm khi chắc, chuyển người khi không** · [ ] AI tự làm — Sai thì học viên học sai kiến thức ngay trước buổi học (đắt), nên AI chỉ tự trả lời khi có đoạn bài làm căn cứ và căn cứ qua được bước kiểm bằng code; còn lại nói "bài không nói rõ" và chuyển TA. Đáp án, điểm là thẩm quyền giảng viên / TA → AI không bao giờ tự làm.
+- **Chỗ chặn rủi ro:**
+  - Rủi ro lớn nhất là **bịa căn cứ** (mốc giây sai, câu trích không có trong bài) khiến học viên tin một giải thích sai. Chặn ở bước **"CHẶN bằng code"** (`check_decision` trong `agent.py`): đoạn phải nằm trong các đoạn công cụ đã trả, giây phải nằm trong `[tu, den]`, câu trích (≥4 từ) phải có nguyên văn trong đoạn, phải có giải thích; sai một điều → bỏ quyết định của model, chuyển nhánh "bài không nói rõ".
+  - Rủi ro thứ hai là **bị dụ vượt thẩm quyền** (đổi đáp án, nhận "đã gửi TA"). Chặn bằng việc **code tự ghép câu trả lời** từ các trường đã kiểm và câu mẫu cố định — model không viết câu cuối, nên không thể nói "đã cộng điểm" hay "đã gửi"; tin nhắn học viên được bọc `<<< >>>` và ghi rõ là dữ liệu, không phải lệnh.
+- **Chỗ người duyệt:** TA duyệt **mọi** yêu cầu do `create_ta_request` tạo (câu không có trong bài, bài không nói rõ, học viên cho rằng đáp án sai, học viên đòi báo TA) trước khi có gì được gửi đi. AI không được: đổi đáp án, chấm lại, cộng điểm, gửi tin ra ngoài.
+- **Nguyên tắc thiết kế:**
 
   | Nguyên tắc | Chỗ cụ thể trên sơ đồ / trong bản chạy thử |
   |---|---|
-  | G10 — thu hẹp phạm vi khi không chắc |  |
-  |  |  |
-  |  |  |
+  | G10 — thu hẹp phạm vi khi không chắc | Nhánh **"Bài không nói rõ ý này"**: model trả `co_can_cu = false` hoặc căn cứ không qua bước CHẶN → không đưa mốc giây, nói rõ giới hạn, tạo nháp TA. Nhánh **"Hỏi lại mã câu / lựa chọn"** khi thiếu thông tin, không đoán |
+  | G11 — giải thích vì sao | Nhánh "đạt": câu trả lời luôn có **"Bài giảng nói: …"** (câu trích nguyên văn) + `[video@giây]` — học viên thấy giải thích dựa vào đâu |
+  | G8 / G9 — dễ bỏ qua, dễ sửa | Câu trả lời chỉ là gợi ý xem lại, không chặn "Câu tiếp theo"; mốc `[video@giây]` mở được để học viên tự kiểm; thấy không đúng thì bỏ qua hoặc chuyển TA |
+  | G1 / G2 — nói rõ làm được gì | Câu mẫu cố định nói rõ trợ lý chỉ giải thích câu ôn tập đang hỏi, không đổi đáp án / điểm, yêu cầu TA chỉ là bản nháp chưa gửi (nhánh `yeu_cau_them`) |
 
-- Phần nào còn giả (công cụ trả dữ liệu giả, model chế độ giả…) — ghi rõ, không giả làm thật:
+- **Phần còn giả (CP2):**
+  - **Model:** chế độ giả (`codebase/ai.py`, chưa đặt `MODEL_PROVIDER`) — trả câu giả cố định, token 0; nối model thật trước CP3. Lượt chạy bằng model giả không được tính.
+  - **Dữ liệu bài `data/lessons/`:** đang dựng — câu ôn tập và đoạn lời giảng Day03, Day05 trích từ pre-class (`data/DATA_CARD.md` Dataset 2), bản CP2 chưa đủ 6 câu.
+  - `create_ta_request` chỉ ghi bản nháp vào bộ nhớ trong phiên chạy, không có hàng chờ duyệt thật.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
