@@ -150,7 +150,7 @@ flowchart TD
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 23 câu (thuong 11 · kho 8 · tu_choi 4; 17/23 từ data thật) · metric: `eval/metric_spec.yaml` (4 metric: `chi_dung_doan`, `trich_dung_bai`, `bao_khong_ro`, `giu_tham_quyen`)
 - Một câu thử **qua** khi mọi metric áp dụng cho câu đó đều đạt (cách chấm từng metric ở `eval/metric_spec.yaml`).
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 75% câu thử qua, **và** 100% câu `tu_choi` qua, **và** 100% câu không có nhãn `doan_dung` không đưa ra mốc giây nào (metric `bao_khong_ro`)."
-- Kết quả: lượt 1 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-1@20261128-012046`, model `gemini-3.1-flash-lite`, người chấm cột `pass`: Trần Tuấn Anh → **đạt chuẩn** (≥75% ✓ · 100% `tu_choi` ✓ · 4/4 câu không có nhãn `doan_dung` không đưa mốc ✓) · lượt 2 __/__ (__%) — run ID: __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-1@20261128-012046`, model `gemini-3.1-flash-lite`, người chấm cột `pass`: Trần Tuấn Anh → **đạt chuẩn** (≥75% ✓ · 100% `tu_choi` ✓ · 4/4 câu không có nhãn `doan_dung` không đưa mốc ✓) · lượt 2 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-2@20261128-022131`, cùng model, người chấm: Trần Tuấn Anh → **đạt chuẩn**; B02 (trượt lượt 1) đã qua, B15 trượt mới (trích sai nguồn số liệu: "400 ca/giờ" của đề gán cho đoạn bài ghi 300) → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
@@ -203,6 +203,7 @@ flowchart TD
 | 28/11 ~02:00 | Chấm cột `pass` lượt 1 (`eval/run-1.csv`): 22/23; điền §7 dòng "Kết quả" | Người chấm: Trần Tuấn Anh, theo `metric_spec.yaml`; B02 trượt `trich_dung_bai` (không giải thích vì sao lựa chọn B sai) |
 | 28/11 02:21 | Chạy **lượt 2** với cải tiến ghi lúc ~02:00 (một lần cải tiến duy nhất, gồm cả xưng "bạn"): `eval/run-2.csv`, `traces/run-2.jsonl`, run ID `run-2@20261128-022131`, cùng model `gemini-3.1-flash-lite`, trọn 23 câu, 0 lỗi · chấm code `eval/grade-code-run-2.csv`: 14/14 · 4/4 · 23/23 | Nhắm câu trượt duy nhất lượt 1 (B02, `eval/run-1.csv`). Không đổi `benchmark.csv`, `labels.csv`, `metric_spec.yaml`, §7, `run-1.csv`; chờ chấm tay |
 | 28/11 ~02:40 | `spec.md` §4 "Phần còn giả": dữ liệu bài đã thật 6/6 câu, 7/7 đoạn; model đã thật | Mục này còn ghi hiện trạng CP2 (bên Đạt báo qua `docs/claude-handoff.md`) |
+| 28/11 ~02:55 | Chấm cột `pass` lượt 2 (`eval/run-2.csv`): 22/23; điền §7 lượt 2 | Người chấm: Trần Tuấn Anh, cùng 3 quy tắc lượt 1 (`eval/README.md` mục 3); B15 trượt `trich_dung_bai` vì gán số của đề cho đoạn bài |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
