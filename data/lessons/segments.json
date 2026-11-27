@@ -46,5 +46,13 @@
     "tu": 164,
     "den": 204,
     "text": "AI bất định ở ba lớp. Lớp 1 Đầu vào mơ hồ: \"Hàng hôm qua chưa tới, lấy lại tiền giúp với\". Hoàn phí, huỷ đơn, hay chỉ hỏi đơn đang ở đâu? Lớp 2 Đầu ra có xác suất: Lần 1: \"Đơn đang ở bưu cục Cầu Giấy.\" Lần 2: \"Đơn sẽ tới trong hôm nay.\" Cùng câu hỏi, hai câu trả lời khác nhau. Lớp 3 Quá trình thay đổi: Agent chọn đường đi khác nhau mỗi lần. Nhà cung cấp cập nhật model. Dữ liệu đơn hàng đổi theo mùa. Bất định không phải ca hiếm, nó là trạng thái bình thường."
+  },
+  {
+    "code": "D05-S04",
+    "_ghi_chu": "THẬT — trích từ pre-class 28/11/2026 (Day05 'AI Requirements & UX', Phần 6 'Gom lại thành một trang' = d05-r2-v06, slide 27/30 'Sau ra mắt, sản phẩm AI phải học', 0:57–1:36): chữ trên slide + 1 dòng phụ đề CC thấy trong ảnh (lúc 1:36). Dòng cuối slide bị phụ đề che một phần nên không chép. Vị trí gợi ý từ Snoop (Phần 6 · 00:57/01:13/01:21/01:29), người xem video xác nhận: Trần Tuấn Anh. Ảnh evidence/screenshots/d05-r2-v06-tin-hieu.png",
+    "video": "d05-r2-v06",
+    "tu": 57,
+    "den": 96,
+    "text": "Sau ra mắt, sản phẩm AI phải học. Tín hiệu 1 Rõ ràng: Người dùng nói thẳng: bấm sai, sửa lại câu trả lời, viết phản hồi. Khách bấm \"Không phải ý mình\". Tín hiệu 2 Ngầm: Người dùng không nói, nhưng hành vi cho thấy: bỏ dở, gõ lại, đòi gặp người. Khách hỏi lại cùng một câu ba lần. Tín hiệu 3 Kết quả: Việc ngoài đời có xong không: hàng giao đúng, khiếu nại giảm. Đơn đổi lịch được giao đúng ngày. Không thu chúng, sản phẩm AI sẽ không tốt lên được."
   }
 ]
