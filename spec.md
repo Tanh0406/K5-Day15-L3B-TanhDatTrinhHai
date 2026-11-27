@@ -170,9 +170,9 @@ flowchart TD
 
 ## §10. Phân công & changelog
 - **Phân công có tên** (khớp `TEAMS.md`):
-  - **Trần Tuấn Anh** (đội trưởng): nộp checkpoint · `spec.md` §0–§6, §8–§10 · giả thuyết · kiểm trang pre-class (ảnh) · phỏng vấn · dữ liệu bài Day05 · slide.
+  - **Trần Tuấn Anh** (đội trưởng): nộp checkpoint · `spec.md` §0–§6, §8–§10 · giả thuyết · kiểm trang pre-class (ảnh) · dữ liệu bài + nhãn Day05 · slide.
   - **Vũ Tuấn Đạt:** đào data (`evidence/count.py`, `data-mining.md`) · bản chạy thử `codebase/` · bộ câu thử + metric + chuẩn "đạt" (§7) · dữ liệu bài Day03 · chấm các lượt eval · mô phỏng chi phí.
-  - **Triệu Hải Đăng Trình, Nguyễn Trung Hải:** khảo sát học viên L3 (`evidence/survey/`).
+  - **Triệu Hải Đăng Trình, Nguyễn Trung Hải:** phỏng vấn (`evidence/interviews/`) + khảo sát (`evidence/survey/`) học viên L3.
   - Cách làm: hai người chính, mỗi người một phiên Claude Code, chia theo file (`AGENTS.md` mục "Quy ước của nhóm"); cả nhóm cùng đọc câu trượt trước lượt 2.
 - **Dùng AI vào việc gì:** Claude Code viết script đếm, bản chạy thử, script chấm, soạn metric / câu thử / spec; người chạy lại số, đọc code, kiểm trang pre-class thật, chấm cột `pass` (không dùng LLM chấm). Không dùng AI tạo lời người được phỏng vấn / câu trả lời khảo sát. Chi tiết `docs/ai-usage.md`.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
@@ -186,6 +186,7 @@ flowchart TD
 | 27/11 ~23:50 | Thay dữ liệu giả Day03 bằng nội dung thật: 2 câu ôn tập, 3 đoạn bài giảng (`data/lessons/`), nhãn `doan_dung` 2 câu (`eval/labels.csv`) | Chuẩn bị lượt 1 — dữ liệu giả không được dùng để báo cáo; nhãn gán **trước** khi chạy, không đổi câu thử / `expected` |
 | 28/11 00:25 | `spec.md` §0 thêm bước 6 và §3 sửa "đáng học / đáng né / mình khác" cho Snoop; thêm ảnh `evidence/screenshots/snoop-moc-giay.png` | Thử lại Snoop khi tìm đoạn giảng Day05: Snoop **có** đưa mốc giây bấm được khi hỏi thẳng nội dung → bản CP2 viết "Snoop không có mốc" là quá rộng; thu hẹp khác biệt về "mốc + câu trích kiểm bằng code trong luồng sau câu sai" và nhánh "bài không nói rõ → TA". Không đổi lát cắt, câu thử, chuẩn "đạt" |
 | 28/11 ~01:00 | Chốt model đo: **Gemini `gemini-3.1-flash-lite`** (thay OpenAI dự kiến); `cost/personas.yaml` thêm giá `gemini-3.1-flash-lite` 0,25/1,50 và `gemini-4-hydrogen` 1,50/7,50 (bảng giá BTC 25/11/2026); `codebase/ai.py` tự gửi lại khi API trả 429/500/503 (chờ 10→60s, tối đa 4 lần) | Nhóm hết key OpenAI, dùng gói Gemini; gói miễn phí giới hạn số lần gọi mỗi phút → không thử lại thì lượt chạy hỏng giữa chừng. Chỉ gửi lại đúng yêu cầu cũ, không đổi prompt / luồng; chưa chạy lượt nào bằng model thật |
+| 28/11 ~01:00 | Phân công: phỏng vấn chuyển từ Tuấn Anh sang Trình + Hải (cùng khảo sát); sửa `TEAMS.md`, §10 | Nhóm chia lại việc; Tuấn Anh giữ dữ liệu bài + nhãn Day05, spec, slide. Không đổi nội dung bằng chứng |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
