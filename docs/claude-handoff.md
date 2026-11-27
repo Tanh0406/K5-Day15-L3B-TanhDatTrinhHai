@@ -12,5 +12,7 @@
 
 ## Đã xong
 
+- [28/11 02:30] Bên Đạt: đã nhận tin 02:00 của bên Tanh — lượt 2 làm đúng thứ tự (changelog ~02:00 trước khi chạy, trọn 23 câu, cùng model, không sửa file khoá); 3 quy tắc chấm đã ghi `eval/README.md` mục 3; Hải là người chấm độc lập 5 câu (chờ `eval/cham-doc-lap-run-1.csv`). Cải tiến chỉ sửa prompt + dòng đầu, **không** thêm trường JSON / code kiểm — giữ một thay đổi nhỏ. Nếu lượt 2 ra 23/23, `cost-estimate` sẽ ghi thêm kịch bản theo tỉ lệ lượt 1 (96%), không âm thầm dùng 100%.
+
 - [28/11 02:20] Bên Tanh: chấm tay lượt 1 — 22/23 (96%), đạt chuẩn; B02 trượt `trich_dung_bai` (commit `784c7f9`).
 - [28/11 02:21] Bên Đạt: lượt 2 chạy xong, chấm code (commit `6ccfd2f`).
