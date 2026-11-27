@@ -1,23 +1,25 @@
 # Tổng hợp bằng chứng pain
 
-> Điền ở guide bước 1.2, xong trước **CP3 10:00 Thứ Bảy 28/11**. Chấm ở rubric R1.
-> Ba nguồn ngang nhau — tối thiểu **≥1 nguồn đạt ngưỡng**. Mạnh nhất: đào data ra insight → hỏi người dùng để kiểm lại (hoặc ngược lại).
+> Guide bước 1.2, xong trước **CP3 10:00 Thứ Bảy 28/11**. Chấm ở rubric R1.
+> Giả thuyết: `evidence/hypothesis.md` (giả thuyết 1 — trợ giảng dưới video; giả thuyết 2 — sai câu ôn tập cuối ngày).
 
 ## 1. Nguồn đã dùng
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ | `evidence/data-mining.md` · script `evidence/count.py` |
+| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ đang làm | `evidence/interviews/P1.md`… |
+| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | — không làm | — |
 
 ## 2. Số chính
 
-- Đào data: __/__ (__%) …
-- Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
-- Khảo sát: n = __ · __/__ (__%) …
-
-Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
+- **Đào data** (`data/preclass`, 05–25/11/2026, chi tiết `evidence/data-mining.md`):
+  - 399/1968 (20,3%) lượt ôn tập cuối ngày sai ngay lần đầu · 69/77 (89,6%) học viên làm ôn tập sai ≥1 câu · trung bình 8,7 lượt sai / học viên có sai / tháng.
+  - 1970/1970 lượt ôn tập hiện đáp án / lời giải ngay; 0/399 lượt sai được làm lại.
+  - Sau câu sai, chỉ 49/399 (12,3%) mở lại video của chính bài đó trong 15 phút — không khác sau câu đúng (215/1569 = 13,7%).
+  - 10/83 (12,0%) câu có ≥10 lượt bị sai ≥40%.
+  - Quy mô: 77/436 (17,7%) học viên có hoạt động có làm ôn tập.
+- **Phỏng vấn:** __/__ người gặp pain *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
 
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
@@ -27,19 +29,26 @@ Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
-1. "…" — P_ / dòng data __ / phiếu khảo sát __
-2.
-3.
-4.
-5.
+Ví dụ từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lần đầu ở câu khó, đã thấy đáp án, không mở lại video của bài trong 15 phút):
+1. `A00515` · câu `d04-on-cot-hai` (sai 11/27 lượt) · 09/11 — data dòng `A00515`
+2. `A00653` · câu `d03-on-tong-5-diem` (sai 12/20 lượt) · 10/11 — data dòng `A00653`
+3. `A03563` · câu `d03-on-tong-5-diem` · 10/11 — data dòng `A03563`
+4. Câu `d05-on-cot-canvas`: 12/15 lượt lần đầu sai, **cả 12 lượt sai đều chọn A** — `events.csv` `answer_submitted`, trường `chosen`
+5. Trợ lý Snoop sau câu sai (thử 27/11, ảnh `evidence/screenshots/snoop.png`): giải thích lại lời giải chung, không có mốc giây hay câu trích từ bài
+
+Trích lời người được phỏng vấn *(điền nguyên văn từ `P1.md`…, bỏ tên)*:
+6. "…" — P1
+7. "…" — P2
 
 ## 4. Các nguồn có khớp nhau không
 
-Data nói __; người dùng nói __. Khớp / lệch ở đâu, vì sao: __
+Data nói: học viên sai 1/5 câu ôn tập, đã thấy đáp án, và sau đó gần như không quay lại video của bài. Người dùng nói: __ *(điền sau phỏng vấn — đặc biệt: đọc lời giải xong đã hiểu chưa, có tìm lại đoạn giảng không, vì sao có / không bấm "Hỏi Snoop")*. Khớp / lệch ở đâu, vì sao: __
 
 ## 5. Kết luận
 
-Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** — vì __. Điều vẫn chưa biết: __
+- **Giả thuyết 1** (trợ giảng dưới video trả lời thiếu căn cứ): **sai / phải đổi** — chỉ 101/1245 (8,1%) câu trả lời thiếu ngữ cảnh, dưới ngưỡng 10% đã đặt; trợ giảng đã trích mốc trong 373/604 (61,8%) câu trả lời từ 13/11.
+- **Giả thuyết 2** (sai câu ôn tập cuối ngày, không được chỉ về đúng đoạn giảng): data **ủng hộ phần hành vi** (20,3% sai lần đầu, 12,3% quay lại video bài sau khi sai); **chưa kiểm** phần "vì sao" và hậu quả trên lớp → chờ phỏng vấn.
+- Điều vẫn chưa biết: học viên có thấy cần quay lại đoạn giảng không, hay đọc lời giải là đủ.
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
 
