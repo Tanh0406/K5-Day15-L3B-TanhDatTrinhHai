@@ -24,7 +24,7 @@
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
 | P1 | học viên L3, làm ôn tập đều 2 tuần qua | Có (đọc lời giải "vẫn hơi lơ mơ", không quay lại video) | 3–4 | không quay lại video (ngại tua tìm đoạn) | ChatGPT (chụp màn hình câu hỏi) |
-| P2 | | | | | |
+| P2 | học viên L3, làm ôn tập đủ 2 tuần qua | Một phần (đã rõ mình sai ở đâu; có tự tìm lại slide nhưng không thêm được gì) | 2 | 2–3 phút tìm trong slide (Ctrl+F) | ghi chú Notion + hỏi Discord lớp; đã thử Snoop rồi bỏ |
 | P3 | | | | | |
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
@@ -39,7 +39,8 @@ Ví dụ từ data (mã dòng `answers.csv`, đã ẩn danh — lượt sai lầ
 Trích lời người được phỏng vấn *(điền nguyên văn từ `P1.md`…, bỏ tên)*:
 6. "nghĩ đến cảnh phải mở lại video dài mấy chục phút rồi tua đi tua lại tìm đúng cái đoạn 30 giây giảng ý đó thấy ngại quá, nên tôi tặc lưỡi bỏ qua luôn." — P1
 7. "biết là mình đọc thiếu chữ nên sai, nhưng cái gốc vì sao bản chất nó lại thế thì vẫn hơi lơ mơ." — P1
-8. "…" — P2
+8. "mất tầm 2-3 phút lướt qua mấy trang liên quan, nhưng slide ghi khá tóm tắt nên cũng không giải thích thêm được nhiều hơn phần lời giải." — P2
+9. "nhiều lúc mình chọn sai không phải do không biết, mà do mình đang áp nhầm tư duy của bài toán khác sang." — P2
 
 ## 4. Các nguồn có khớp nhau không
 
