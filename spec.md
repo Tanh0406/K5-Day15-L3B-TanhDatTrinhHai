@@ -163,7 +163,7 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-|  |  |  |
+| 27/11 ~19:35 | Điền lớp người được phỏng vấn (P1–P3: học viên L3B) vào `evidence/interviews/P1–P3.md`, `evidence/summary.md` | Bổ sung thông tin còn thiếu (đúng người dùng: học viên L3 ngoài nhóm); không đổi nội dung trả lời |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

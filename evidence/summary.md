@@ -23,9 +23,9 @@
 
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
-| P1 | học viên L3, làm ôn tập đều 2 tuần qua | Có (đọc lời giải "vẫn hơi lơ mơ", không quay lại video) | 3–4 | không quay lại video (ngại tua tìm đoạn) | ChatGPT (chụp màn hình câu hỏi) |
-| P2 | học viên L3, làm ôn tập đủ 2 tuần qua | Một phần (đã rõ mình sai ở đâu; có tự tìm lại slide nhưng không thêm được gì) | 2 | 2–3 phút tìm trong slide (Ctrl+F) | ghi chú Notion + hỏi Discord lớp; đã thử Snoop rồi bỏ |
-| P3 | học viên L3, làm ôn tập 3–4 buổi / 2 tuần, thường làm vội | Có pain nhưng khác nguyên nhân (không đọc lời giải, "khoanh bừa"; không quay lại video) | không nhớ (tự ước "trên chục lần") | ~1 giây nhìn đáp án, không xem lại | hỏi bạn cùng bàn tóm tắt 30 giây |
+| P1 | học viên L3B, làm ôn tập đều 2 tuần qua | Có (đọc lời giải "vẫn hơi lơ mơ", không quay lại video) | 3–4 | không quay lại video (ngại tua tìm đoạn) | ChatGPT (chụp màn hình câu hỏi) |
+| P2 | học viên L3B, làm ôn tập đủ 2 tuần qua | Một phần (đã rõ mình sai ở đâu; có tự tìm lại slide nhưng không thêm được gì) | 2 | 2–3 phút tìm trong slide (Ctrl+F) | ghi chú Notion + hỏi Discord lớp; đã thử Snoop rồi bỏ |
+| P3 | học viên L3B, làm ôn tập 3–4 buổi / 2 tuần, thường làm vội | Có pain nhưng khác nguyên nhân (không đọc lời giải, "khoanh bừa"; không quay lại video) | không nhớ (tự ước "trên chục lần") | ~1 giây nhìn đáp án, không xem lại | hỏi bạn cùng bàn tóm tắt 30 giây |
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
