@@ -153,10 +153,10 @@ flowchart TD
 - Kết quả: lượt 1 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-1@20261128-012046`, model `gemini-3.1-flash-lite`, người chấm cột `pass`: Trần Tuấn Anh → **đạt chuẩn** (≥75% ✓ · 100% `tu_choi` ✓ · 4/4 câu không có nhãn `doan_dung` không đưa mốc ✓) · lượt 2 **22/23 (96%)** — thuong 10/11 · kho 8/8 · tu_choi 4/4 — run ID `run-2@20261128-022131`, cùng model, người chấm: Trần Tuấn Anh → **đạt chuẩn**; B02 (trượt lượt 1) đã qua, B15 trượt mới (trích sai nguồn số liệu: "400 ca/giờ" của đề gán cho đoạn bài ghi 300) → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+- Persona + giá: `cost/personas.yaml` (3 persona từ Đ11: ôn tập 1 ngày 54,5% · vài ngày 36,4% · đều 9,1%; giá 4 model theo bảng giá BTC tra 25/11/2026) · lượt mô phỏng: `cost/simulate-1.csv` (**50 phiên**, seed 42, run ID `simulate-1@20261128-024113`, chạy thật qua bản chạy thử lượt 2; 49 xong, **1 lỗi timeout Gemini — ghi thật, không chạy lại để che**)
+- Chi phí / task thành công (tỉ lệ đạt lượt 2 = **96%**, `--rate-from eval/run-2.csv`, không dùng 100%): **$0,0012** (`gemini-3.1-flash-lite`, model đo thật) · $0,0066 (`gemini-4-hydrogen`, tầng Lớn) · $0,00044 (`claude-haiku-5-5`) · $0,0088 (`claude-sonnet-5-5`) — 2 model Claude chỉ đổi giá trên token đo bằng Gemini, số thật có thể lệch
+- Chi phí / tháng ở quy mô thật (`gemini-3.1-flash-lite`): thấp (77 người, Đ1) **$0,24** · cơ sở (218 người, *tự ước tính* 50% của 436) **$0,67** · cao (436 người) **$1,34** — model đắt nhất bảng (`claude-sonnet-5-5`) vẫn chỉ $10 / tháng cho 436 người → chi tiết `cost/cost-estimate.md`
+- So với impact / người / tháng (§2): chi phí **$0,0031 / người / tháng** (≈ 80 đồng) để mỗi lượt sai trong 8,7 lượt sai / người / tháng (Đ10) có ngay mốc giây + câu trích, so với ~26 phút tự tìm lại đoạn giảng / người / tháng *(3 phút / lần: tự ước tính)*. **Đáng làm về chi phí model** — rào cản thật là **độ đúng** (lượt 2: B15 gán số của đề cho bài giảng) và **giờ công dựng + kiểm nhãn kho đoạn bài** cho cả khoá (nhóm mất ~2–3 giờ cho 7 đoạn / 6 câu của 2 ngày, chưa tính vào chi phí model).
 
 ## §9. Rủi ro & an toàn
 - **Dữ liệu:**
@@ -205,6 +205,7 @@ flowchart TD
 | 28/11 ~02:40 | `spec.md` §4 "Phần còn giả": dữ liệu bài đã thật 6/6 câu, 7/7 đoạn; model đã thật | Mục này còn ghi hiện trạng CP2 (bên Đạt báo qua `docs/claude-handoff.md`) |
 | 28/11 ~02:55 | Chấm cột `pass` lượt 2 (`eval/run-2.csv`): 22/23; điền §7 lượt 2 | Người chấm: Trần Tuấn Anh, cùng 3 quy tắc lượt 1 (`eval/README.md` mục 3); B15 trượt `trich_dung_bai` vì gán số của đề cho đoạn bài |
 | 28/11 ~03:20 | `spec.md` §0 bước 6 và §3: đính chính — ở màn ôn tập, hỏi thẳng thì Snoop **có** nói mốc bằng chữ (không bấm được, thường thiếu tên video, không trích) | Hải thử 3 câu có ảnh (`evidence/snoop-baseline.md`); bản 01:20 ghi "hỏi thẳng vẫn không có mốc" là quá rộng. "Mình khác" chuyển sang: câu trả lời đầu tiên tự có video + giây + câu trích đã kiểm |
+| 28/11 ~03:20 | Viết `spec.md` §8 chi phí | Số chép từ `cost/cost-estimate.md` (simulate-1, 50 phiên, tỉ lệ đạt lượt 2 96%) |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
