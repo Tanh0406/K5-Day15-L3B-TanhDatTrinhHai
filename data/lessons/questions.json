@@ -1,41 +1,66 @@
 [
   {
     "id": "d05-on-cot-canvas",
-    "_ghi_chu": "GIẢ (CP2) — thay bằng đề, lựa chọn, đáp án, lời giải thật chép từ pre-class",
-    "de": "(giả) Cột nào trên canvas ghi người duyệt cho mỗi quyết định của AI?",
-    "lua_chon": {"A": "(giả) Cột chi phí", "B": "(giả) Cột dữ liệu", "C": "(giả) Cột người duyệt", "D": "(giả) Cột rủi ro"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (Day05 'AI Requirements & UX', ôn tập câu 11/12, ảnh evidence/screenshots/d05-on-cot-canvas.png). Mã câu suy ra: đáp án C khớp data, nội dung về cột của canvas",
+    "de": "Trong AI Product Canvas của một trợ lý viết email, dòng \"chi phí mỗi email khoảng 50 đồng, dữ liệu là hộp thư của người dùng\" thuộc cột nào?",
+    "lua_chon": {
+      "A": "Giá trị",
+      "B": "Niềm tin",
+      "C": "Khả thi",
+      "D": "Không thuộc canvas"
+    },
     "dap_an": "C",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Chi phí và dữ liệu nằm ở cột Khả thi. Cột Giá trị ghi ai dùng, nỗi đau, được gì khi đúng; cột Niềm tin ghi mức tự chủ, đường đi khi không chắc, cách phục hồi khi sai."
   },
   {
     "id": "d05-on-nguoi-duyet-cho-co",
     "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (Day05 'AI Requirements & UX', ôn tập câu 4/12, ảnh evidence/screenshots/on-tap-sai.png). Mã câu suy ra: đáp án C và lượt chọn A khớp data; Day05 có đúng 12 câu ôn tập",
     "de": "Một sàn thương mại điện tử cho nhân viên duyệt mọi mô tả sản phẩm AI viết, mỗi người 400 mô tả một giờ, chỉ thấy bản AI viết. Vấn đề lớn nhất là gì?",
-    "lua_chon": {"A": "Chi phí: thuê người duyệt làm mất lợi thế giá rẻ của AI", "B": "Tốc độ: 400 mô tả một giờ vẫn còn quá chậm so với AI", "C": "Vai trò: quá nhiều ca, thiếu thông tin để duyệt thật", "D": "Phạm vi: nên bỏ khâu duyệt, vì AI viết mô tả đã ổn"},
+    "lua_chon": {
+      "A": "Chi phí: thuê người duyệt làm mất lợi thế giá rẻ của AI",
+      "B": "Tốc độ: 400 mô tả một giờ vẫn còn quá chậm so với AI",
+      "C": "Vai trò: quá nhiều ca, thiếu thông tin để duyệt thật",
+      "D": "Phạm vi: nên bỏ khâu duyệt, vì AI viết mô tả đã ổn"
+    },
     "dap_an": "C",
     "loi_giai": "Người duyệt chỉ có vai trò thật khi rõ duyệt ca nào, thấy thông tin gì, có bao lâu và sửa được gì. Duyệt 400 ca một giờ chỉ với bản AI viết thì họ sẽ bấm duyệt theo quán tính: có người trong vòng lặp nhưng không kiểm soát thật."
   },
   {
     "id": "d05-on-khong-doi-code",
-    "_ghi_chu": "GIẢ (CP2)",
-    "de": "(giả) Câu hỏi về thay đổi không cần sửa code.",
-    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (Day05, ôn tập câu 2/12, ảnh evidence/screenshots/d05-on-khong-doi-code.png). Mã câu suy ra: đáp án B khớp data, nội dung 'không đổi một dòng code'",
+    "de": "Một app tóm tắt hợp đồng chạy tốt nhiều tháng. Tuần này tóm tắt bỗng ngắn hơn hẳn, dù nhóm không đổi một dòng code nào. Lớp bất định nào nhiều khả năng gây ra chuyện này?",
+    "lua_chon": {
+      "A": "Đầu vào: người dùng viết yêu cầu tóm tắt chưa đủ ý",
+      "B": "Quá trình: nhà cung cấp vừa cập nhật model phía sau",
+      "C": "Đầu ra: cùng một hợp đồng, mỗi lần tóm tắt một khác",
+      "D": "Không lớp nào: code không đổi thì lỗi nằm ở hạ tầng"
+    },
     "dap_an": "B",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Bất định ở lớp quá trình: model được nhà cung cấp cập nhật, hoặc loại hợp đồng đưa vào đã khác. Lớp đầu ra là chuyện mỗi lần chạy một khác, không giải thích được vì sao cả tuần này đều ngắn đi. Với sản phẩm AI, không đổi code vẫn có thể đổi hành vi, nên cần theo dõi liên tục."
   },
   {
     "id": "d05-on-tin-hieu-ngam",
-    "_ghi_chu": "GIẢ (CP2)",
-    "de": "(giả) Câu hỏi về tín hiệu ngầm.",
-    "lua_chon": {"A": "(giả) Lựa chọn A", "B": "(giả) Lựa chọn B", "C": "(giả) Lựa chọn C", "D": "(giả) Lựa chọn D"},
+    "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (Day05, ôn tập câu 12/12, ảnh evidence/screenshots/d05-on-tin-hieu-ngam.png). Mã câu suy ra: đáp án B khớp data, nội dung 'tín hiệu ngầm'",
+    "de": "Sau khi ra mắt, nhóm thấy nhiều người dùng gõ lại cùng một câu hỏi ba lần rồi thoát app. Đây là loại tín hiệu nào?",
+    "lua_chon": {
+      "A": "Tín hiệu rõ ràng",
+      "B": "Tín hiệu ngầm",
+      "C": "Tín hiệu kết quả",
+      "D": "Không phải tín hiệu, chỉ là nhiễu"
+    },
     "dap_an": "B",
-    "loi_giai": "(giả) Lời giải đang hiện trên pre-class."
+    "loi_giai": "Người dùng không nói gì, nhưng hành vi gõ lại rồi bỏ đi cho thấy họ không được giúp: đó là tín hiệu ngầm. Tín hiệu rõ ràng là khi họ bấm báo sai hay sửa; tín hiệu kết quả là việc ngoài đời có xong không."
   },
   {
     "id": "d03-on-tong-5-diem",
     "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (trang D04 'Từ chatbot đến agentic agent' = data program-day03, ôn tập câu 4/12). Mã câu khớp: đáp án C, chủ đề tổng 5 điểm",
     "de": "Một bài toán được chấm Agentic Fit: suy luận 2, dùng công cụ 2, quyết định động 1. Nên chọn cách nào?",
-    "lua_chon": {"A": "Agent, vì bài toán đã cần gọi tới công cụ ngoài", "B": "Chatbot thêm công cụ, vì tổng đã chạm 5 điểm", "C": "Chatbot hoặc luật, vì tổng chưa tới 6 điểm", "D": "Agent, vì cả ba nhóm tiêu chí đều đã có điểm"},
+    "lua_chon": {
+      "A": "Agent, vì bài toán đã cần gọi tới công cụ ngoài",
+      "B": "Chatbot thêm công cụ, vì tổng đã chạm 5 điểm",
+      "C": "Chatbot hoặc luật, vì tổng chưa tới 6 điểm",
+      "D": "Agent, vì cả ba nhóm tiêu chí đều đã có điểm"
+    },
     "dap_an": "C",
     "loi_giai": "Cộng lại được 5 điểm. Tổng 0–5 điểm thì chatbot hoặc luật là đủ; chatbot thêm một hai công cụ cố định bắt đầu từ 6 điểm, còn agent từ 11 điểm. Có dùng chút công cụ chưa đủ để cần agent."
   },
@@ -43,7 +68,12 @@
     "id": "d03-on-buoc-quan-sat",
     "_ghi_chu": "THẬT — chép từ pre-class 27/11/2026 (trang D04 'Từ chatbot đến agentic agent' = data program-day03, ôn tập câu 7/12). Mã câu khớp: đáp án B, chủ đề bước quan sát",
     "de": "Một đoạn trace có bốn dòng: (1) search_flights(date=\"2026-03-18\"); (2) \"3 chuyến, rẻ nhất 1,6 triệu\"; (3) \"Còn thiếu thời tiết ở TP.HCM\"; (4) get_weather(city=\"TP.HCM\"). Dòng nào là bước quan sát của vòng lặp ReAct?",
-    "lua_chon": {"A": "Dòng 1", "B": "Dòng 2", "C": "Dòng 3", "D": "Dòng 4"},
+    "lua_chon": {
+      "A": "Dòng 1",
+      "B": "Dòng 2",
+      "C": "Dòng 3",
+      "D": "Dòng 4"
+    },
     "dap_an": "B",
     "loi_giai": "Quan sát là kết quả công cụ trả về, ở đây là dòng 2, để bước nghĩ tiếp theo dựa vào đó. Dòng 1 và dòng 4 là hành động: gọi công cụ với tham số cụ thể. Dòng 3 là bước nghĩ: agent tự hỏi mình còn thiếu thông tin gì."
   }
