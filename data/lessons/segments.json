@@ -1,11 +1,11 @@
 [
   {
     "code": "D05-S01",
-    "_ghi_chu": "GIẢ (CP2) — thay bằng đoạn trích ngắn lời giảng thật, đúng mã video + khoảng giây",
-    "video": "d05-r1-v03",
-    "tu": 180,
-    "den": 240,
-    "text": "(giả) Cột người duyệt trên canvas ghi ai là người duyệt mỗi quyết định của AI, không phải chi phí của quyết định đó."
+    "_ghi_chu": "THẬT — trích từ pre-class 28/11/2026 (Day05 'AI Requirements & UX', Phần 6 'Gom lại thành một trang' = d05-r2-v06, slide 26/30 'AI Product Canvas: Giá trị · Niềm tin · Khả thi', 0:16–0:48): chữ trên slide + 1 dòng phụ đề CC thấy trong ảnh (lúc 0:48). Vị trí gợi ý từ Snoop (Phần 6 · 00:16/00:31/00:42), người xem video xác nhận: Trần Tuấn Anh. Ảnh evidence/screenshots/d05-r2-v06-canvas.png",
+    "video": "d05-r2-v06",
+    "tu": 16,
+    "den": 48,
+    "text": "AI Product Canvas: Giá trị · Niềm tin · Khả thi. Cột 1 Giá trị: Ai dùng: khách hỏi đơn ngoài giờ. Nỗi đau: chờ tổng đài 20 phút. Đúng thì được gì: tự xong trong 1 phút. Cột 2 Niềm tin: Mức tự chủ từng việc (phần 2). Bốn đường đi, kiểu lỗi nguy nhất (phần 3). Hoàn tác, lối thoát (phần 4). Cột 3 Khả thi: Dữ liệu: hệ thống đơn, chính sách. Ngưỡng và bộ test (phần 5). Chi phí mỗi cuộc trò chuyện. Ngưỡng và bộ test ở phần năm, và mỗi cuộc trò chuyện tốn bao nhiêu."
   },
   {
     "code": "D05-S02",

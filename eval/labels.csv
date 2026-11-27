@@ -1,3 +1,4 @@
 question_id,co_doan,video,tu,den,nguoi_gan,nguoi_kiem,ghi_chu
 d03-on-tong-5-diem,co,d03-r2-v02,50,80,Vũ Tuấn Đạt,,slide 'Chấm điểm: có cần agent không?' nêu mốc 0-5 / 6-10 / 11+
 d03-on-buoc-quan-sat,co,d03-r2-v04,20,50,Vũ Tuấn Đạt,,slide 14/28 'ReAct: nghĩ, hành động, quan sát' — quan sát = đọc kết quả công cụ trả về
+d05-on-cot-canvas,co,d05-r2-v06,16,48,Trần Tuấn Anh,,"slide 26/30 'AI Product Canvas: Giá trị · Niềm tin · Khả thi' — cột Khả thi: dữ liệu, ngưỡng và bộ test, chi phí mỗi cuộc trò chuyện (nói tới cột Khả thi 0:42–0:48); vị trí gợi ý từ Snoop, người xem video xác nhận"
