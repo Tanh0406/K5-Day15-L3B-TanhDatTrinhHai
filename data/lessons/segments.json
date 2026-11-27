@@ -17,10 +17,18 @@
   },
   {
     "code": "D03-S01",
-    "_ghi_chu": "GIẢ (CP2)",
-    "video": "d03-r1-v02",
-    "tu": 30,
-    "den": 95,
-    "text": "(giả) Tổng 5 điểm được tính từ năm tiêu chí, mỗi tiêu chí một điểm, bước quan sát đi trước bước chấm."
+    "_ghi_chu": "THẬT — trích từ pre-class 27/11/2026 (trang D04, bài giảng 2 'Agentic Fit: khi nào bài toán cần agent' = d03-r2-v02): chữ trên slide + phụ đề CC, người lấy: Vũ Tuấn Đạt · slide 5/28",
+    "video": "d03-r2-v02",
+    "tu": 25,
+    "den": 50,
+    "text": "Bốn tiêu chí Agentic Fit. 01 Nhiều bước suy luận: Có phải chia thành nhiều bước phụ thuộc nhau? 02 Dùng công cụ: Có phải tra cứu, gọi dịch vụ, đọc cơ sở dữ liệu? 03 Quyết định động: Bước sau có phụ thuộc kết quả vừa quan sát? 04 Mục tiêu dài: Có phải giữ mục tiêu qua nhiều vòng lặp? Thứ ba, bước tiếp theo có phụ thuộc vào kết quả vừa quan sát không? Và thứ tư, hệ thống có phải giữ một mục tiêu xuyên suốt qua nhiều vòng lặp không?"
+  },
+  {
+    "code": "D03-S02",
+    "_ghi_chu": "THẬT — trích từ pre-class 27/11/2026 (trang D04, bài giảng 2 'Agentic Fit: khi nào bài toán cần agent' = d03-r2-v02): chữ trên slide + phụ đề CC, người lấy: Vũ Tuấn Đạt · slide 'Chấm điểm: có cần agent không?'",
+    "video": "d03-r2-v02",
+    "tu": 50,
+    "den": 80,
+    "text": "Chấm điểm: có cần agent không? Hỏi đáp chính sách nhân sự: suy luận 1, công cụ 1, động 1, tổng 3. Tóm tắt hợp đồng, đánh dấu rủi ro: suy luận 3, công cụ 2, động 2, tổng 7. Trợ lý đặt chuyến du lịch: suy luận 4, công cụ 5, động 4, tổng 13. Trợ lý lập trình tự chạy test và sửa: suy luận 5, công cụ 5, động 4, tổng 14. 0-5: Chatbot hoặc luật là đủ. 6-10: Chatbot thêm 1-2 công cụ cố định. 11+: Agent đáng thử. Từ không đến năm, chatbot hoặc luật là đủ."
   }
 ]
