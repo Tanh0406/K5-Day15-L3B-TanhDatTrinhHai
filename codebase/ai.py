@@ -19,6 +19,7 @@ Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh 
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -67,16 +68,34 @@ def call_model(system: str, user: str) -> dict:
             "tokens_in": int(r["tokens_in"]), "tokens_out": int(r["tokens_out"])}
 
 
+RETRY_WAITS = [10, 20, 40, 60]   # giây chờ trước mỗi lần thử lại khi bị giới hạn tốc độ (429) / quá tải (500, 503)
+
+
 def post_json(url, headers, body, timeout=60):
-    """Gửi POST JSON, trả JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib) — theo docs/connect-model.md."""
-    req = urllib.request.Request(
-        url, data=json.dumps(body).encode("utf-8"), method="POST",
-        headers=dict({"Content-Type": "application/json"}, **headers))
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError("HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+    """Gửi POST JSON, trả JSON phản hồi. Chỉ dùng thư viện chuẩn (urllib) — theo docs/connect-model.md.
+    Gặp 429 / 500 / 503 thì chờ rồi gửi lại đúng yêu cầu đó (gói miễn phí giới hạn số lần gọi mỗi phút);
+    hết lượt thử thì để lỗi bay ra như cũ. Không đổi nội dung gửi đi, chỉ gửi lại."""
+    payload = json.dumps(body).encode("utf-8")
+    for attempt in range(len(RETRY_WAITS) + 1):
+        req = urllib.request.Request(
+            url, data=payload, method="POST",
+            headers=dict({"Content-Type": "application/json"}, **headers))
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")[:300]
+            if e.code in (429, 500, 503) and attempt < len(RETRY_WAITS):
+                wait = RETRY_WAITS[attempt]
+                try:
+                    wait = max(wait, int(e.headers.get("Retry-After") or 0))
+                except ValueError:
+                    pass
+                print("  (HTTP %d — chờ %ds rồi thử lại)" % (e.code, wait))
+                time.sleep(wait)
+                continue
+            raise RuntimeError("HTTP %d: %s" % (e.code, msg))
     if SHOW_RAW:
         print(json.dumps(data, ensure_ascii=False, indent=2)[:3000])
     return data
