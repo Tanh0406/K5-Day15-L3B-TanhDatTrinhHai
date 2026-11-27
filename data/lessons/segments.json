@@ -38,5 +38,13 @@
     "tu": 20,
     "den": 50,
     "text": "ReAct: nghĩ, hành động, quan sát. ReAct ghép hai chữ, suy luận và hành động. Nghĩ: Mình còn thiếu gì? Nên làm gì tiếp? Hành động: Gọi công cụ nào, với tham số nào. Bước hai là hành động: gọi một công cụ cụ thể, với tham số cụ thể. Quan sát: Đọc kết quả công cụ trả về. Bước ba là quan sát: đọc kết quả công cụ trả về."
+  },
+  {
+    "code": "D05-S03",
+    "_ghi_chu": "THẬT — trích từ pre-class 28/11/2026 (Day05 'AI Requirements & UX', Phần 1 'Demo chạy được, sản phẩm vẫn gãy' = d05-r2-v01, slide 3/30 'AI bất định ở ba lớp', 2:44–3:24): chữ trên slide + 1 dòng phụ đề CC thấy trong ảnh (lúc 3:24). Dòng cuối slide bị phụ đề che một phần nên không chép. Vị trí gợi ý từ Snoop (Phần 1 · 02:44/02:57/03:04/03:14), người xem video xác nhận: Trần Tuấn Anh. Ảnh evidence/screenshots/d05-r2-v01-bat-dinh.png",
+    "video": "d05-r2-v01",
+    "tu": 164,
+    "den": 204,
+    "text": "AI bất định ở ba lớp. Lớp 1 Đầu vào mơ hồ: \"Hàng hôm qua chưa tới, lấy lại tiền giúp với\". Hoàn phí, huỷ đơn, hay chỉ hỏi đơn đang ở đâu? Lớp 2 Đầu ra có xác suất: Lần 1: \"Đơn đang ở bưu cục Cầu Giấy.\" Lần 2: \"Đơn sẽ tới trong hôm nay.\" Cùng câu hỏi, hai câu trả lời khác nhau. Lớp 3 Quá trình thay đổi: Agent chọn đường đi khác nhau mỗi lần. Nhà cung cấp cập nhật model. Dữ liệu đơn hàng đổi theo mùa. Bất định không phải ca hiếm, nó là trạng thái bình thường."
   }
 ]
