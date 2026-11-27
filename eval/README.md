@@ -41,6 +41,7 @@
 ## 4. Lệnh
 
 ```
+python eval/check_data.py                   → kiểm dữ liệu bài + nhãn trước khi chạy (phải ra "Sẵn sàng chạy lượt 1")
 python run.py eval                          → eval/run-N.csv + traces/run-N.jsonl
 python eval/grade_code.py eval/run-N.csv    → eval/grade-code-run-N.csv (gợi ý cho 2 metric code)
 (điền cột pass trong eval/run-N.csv: gộp metric code + metric người theo pass_criterion)
