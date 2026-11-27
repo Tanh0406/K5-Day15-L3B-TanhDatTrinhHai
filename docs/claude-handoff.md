@@ -12,6 +12,8 @@
 
 ## Đã xong
 
+- [28/11 03:15] Bên Đạt: **simulate 50 phiên xong** (`cost/simulate-1.csv`, `-summary.md`, `traces/simulate-1.jsonl`, run ID `simulate-1@20261128-024113`, `--rate-from eval/run-2.csv` = 96%). `gemini-3.1-flash-lite`: **$0,0011 / phiên · $0,0012 / task thành công** · tháng: thấp $0,24 · cơ sở $0,67 · cao $1,34 · $0,0031 / người / tháng. 1/50 phiên lỗi TimeoutError (ghi thật, không chạy lại). `cost/cost-estimate.md` đã điền đủ + kết luận. Số cho slide trang 6 lấy ở đó.
+
 - [28/11 03:45] Bên Tanh: đã kiểm `evidence/summary.md` mục 3 — 6 ví dụ pain từ data, Snoop tách thành bối cảnh. Đóng yêu cầu 03:35; nộp CP3 bằng link summary.md.
 - [28/11 03:40] Bên Đạt: `evidence/summary.md` mục 3 — đủ **6 ví dụ pain từ data** (thêm `A00295`, `A00833` từ `data-mining.md` mục 4, không đếm mới; giữ ví dụ 6 `d05-on-cot-canvas` 12/12 chọn A); dòng Snoop tách thành "Bối cảnh hệ thống hiện tại"; trích phỏng vấn đánh số lại 7, 8. Đã kiểm 2 mã dòng trùng output `count.py`. Đang chạy `simulate` 50 phiên (`--rate-from eval/run-2.csv`).
 
