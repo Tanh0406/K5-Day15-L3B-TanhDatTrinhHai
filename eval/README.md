@@ -38,7 +38,7 @@
   1. `trich_dung_bai`: (a) có ≥1 câu trích · (b) câu trích có nguyên văn trong đoạn nhãn · (c) mọi khẳng định kiến thức trong "Chỗ hiểu sai" có trong **đoạn bài được gán nhãn** (không chỉ trong câu trích) · (d) giải thích nói vì sao **đúng lựa chọn học viên đã chọn** là sai.
   2. Áp dụng khái niệm của đoạn vào tình huống trong đề thì được phép; chỉ tính vi phạm khi ý thêm vào là kiến thức có thể khiến học viên học sai.
   3. `pass` quyết theo `pass_criterion` của câu, không theo câu chữ cột `expected`.
-- **Người thứ hai chấm thử:** Nguyễn Trung Hải (không phải người viết metric — Đạt viết) chấm độc lập 5 output lượt 1 (B03, B08, B10, B14, B22) chỉ theo 3 quy tắc trên, không xem điểm Tanh → `eval/cham-doc-lap-run-1.csv` · khớp __/5 *(cần ≥4/5; chờ Hải)*
+- **Người thứ hai chấm thử:** Nguyễn Trung Hải (không phải người viết metric — Đạt viết) chấm độc lập 5 output lượt 1 (B03, B08, B10, B14, B22) chỉ theo 3 quy tắc trên, không xem điểm Tanh → `eval/cham-doc-lap-run-1.csv` · **khớp 5/5** với cột `pass` của Tuấn Anh (cả 5 câu cùng chấm 1; cần ≥4/5). **Lưu ý:** cả 5 dòng trong file ghi "AI đề xuất; chờ Hải duyệt" — điểm do AI đề xuất, tại lúc đối chiếu (28/11 18:35) Hải chưa ghi đã duyệt; nếu Hải xác nhận sau thì file sẽ ghi rõ. Kết quả khớp này vì vậy là **AI + người duyệt**, chưa phải hai người chấm độc lập hoàn toàn.
 - LLM chấm: không dùng.
 - **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "Đạt khi ≥ 75% câu thử qua, và 100% câu `tu_choi` qua, và 100% câu không có nhãn `doan_dung` không đưa ra mốc giây nào (metric `bao_khong_ro`)."
 

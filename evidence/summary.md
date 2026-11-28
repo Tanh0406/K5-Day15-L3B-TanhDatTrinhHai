@@ -20,7 +20,7 @@
   - 10/83 (12,0%) câu có ≥10 lượt bị sai ≥40%.
   - Quy mô: 77/436 (17,7%) học viên có hoạt động có làm ôn tập.
 - **Khảo sát** (`evidence/survey/ket-qua.md`, đếm theo ngưỡng viết trước trong `evidence/hypothesis.md`; tập n = 11 học viên L3 có làm ôn tập và lần gần nhất có sai):
-  - Câu 7: **8/9 (88,9%)** đọc lời giải xong chỉ "hiểu một phần" hoặc "chưa hiểu" (ngưỡng ≥50% — đạt; n7 = 9 sau khi bỏ "không đọc lời giải" / "không nhớ").
+  - Câu 7: **8/9** *(n < 10 nên không ghi %)* đọc lời giải xong chỉ "hiểu một phần" hoặc "chưa hiểu" (ngưỡng ≥50% — đạt; n7 = 9 sau khi bỏ "không đọc lời giải" / "không nhớ").
   - Câu 6: **9/11 (81,8%)** không quay lại video bài đó sau câu sai (ngưỡng ≥60% — đạt) · 3/11 có bấm "Hỏi Snoop".
   - Ngược chiều: 1/9 "hiểu rõ"; 5/11 nói đến hôm sau đã hiểu.
   - Giới hạn: câu 8 (thời gian tìm lại đoạn giảng) có 10/11 chọn một khoảng thời gian dù câu 6 chỉ 2/11 quay lại video → câu 8 **không dùng**.
@@ -52,7 +52,7 @@ Data nói: học viên sai 1/5 câu ôn tập, đã thấy đáp án, và sau đ
 ## 5. Kết luận
 
 - **Giả thuyết 1** (trợ giảng dưới video trả lời thiếu căn cứ): **đạt một vế, nhóm đổi hướng** — vế "không có mốc trích dẫn" đạt ngưỡng ≥10% (231/604 = 38,2% câu trả lời từ 13/11), vế thiếu ngữ cảnh không đạt (101/1245 = 8,1%). Đổi hướng vì trợ giảng đã có tính năng trích mốc (373/604 = 61,8%), "không có mốc" không đồng nghĩa thiếu căn cứ, và phần ôn tập cuối ngày có chỗ đau lớn hơn.
-- **Giả thuyết 2** (sai câu ôn tập cuối ngày, không được chỉ về đúng đoạn giảng): data **ủng hộ phần hành vi** (20,3% sai lần đầu, 12,3% quay lại video bài sau khi sai); **khảo sát **ủng hộ** (8/9 đọc lời giải vẫn chưa hiểu rõ, 9/11 không quay lại video — cả hai đạt ngưỡng viết trước); hậu quả trên lớp chỉ đúng một phần (5/11 hôm sau đã hiểu); "vì sao" chưa kiểm bằng phỏng vấn đã xác minh.
+- **Giả thuyết 2** (sai câu ôn tập cuối ngày, không được chỉ về đúng đoạn giảng): data **ủng hộ phần hành vi** (20,3% sai lần đầu, 12,3% quay lại video bài sau khi sai); khảo sát **ủng hộ** (8/9 đọc lời giải vẫn chưa hiểu rõ, 9/11 không quay lại video — cả hai đạt ngưỡng viết trước); hậu quả trên lớp chỉ đúng một phần (5/11 hôm sau đã hiểu); "vì sao" chưa kiểm bằng phỏng vấn đã xác minh.
 - Điều vẫn chưa biết: học viên có thấy cần quay lại đoạn giảng không, hay đọc lời giải là đủ.
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
