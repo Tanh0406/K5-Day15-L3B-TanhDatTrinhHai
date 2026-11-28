@@ -6,8 +6,13 @@
 - **Tên form:** Khảo sát 2 phút: phần ôn tập cuối ngày trên pre-class
 - **Mô tả đầu form:** "Nhóm mình đang tìm hiểu cách các bạn làm phần ôn tập cuối ngày trên pre-class. 2 phút, không hỏi tên, không thu email. Cảm ơn bạn!"
 - **Cài đặt:** Settings → Responses → Collect email addresses: **Do not collect** · tắt "Limit to 1 response" (không bắt đăng nhập)
-- **Kênh gửi:** __ (vd nhóm Zalo / Discord lớp L3B) · **Mở:** __ · **Chốt:** __
-- **Người phụ trách:** __
+- **Kênh gửi:** Chưa có bằng chứng xác minh trong dữ liệu đã truy cập.
+- **Mở:** Chưa xác minh. Không dùng thời điểm phản hồi đầu tiên để khẳng định giờ mở form.
+- **Chốt:** Chưa xác minh; dữ liệu đọc được vẫn có phản hồi đến 28/11/2026 13:01:31, nên không khẳng định form đã đóng.
+- **Nguồn dữ liệu:** Google Sheet “Khảo sát 2 phút: phần ôn tập cuối ngày trên pre-class (Câu trả lời)”, ID 1_7D4mso0IQGTMVFKb3XWpeILviLJP1pmVLUS0Q_lqPM, GID 582832945; range có 20 phản hồi.
+- **Người phụ trách:** Triệu Hải Đăng Trình, Nguyễn Trung Hải.
+- **Trạng thái:** Đã đọc và lưu bản đã ẩn danh tại evidence/survey/results.csv; chưa đủ 20 phiếu L3 (19/20).
+- **Cài đặt theo yêu cầu trong docs/viec-trinh-hai.md:** Limit to 1 response = chưa xác minh; không thu email = chưa xác minh từ metadata được đọc.
 
 ## Câu hỏi
 

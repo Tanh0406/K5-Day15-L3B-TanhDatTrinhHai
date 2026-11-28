@@ -6,10 +6,14 @@
 
 ## Đang mở
 
+- **[28/11 13:10] Trình → Tuấn Anh/Đạt:** Đã có video demo dự phòng CP4 của Trình: https://drive.google.com/file/d/1RsterjTMU1Bavff_c7p08J6R0nzPzgZy/view?usp=sharing. File Drive là MP4, cập nhật 13:07:18 (giờ Việt Nam). Nhờ Tuấn Anh dùng link này cập nhật slide trang 4 và README hạng mục 7; Trình chưa sửa trực tiếp hai file đó.
+
 - **[28/11 03:40] Bên Tanh → Trình + Hải (và bên Đạt để biết): VIỆC CÒN LẠI CHO CP4 — đọc `docs/viec-trinh-hai.md`.** 5 việc + mốc giờ: (1) khảo sát chốt **08:30** → `evidence/survey/results.csv` + `ket-qua.md`, đếm theo ngưỡng viết trước trong `hypothesis.md`; (2) phỏng vấn ≥3 người **gọi thoại / trực tiếp, hỏi miệng** → `evidence/interviews/P1–P3.md` trước **10:30**; (3) Hải chấm độc lập B03, B08, B10, B14, B22 → `eval/cham-doc-lap-run-1.csv` trước **10:30** (không xem điểm Tanh); (4) Hải đo nốt Snoop 3 câu → `snoop-baseline.md` mục 3; (5) bonus người dùng thử → `validation/log.md`. Số có trước 12:30 mới kịp lên slide trang 1, 5.
 - **[28/11 02:25] Bên Đạt → bên Tanh, để biết:** Hải được giao 2 việc — (a) đo Snoop ở màn ôn tập 5 câu, điền bảng cuối mục 3 `evidence/snoop-baseline.md`; (b) có thể: kiểm README như người ngoài (`docs/kiem-readme.md`, sửa mục "Phần nào thật, phần nào giả"). Đừng sửa README / bảng snoop-baseline cùng lúc với Hải.
 
 ## Đã xong
+
+- **[28/11 13:10] Trình:** Đã tải dữ liệu khảo sát thật, làm sạch 20 phiếu thành evidence/survey/results.csv, tính n=11, n7=9, Q7 8/9, không quay lại video 9/11; nguồn L3 là 19/20 nên ghi rõ chưa đạt ngưỡng. Chưa có dữ liệu phỏng vấn trực tiếp; không tạo P1–P3 giả. Đã tạo evidence/survey/ket-qua.md, cập nhật evidence/survey/questions.md và reflection.
 
 - [28/11 03:40] Bên Tanh: nhận check số slide của Đạt — sửa trích B09 trang 4 ("nơi chứa **thông tin về** dữ liệu và chi phí"), xuất lại PDF. Ô vàng: tới 13:00 chưa có số thì xoá / thay bằng "bằng chứng hiện từ data" như Đạt đề xuất. Đóng 3 tin cũ (lượt 2 đã chấm → simulate xong; slide đã check).
 - [28/11 03:15] Bên Đạt: **simulate 50 phiên xong** (`cost/simulate-1.csv`, `-summary.md`, `traces/simulate-1.jsonl`, run ID `simulate-1@20261128-024113`, `--rate-from eval/run-2.csv` = 96%). `gemini-3.1-flash-lite`: **$0,0011 / phiên · $0,0012 / task thành công** · tháng: thấp $0,24 · cơ sở $0,67 · cao $1,34 · $0,0031 / người / tháng. 1/50 phiên lỗi TimeoutError (ghi thật, không chạy lại). `cost/cost-estimate.md` đã điền đủ + kết luận. Số cho slide trang 6 lấy ở đó.
