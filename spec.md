@@ -35,6 +35,8 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
 
   **Kết luận tạm (CP2):** data xác nhận học viên **làm** gì (sai nhiều, thấy đáp án, không quay lại bài). Giả thuyết 1 (trợ giảng thiếu căn cứ) đạt một vế (Đ9b: 231/604 = 38,2% câu trả lời không có mốc; vế thiếu ngữ cảnh Đ8 = 8,1%) nhưng nhóm đổi hướng vì trợ giảng đã có tính năng trích mốc (Đ9 = 61,8%) và phần ôn tập có chỗ đau lớn hơn; giả thuyết 2 đang kiểm **vì sao** bằng phỏng vấn và khảo sát (`evidence/hypothesis.md`). Tổng hợp cuối ở `evidence/summary.md` (CP3).
 
+  **Khảo sát (thu xong 28/11 14:23, `evidence/survey/ket-qua.md`, `results.csv`):** 22 phiếu, **20 học viên L3** (đạt ngưỡng ≥20). Tập đếm theo ngưỡng viết trước (`hypothesis.md`): n = 11 người có làm ôn tập và có sai. **Câu 7:** 8/9 (88,9%) chọn "Hiểu một phần" / "Chưa hiểu" sau khi đọc lời giải (ngưỡng ≥50% — đạt) · **Câu 6:** 9/11 (81,8%) không quay lại video bài đó (ngưỡng ≥60% — đạt) · 3/11 có bấm "Hỏi Snoop". Ngược chiều: 5/11 nói đến hôm sau đã hiểu. **Giới hạn:** câu 8 (thời gian tìm lại đoạn giảng) có 10/11 người chọn một khoảng thời gian dù câu 6 chỉ 2/11 quay lại video → câu 8 không tin cậy, **không dùng** để thay số "~3 phút". Phỏng vấn P1–P3 (`evidence/interviews/`) chưa ghi hình thức / giờ / thời lượng → **không tính** là nguồn đạt ngưỡng.
+
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
 > Số lấy từ `evidence/data-mining.md` (chạy lại: `python evidence/count.py <data/preclass>`). Data 05–25/11/2026, chỉ nhóm L3-4 trên pre-class (436 học viên có hoạt động). Số "/ tháng" = số đếm × 30 / số ngày có dữ liệu. Ô ghi *(tự ước tính)* là chưa có nguồn — sẽ thay bằng số khảo sát / phỏng vấn ở CP4.
@@ -45,7 +47,7 @@ Data BTC cấp đã dùng (không commit nguyên file): `data/preclass/` — `an
 | B · Trợ giảng trả lời câu hỏi dưới video kèm mốc giây (hướng CP1) | 145/436 học viên từng hỏi trợ giảng | ≈ 1.800 lượt hỏi (1.260 lượt trong 21 ngày) | Câu trả lời thiếu ngữ cảnh: 101/1245 (8,1%, Đ8) | ≈ 146 câu trả lời thiếu ngữ cảnh / tháng | Có | Loại |
 | C · Kẹt mini lab → gợi ý bước tiếp, không đưa lời giải | 147 học viên mở mini lab (Đ12) | 102/453 (22,5%) lượt "hoàn thành" là bấm bỏ qua; 74/102 (72,5%) bỏ khi **chưa làm bước nào** (Đ12) | Bỏ cả bài lab, nhưng khi có làm thì 96% bước đúng → nhiều khả năng do thiếu thời gian, không phải kẹt | Chưa tính được (chưa rõ người dùng kẹt ở đâu) | Khó: phải tự dựng nội dung lab | Loại |
 
-- **Impact / tháng của hướng chọn** = **69 người × 8,7 lượt sai = ≈ 600 lượt sai / tháng** không được sửa trước buổi học — nguồn: Đ3 (69 người), Đ10 (8,7 lượt / người / tháng = 399/69 × 30/20), Đ5 (0 làm lại), Đ6b (12,3% mở lại video). Quy ra thời gian: × ~3 phút tự tìm lại đoạn giảng = ≈ 1.800 phút ≈ 30 giờ / tháng *(3 phút: tự ước tính — thay bằng khảo sát câu 8 / phỏng vấn)*. Chỉ tính 69/436 học viên có làm ôn tập trong data, không suy ra toàn khoá.
+- **Impact / tháng của hướng chọn** = **69 người × 8,7 lượt sai = ≈ 600 lượt sai / tháng** không được sửa trước buổi học — nguồn: Đ3 (69 người), Đ10 (8,7 lượt / người / tháng = 399/69 × 30/20), Đ5 (0 làm lại), Đ6b (12,3% mở lại video). Quy ra thời gian: × ~3 phút tự tìm lại đoạn giảng = ≈ 1.800 phút ≈ 30 giờ / tháng *(3 phút: tự ước tính — khảo sát câu 8 không dùng được vì mâu thuẫn với câu 6, xem §1)*. Chỉ tính 69/436 học viên có làm ôn tập trong data, không suy ra toàn khoá.
 - **Hướng đã loại + vì sao:**
   - **B:** trợ giảng hiện tại **đã** trích mốc giây trong 373/604 (61,8%) câu trả lời từ 13/11 (Đ9) và chỉ 8,1% thiếu ngữ cảnh → khoảng trống nhỏ, trùng tính năng đã có. Giả thuyết 1 đạt một vế nhưng nhóm đổi hướng (`evidence/hypothesis.md`).
   - **C:** data cho thấy học viên bỏ lab **trước khi bắt đầu**, không phải kẹt giữa chừng → gợi ý bước không chạm đúng chỗ đau; thêm nữa nội dung lab phải tự dựng, nặng trong ~10 giờ.
@@ -211,4 +213,4 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao |
 |---|---|---|
-|  |  |  |
+| 28/11 ~14:40 | `spec.md` §1 thêm kết quả khảo sát (20 phiếu L3, 8/9 và 9/11 đạt ngưỡng viết trước) + giới hạn câu 8; README + slide trang 4: link video demo dự phòng (Drive, Trình quay) | Khảo sát và video có trên repo / Drive lúc 14:23, sát CP4, chưa kịp đưa vào spec; không đổi số bằng chứng, chỉ chép từ `evidence/survey/ket-qua.md` |
