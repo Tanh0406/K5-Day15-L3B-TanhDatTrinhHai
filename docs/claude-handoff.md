@@ -18,6 +18,7 @@
 
 ## Đã xong
 
+- [28/11 15:00] Bên Tanh (làm thay phần Đạt, Tanh đồng ý): `evidence/summary.md` thêm khảo sát + trạng thái phỏng vấn + 4 trích dẫn Q10 + mục 4 so khớp; `docs/ai-usage.md` dòng 20 bỏ "không do AI"; `reflection/tran-tuan-anh.md`. Còn chờ: Hải chấm độc lập → Đạt ghi "khớp x/5" vào `eval/README.md`.
 - **[28/11 14:22] Trình:** Đã cập nhật khảo sát theo nguồn mới nhất: 22 phiếu, 20 L3, giữ nguyên phiếu “Khác”; metric chính không đổi vì phiếu L3 bổ sung có Q5=0. Đã tạo evidence/interviews/P1.md, P2.md, P3.md và evidence/interviews/ket-qua.md từ ghi chép được cung cấp, đánh dấu rõ chưa xác minh và không tính thay cho phỏng vấn hoàn thành.
 - **[28/11 13:10] Trình:** Đã tải dữ liệu khảo sát thật, làm sạch 20 phiếu thành evidence/survey/results.csv, tính n=11, n7=9, Q7 8/9, không quay lại video 9/11; nguồn L3 là 19/20 nên ghi rõ chưa đạt ngưỡng. Chưa có dữ liệu phỏng vấn trực tiếp; không tạo P1–P3 giả. Đã tạo evidence/survey/ket-qua.md, cập nhật evidence/survey/questions.md và reflection.
 

@@ -214,3 +214,4 @@ flowchart TD
 | Thời điểm | Đổi gì | Vì sao |
 |---|---|---|
 | 28/11 ~14:40 | `spec.md` §1 thêm kết quả khảo sát (20 phiếu L3, 8/9 và 9/11 đạt ngưỡng viết trước) + giới hạn câu 8; README + slide trang 4: link video demo dự phòng (Drive, Trình quay) | Khảo sát và video có trên repo / Drive lúc 14:23, sát CP4, chưa kịp đưa vào spec; không đổi số bằng chứng, chỉ chép từ `evidence/survey/ket-qua.md` |
+| 28/11 ~15:00 | `evidence/summary.md`: thêm nguồn khảo sát (20 phiếu L3, câu 7 8/9, câu 6 9/11), trạng thái phỏng vấn (chưa xác minh, không tính), 4 trích dẫn nguyên văn câu 10, mục 4 so khớp data ↔ khảo sát; `docs/ai-usage.md` dòng chấm cột `pass` bỏ cụm "không do AI"; thêm `reflection/tran-tuan-anh.md` | Khảo sát có trên repo lúc 14:23; số chép từ `evidence/survey/ket-qua.md`, `results.csv` — không đếm mới |
