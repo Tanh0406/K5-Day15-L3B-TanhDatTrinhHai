@@ -39,13 +39,13 @@ Gõ `dir` (Windows) hoặc `ls` (macOS / Linux): thấy `run.py` và `README.md`
 | Việc | Windows (PowerShell) | macOS / Linux |
 |---|---|---|
 | Kiểm Python | `python --version` (không được thì `py --version`) | `python3 --version` |
-| Chạy bản chạy thử (chế độ giả, chưa gọi model) | `python run.py` | `python3 run.py` |
+| Chạy bản chạy thử (chưa có `.env` → chế độ giả; có `.env` → gọi Gemini thật) | `python run.py` | `python3 run.py` |
 | Kiểm bộ câu thử | `python run.py check` | `python3 run.py check` |
 | Tạo file `.env` để nối model | `copy .env.example .env` | `cp .env.example .env` |
 
 - Windows: gõ `python` mà mở Microsoft Store hoặc báo không có lệnh → dùng `py`. Chưa có Python: cài từ python.org, **tick "Add python.exe to PATH"**, mở lại PowerShell.
 - macOS: báo `command not found: python` là bình thường → dùng `python3`.
-- `python run.py` in ra "[câu trả lời giả — chưa nối model] …" là khung chạy đúng. Nối model thật: [docs/connect-model.md](docs/connect-model.md).
+- Chưa có `.env`: `python run.py` in ra "[câu trả lời giả — chưa nối model] …" là khung chạy đúng. **Gọi AI thật như nhóm đã chạy:** tạo `.env` gồm `MODEL_PROVIDER=gemini`, `MODEL_NAME=gemini-3.1-flash-lite`, `API_KEY=<key Gemini của bạn>` (lấy miễn phí ở aistudio.google.com), rồi `python run.py eval --try` → thấy "Nối model được". Chi tiết: [docs/connect-model.md](docs/connect-model.md).
 
 Trong README này lệnh viết là `python …`; máy nhóm cần `python3` hay `py` thì gõ thay.
 
@@ -75,28 +75,29 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 |---|---|---|
 | `codebase/agent.py` | `answer(text)` — workflow cố định ở `spec.md` §4: đọc mã câu + lựa chọn → tra câu → tra đoạn bài → **một** lời gọi model quyết định căn cứ → code kiểm → code ghép câu trả lời | 3.2 |
 | `codebase/tools.py` | 3 công cụ: `get_review_question`, `search_lesson`, `create_ta_request` (chỉ tạo nháp, không gửi) | 2.2, 3.2 |
-| `codebase/ai.py` | `call_model(system, user)` — chỗ duy nhất gọi model; có nhánh `openai`, `anthropic`, `gemini`. Chưa điền `.env` thì chạy **chế độ giả** | 3.3 |
+| `codebase/ai.py` | `call_model(system, user)` — chỗ duy nhất gọi model; có nhánh `openai`, `anthropic`, `gemini` (nhóm đo bằng `gemini-3.1-flash-lite`); tự gửi lại khi API trả 429 / 500 / 503. Chưa điền `.env` thì chạy **chế độ giả** | 3.3 |
 | `eval/grade_code.py` | Chấm 2 metric code (`chi_dung_doan`, `bao_khong_ro`) cho một lượt: `python eval/grade_code.py eval/run-N.csv` | 4.1 |
 
-- **Trước CP2:** để chế độ giả, công cụ trả dữ liệu giả — `python run.py` đi hết luồng là đủ.
-- **Trước CP3:** nối model thật theo [docs/connect-model.md](docs/connect-model.md), `eval --try` thấy token > 0 rồi mới `eval`.
+- **Hiện trạng (28/11):** đã nối model thật (`gemini-3.1-flash-lite`), dữ liệu bài thật, chạy 2 lượt đủ 23 câu (`eval/run-1.csv`, `eval/run-2.csv`, đều 22/23) và mô phỏng 50 phiên (`cost/simulate-1.csv`). Kết quả + lỗi: [eval/report.md](eval/report.md); chi phí: [cost/cost-estimate.md](cost/cost-estimate.md).
 - Bộ chạy gửi **nguyên ô `input`** của câu thử vào `answer(text)`. Dữ liệu nền (bài học, thông báo, lịch…) để trong `data/`, đọc qua công cụ.
 
 ## Phần nào thật, phần nào giả
 
+*(cập nhật 28/11 sau CP4 — bản trước viết lúc chưa nối model, đã cũ)*
+
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm (`call_model` trong `codebase/agent.py`: có căn cứ không, đoạn nào, giây nào, câu trích) | **Chưa nối — đang chế độ giả**; bắt buộc thật từ CP3 | Model: chưa chốt (ghi tại đây khi nối). Lượt chạy bằng model giả không được báo cáo |
-| Câu ôn tập (`data/lessons/questions.json`) | **1/6 thật**, 5/6 giả | Câu thật chép từ pre-class (`d05-on-nguoi-duyet-cho-co`); dòng giả có chữ `(giả)` — thay hết trước lượt 1 |
-| Đoạn lời giảng có mốc giây (`data/lessons/segments.json`) | **Giả** | Thay bằng đoạn trích ngắn lời giảng thật trước lượt 1 (`data/DATA_CARD.md`) |
-| Bước chặn bằng code (mốc giây, câu trích, câu trả lời do code ghép) | **Thật** | `check_decision` trong `codebase/agent.py`, đã thử bằng model giả trả JSON |
+| Lời gọi AI ở quyết định trung tâm (`call_model` trong `codebase/agent.py`: có căn cứ không, đoạn nào, giây nào, câu trích) | **Thật** | `gemini-3.1-flash-lite` (Google Gemini API). Token đọc từ `usageMetadata` của API, ghi trong `traces/run-1.jsonl`, `run-2.jsonl`, `simulate-1.jsonl`. Không có `.env` thì code tự về chế độ giả |
+| Câu ôn tập (`data/lessons/questions.json`) | **Thật — 6/6** | Chép từ trang pre-class bằng tài khoản học viên (Day03 trang D04, Day05), ảnh ở `evidence/screenshots/`. Chỉ 2 ngày học, 6 câu |
+| Đoạn lời giảng có mốc giây (`data/lessons/segments.json`) | **Thật — 7/7** | Chữ trên slide + phụ đề CC, mã video + khoảng giây; nhãn đoạn đúng 6/6 do người gán, người thứ hai xem video kiểm chéo (`eval/labels.csv`, `data/DATA_CARD.md`). Kho nhỏ (7 đoạn) nên tra đoạn dễ hơn thực tế |
+| Bước chặn bằng code (mốc giây, câu trích, câu trả lời do code ghép) | **Thật** | `check_decision` trong `codebase/agent.py`; chạy thật 2 lượt: `chi_dung_doan` 14/14, `bao_khong_ro` 4/4 (`eval/grade-code-run-*.csv`). Chưa kiểm số liệu trong phần giải thích (B15) |
 | Yêu cầu cho TA (`create_ta_request`) | **Giả** | Chỉ tạo bản nháp trong bộ nhớ phiên chạy, không có hàng chờ duyệt thật, không gửi gì đi |
-| Nút "hỏi" sau câu sai | **Mô phỏng** | Bản chạy thử là dòng lệnh: gõ mã câu + lựa chọn (vd `Câu ôn tập d05-on-nguoi-duyet-cho-co · mình chọn: A · Vì sao mình chọn sai câu này?`); không nối vào trang pre-class thật |
-| Số liệu bằng chứng (`evidence/count.py`) | **Thật** | Đếm trên `data/preclass` BTC cấp (không nằm trong repo) |
+| Nút "hỏi" sau câu sai | **Mô phỏng** | Bản chạy thử là dòng lệnh: gõ mã câu + lựa chọn (vd `Câu ôn tập d05-on-nguoi-duyet-cho-co · mình chọn: A · Vì sao mình chọn sai câu này?`); không nối vào trang pre-class. Mốc in dạng `[video@giây]`, chưa bấm được |
+| Số liệu bằng chứng (`evidence/count.py`, khảo sát) | **Thật** | Đếm trên `data/preclass` BTC cấp (không nằm trong repo) · khảo sát 22 phiếu / 20 học viên L3 (`evidence/survey/`). Phỏng vấn P1–P3: hình thức chưa xác minh, **không tính** làm bằng chứng |
 
 ## Dùng AI vào việc gì
 
-Nhóm dùng **Claude Code** (mỗi người một phiên) để: viết script đếm data (`evidence/count.py`), viết bản chạy thử (`codebase/`), soạn metric, chuẩn "đạt" và bộ câu thử (mã câu, lựa chọn sai lấy từ data thật), viết script chấm metric code (`eval/grade_code.py`), soạn spec và sơ đồ. Người kiểm: Đạt chạy lại script và đọc code / câu thử, Tuấn Anh kiểm trang pre-class thật và duyệt spec; cột `pass` do người chấm, không dùng LLM chấm. Không dùng AI để tạo lời người được phỏng vấn hay câu trả lời khảo sát. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
+Nhóm dùng **Claude Code** (mỗi người một phiên) để: viết script đếm data (`evidence/count.py`), viết bản chạy thử (`codebase/`), soạn metric, chuẩn "đạt" và bộ câu thử (mã câu, lựa chọn sai lấy từ data thật), viết script chấm metric code (`eval/grade_code.py`), soạn spec và sơ đồ. Người kiểm: Đạt đọc hiểu luồng code + bước chặn, đọc output lượt 2, tự lấy dữ liệu bài Day03 và kiểm chéo nhãn Day05; Tuấn Anh kiểm trang pre-class thật và duyệt spec. Cột `pass` (`run-1`, `run-2`) do người chấm (Tuấn Anh); bản chấm thứ hai 5 câu do AI đề xuất, Hải đọc lại và đồng ý. Model trong bản chạy thử: Gemini `gemini-3.1-flash-lite`. Không dùng AI để tạo lời người được phỏng vấn hay câu trả lời khảo sát. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ## File mẫu — điền ở bước nào
 
