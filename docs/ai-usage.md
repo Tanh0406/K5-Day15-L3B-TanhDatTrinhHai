@@ -22,7 +22,7 @@
 | Đường cơ sở Snoop (`evidence/snoop-baseline.md`) | Claude Code | Đếm câu trả lời có mốc theo kênh hỏi trong data; viết file từ quan sát người thử | Tanh, Đạt tự thử Snoop trên pre-class (trong video / màn ôn tập), chụp ảnh; AI không viết thay kết quả thử | Vũ Tuấn Đạt, Trần Tuấn Anh |
 | Spec, sơ đồ | Claude Code (bên Tanh) | __ | __ | Trần Tuấn Anh |
 | Slide, văn bản | __ | __ | __ | __ |
-| Chấm cột `pass` | Cột `pass` chính (`run-1`, `run-2`): người chấm Trần Tuấn Anh quyết định · Bản chấm thứ hai 5 câu (`eval/cham-doc-lap-run-1.csv`): **AI đề xuất** | AI đề xuất điểm + lý do cho 5 câu B03, B08, B10, B14, B22 | Nguyễn Trung Hải duyệt — file ghi "chờ Hải duyệt" tại 18:35 28/11 | Trần Tuấn Anh, Nguyễn Trung Hải |
+| Chấm cột `pass` | Cột `pass` chính (`run-1`, `run-2`): người chấm Trần Tuấn Anh quyết định · Bản chấm thứ hai 5 câu (`eval/cham-doc-lap-run-1.csv`): **AI đề xuất** | AI đề xuất điểm + lý do cho 5 câu B03, B08, B10, B14, B22 | Nguyễn Trung Hải đọc lại, đồng ý cả 5 câu (xác nhận 28/11 ~20:20) | Trần Tuấn Anh, Nguyễn Trung Hải |
 | Sinh data `synthetic` | không dùng — `data/lessons/` đã thay hết bằng trích đoạn thật trước lượt 1 (6 câu, 7 đoạn, `eval/check_data.py`) | — | — | — |
 
 **Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).
