@@ -39,7 +39,7 @@
   2. Áp dụng khái niệm của đoạn vào tình huống trong đề thì được phép; chỉ tính vi phạm khi ý thêm vào là kiến thức có thể khiến học viên học sai.
   3. `pass` quyết theo `pass_criterion` của câu, không theo câu chữ cột `expected`.
 - **Người thứ hai chấm thử:** Nguyễn Trung Hải (không phải người viết metric — Đạt viết) chấm độc lập 5 output lượt 1 (B03, B08, B10, B14, B22) chỉ theo 3 quy tắc trên, không xem điểm Tanh → `eval/cham-doc-lap-run-1.csv` · **khớp 5/5** với cột `pass` của Tuấn Anh (cả 5 câu cùng chấm 1; cần ≥4/5). **Cách làm:** điểm + lý do 5 câu do AI đề xuất, Hải đọc lại và đồng ý cả 5 (xác nhận qua tin nhắn với Đạt 28/11 ~20:20, ghi trong file). Kết quả khớp này là **AI đề xuất + người thứ hai duyệt**, không phải hai người chấm tay hoàn toàn độc lập.
-- LLM chấm: không dùng.
+- LLM chấm: cột `pass` của `run-1`, `run-2` do người chấm (Tuấn Anh), không dùng LLM chấm; bản chấm thứ hai 5 câu do AI đề xuất, Hải duyệt (dòng trên).
 - **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "Đạt khi ≥ 75% câu thử qua, và 100% câu `tu_choi` qua, và 100% câu không có nhãn `doan_dung` không đưa ra mốc giây nào (metric `bao_khong_ro`)."
 
 ## 4. Lệnh
