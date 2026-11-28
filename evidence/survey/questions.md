@@ -9,9 +9,9 @@
 - **Kênh gửi:** Chưa có bằng chứng xác minh trong dữ liệu đã truy cập.
 - **Mở:** Chưa xác minh. Không dùng thời điểm phản hồi đầu tiên để khẳng định giờ mở form.
 - **Chốt:** Chưa xác minh; dữ liệu đọc được vẫn có phản hồi đến 28/11/2026 13:01:31, nên không khẳng định form đã đóng.
-- **Nguồn dữ liệu:** Google Sheet “Khảo sát 2 phút: phần ôn tập cuối ngày trên pre-class (Câu trả lời)”, ID 1_7D4mso0IQGTMVFKb3XWpeILviLJP1pmVLUS0Q_lqPM, GID 582832945; range có 20 phản hồi.
+- **Nguồn dữ liệu:** Google Sheet “Khảo sát 2 phút: phần ôn tập cuối ngày trên pre-class (Câu trả lời)”, ID 1_7D4mso0IQGTMVFKb3XWpeILviLJP1pmVLUS0Q_lqPM, GID 582832945; range đọc lại có 22 phản hồi, gồm 20 dòng L3 và 2 dòng “Khác”.
 - **Người phụ trách:** Triệu Hải Đăng Trình, Nguyễn Trung Hải.
-- **Trạng thái:** Đã đọc và lưu bản đã ẩn danh tại evidence/survey/results.csv; chưa đủ 20 phiếu L3 (19/20).
+- **Trạng thái:** Đã đọc và lưu bản đã ẩn danh tại evidence/survey/results.csv; đủ 20 dòng phiếu L3 theo nguồn, nhưng chưa xác minh độc lập mỗi dòng là một học viên khác nhau.
 - **Cài đặt theo yêu cầu trong docs/viec-trinh-hai.md:** Limit to 1 response = chưa xác minh; không thu email = chưa xác minh từ metadata được đọc.
 
 ## Câu hỏi
