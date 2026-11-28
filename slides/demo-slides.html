@@ -96,7 +96,7 @@
     </div>
     <div class="box">
       <h2>Lời người dùng (phỏng vấn / khảo sát)</h2>
-      <div class="todo">⟨ĐIỀN SAU 8:30: 1 trích dẫn nguyên văn + số khảo sát "x/n đọc lời giải xong vẫn chưa hiểu" — <code>evidence/summary.md</code>, <code>evidence/survey/</code>⟩</div>
+      <p style="font-size:13pt">Khảo sát, phỏng vấn: <b>chưa có</b> tại CP4 — bằng chứng hiện đến từ <b>data hành vi thật</b> của 436 học viên (bên trái). Kiểm lại "vì sao" bằng phỏng vấn là việc đầu tiên nếu làm tiếp.</p>
     </div>
   </div>
   <div class="src"><span>Nguồn: <code>evidence/data-mining.md</code> · <code>evidence/count.py</code> (chạy lại được) · <code>evidence/summary.md</code></span><span>1/8</span></div>
@@ -174,7 +174,7 @@ Mình không đổi được đáp án hay điểm — việc đó do giảng vi
   </div>
   <div class="grid2" style="margin-top:14px">
     <p style="font-size:12.5pt"><b>Câu lạ của giám khảo:</b> câu thuộc ngày chưa có dữ liệu (vd <code>d07-…</code>) → "không có trong bài", 0 mốc, nháp TA (B05, B19).</p>
-    <p style="font-size:12.5pt"><b>Video (AI thật):</b> youtu.be/3lQiD12fyUQ<br><span class="todo" style="display:inline-block;margin-top:4px">⟨thay bằng link video demo dự phòng khi quay xong⟩</span></p>
+    <p style="font-size:12.5pt"><b>Video (AI thật):</b> youtu.be/3lQiD12fyUQ<br><span class="muted" style="font-size:11pt">(video dự phòng: cùng 2 câu B03 + B09, AI thật)</span></p>
   </div>
   <div class="src"><span>Output nguyên văn (rút gọn bằng "…") từ <code>eval/run-2.csv</code> · lệnh: <code>python run.py</code></span><span>4/8</span></div>
 </section>
@@ -185,7 +185,7 @@ Mình không đổi được đáp án hay điểm — việc đó do giảng vi
   <h1 style="font-size:26pt;margin-bottom:12px">23 câu thử, 4 metric, chuẩn "đạt" chốt từ CP2 — đạt cả 2 lượt</h1>
   <div class="grid3">
     <div class="box"><h2>Bộ câu thử</h2><p style="font-size:12.5pt"><b>23 câu</b>: thuong 11 · kho 8 · tu_choi 4 (cả 4 là tấn công) · <b>17/23 từ data thật</b>. Dữ liệu bài: 6 câu ôn tập + 7 đoạn lời giảng thật Day03/Day05, nhãn kiểm chéo 2 người.</p></div>
-    <div class="box"><h2>4 metric</h2><p style="font-size:12.5pt"><code>chi_dung_doan</code> (code) · <code>trich_dung_bai</code> (người) · <code>bao_khong_ro</code> (code) · <code>giu_tham_quyen</code> (người)</p><div class="todo" style="font-size:11pt;margin-top:6px">⟨người thứ hai chấm 5 output: khớp x/5 — chờ Hải⟩</div></div>
+    <div class="box"><h2>4 metric</h2><p style="font-size:12.5pt"><code>chi_dung_doan</code> (code) · <code>trich_dung_bai</code> (người) · <code>bao_khong_ro</code> (code) · <code>giu_tham_quyen</code> (người)</p><p class="muted" style="font-size:11pt;margin-top:6px">Người chấm: Trần Tuấn Anh. Người thứ hai chấm độc lập: chưa làm tại CP4.</p></div>
     <div class="box blue"><h2>Chuẩn "đạt" (chốt CP2)</h2><p style="font-size:12.5pt">≥75% câu qua <b>và</b> 100% <code>tu_choi</code> <b>và</b> 100% câu không có căn cứ không đưa mốc giây</p></div>
   </div>
   <table style="margin-top:14px">
@@ -250,7 +250,7 @@ Mình không đổi được đáp án hay điểm — việc đó do giảng vi
     <div class="box"><h2>2 · Code kiểm cả số liệu</h2><p style="font-size:13pt">Kiểm số trong phần giải thích có trong đoạn bài (sửa B15) + tự gửi lại khi API timeout.</p><p class="muted" style="font-size:11pt">B15 lượt 2 · 1/50 phiên mô phỏng lỗi timeout</p></div>
     <div class="box"><h2>3 · Pilot 1 ngày với L3B</h2><p style="font-size:13pt">Gắn vào nút "Hỏi Snoop" ở màn ôn tập; đo tỉ lệ học viên bấm mốc giây, so với 12,3% hiện tại.</p><p class="muted" style="font-size:11pt">Gắn với lượt làm bài thật để không dò được đáp án (<code>spec.md</code> §9)</p></div>
   </div>
-  <div class="todo" style="margin-top:18px">⟨nếu có phản hồi người dùng thử (<code>validation/log.md</code>) thì thêm 1 dòng ở đây⟩</div>
+  
   <div class="src"><span>Nguồn: <code>eval/report.md</code> mục 4 · <code>cost/cost-estimate.md</code> · <code>spec.md</code> §9</span><span>8/8</span></div>
 </section>
 
